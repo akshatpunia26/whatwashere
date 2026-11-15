@@ -1,5 +1,3 @@
-# Author: Lingxi Zeng
-# Date: 11/15/2026
 # Description: Fetches all modern property parcel records and spatial centroids
 # for Hoboken, NJ (Municipality Code 0905) from the NJGIN ArcGIS REST API.
 
