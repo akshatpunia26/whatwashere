@@ -43,10 +43,10 @@ class ParcelFetcher:
         :param api_url: Optional custom ArcGIS REST API query URL.
         """
         self.muni_code = muni_code
-        self.api_url = api_url or self._resolve_active_endpoint()
+        self.api_url = api_url or self.resolve_active_endpoint()
         self.raw_features = []
 
-    def _resolve_active_endpoint(self) -> str:
+    def resolve_active_endpoint(self) -> str:
         """
         Verify which official NJGIN ArcGIS REST endpoint is currently reachable.
         :return: Active ArcGIS FeatureServer query URL.
@@ -110,9 +110,9 @@ class ParcelFetcher:
             offset += batch_size
             time.sleep(0.2)
 
-        return self._parse_to_dataframe()
+        return self.parse_to_dataframe()
 
-    def _parse_to_dataframe(self) -> pd.DataFrame:
+    def parse_to_dataframe(self) -> pd.DataFrame:
         """
         Convert raw GeoJSON features into a standardized pandas DataFrame,
         calculating representative (lat, lon) points using Shapely.
@@ -139,10 +139,10 @@ class ParcelFetcher:
             rows.append(row)
 
         df = pd.DataFrame(rows)
-        return self._clean_fields(df)
+        return self.clean_fields(df)
 
     @staticmethod
-    def _format_tax_id(val) -> str:
+    def format_tax_id(val) -> str:
         """
         Format block or lot identifiers as clean strings, preserving decimal
         sub-blocks/lots (e.g., '139.01', '11.01') while stripping trailing '.0'
@@ -155,7 +155,7 @@ class ParcelFetcher:
             s = s[:-2]
         return s
 
-    def _clean_fields(self, df: pd.DataFrame) -> pd.DataFrame:
+    def clean_fields(self, df: pd.DataFrame) -> pd.DataFrame:
         """
         Standardize string formatting and data types to match parcels_sample.csv
         without truncating decimal block or lot numbers.
@@ -174,7 +174,7 @@ class ParcelFetcher:
         # Preserve decimal block and lot identifiers as strings (e.g., '139.01', '11.01')
         for col in ["PCLBLOCK", "PCLLOT"]:
             if col in df.columns:
-                df[col] = df[col].apply(self._format_tax_id)
+                df[col] = df[col].apply(self.format_tax_id)
 
         # Fallback: extract exact block and lot from PAMS_PIN (format: MUN_BLOCK_LOT[_QUAL])
         # if PCLBLOCK or PCLLOT was truncated or missing in raw attributes
