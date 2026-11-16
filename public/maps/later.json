@@ -1,0 +1,4010 @@
+{
+  "id": "https://data.mapsnap.org/runs/v2.0/iiif/chronoscope/sanborn05511_034.main.iiif.json",
+  "type": "AnnotationPage",
+  "@context": [
+    "http://www.w3.org/ns/anno.jsonld"
+  ],
+  "label": "Hudson Co., New-Jersey | 1951 | mapsnap generated fit (2026-10-24)",
+  "creator": {
+    "type": "Software",
+    "name": "mapsnap",
+    "homepage": "https://mapsnap.org"
+  },
+  "rights": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "metadata": [
+    {
+      "label": "generated",
+      "value": "2026-10-24"
+    },
+    {
+      "label": "run",
+      "value": "corpus-v2.2"
+    },
+    {
+      "label": "pages",
+      "value": "85"
+    },
+    {
+      "label": "placed",
+      "value": "44"
+    },
+    {
+      "label": "unplaced",
+      "value": "41"
+    },
+    {
+      "label": "fit sources",
+      "value": "georef 52, georef-snap 18"
+    },
+    {
+      "label": "key map",
+      "value": "georeferenced"
+    },
+    {
+      "label": "split sheets",
+      "value": "1 sheet(s) cut into 2 panels"
+    },
+    {
+      "label": "unplaced pages",
+      "value": "p1 (tier 1, 40.73565,-74.02902 +/-256m); p10 (tier 1, 40.74927,-74.02509 +/-124m); p11 (tier 1, 40.75179,-74.02427 +/-245m); p12 (tier 1, 40.74284,-74.02764 +/-235m); p13 (tier 1, 40.73845,-74.02873 +/-242m); p14 (tier 4, 40.74458,-74.03305 +/-1484m); p3s (tier 1, 40.74454,-74.03196 +/-124m); p4 (tier 1, 40.73897,-74.02781 +/-103m); p4s (tier 1, 40.73896,-74.02785 +/-104m); p5 (tier 1, 40.74202,-74.02712 +/-257m); p50 (tier 2, 40.75644,-74.02664 +/-109m); p53__1 (tier 1, 40.75255,-74.03620 +/-218m); p7 (tier 2, 40.74587,-74.02658 +/-232m); p8 (tier 2, 40.74742,-74.02556 +/-100m); p9 (tier 1, 40.74897,-74.02590 +/-297m)"
+    }
+  ],
+  "items": [
+    {
+      "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0002/georef",
+      "type": "Annotation",
+      "@context": [
+        "http://iiif.io/api/extension/georef/1/context.json",
+        "http://iiif.io/api/presentation/3/context.json"
+      ],
+      "label": "Hudson Co., New-Jersey | 1951 | sanborn05511_034 p2",
+      "metadata": [
+        {
+          "label": "streets",
+          "value": "3"
+        },
+        {
+          "label": "intersections",
+          "value": "2"
+        },
+        {
+          "label": "confidence",
+          "value": "0.61"
+        },
+        {
+          "label": "confidence_model",
+          "value": "corpus-v2"
+        }
+      ],
+      "created": "2026-10-24T14:53:47Z",
+      "modified": "2026-10-24T14:53:47Z",
+      "motivation": "georeferencing",
+      "target": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0002/selector",
+        "type": "SpecificResource",
+        "source": {
+          "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0002",
+          "type": "ImageService3",
+          "width": 1415,
+          "height": 2038
+        },
+        "selector": {
+          "type": "SvgSelector",
+          "value": "<svg><polygon points=\"1308.8,715.5 1318.0,350.0 1249.9,349.9 953.0,350.0 951.1,343.2 1.0,351.9 1.0,409.0 88.0,424.0 120.8,1049.8 268.0,1409.2 350.5,1850.7 417.5,1881.2 777.6,1771.5 1054.3,1898.7 1238.8,1880.6 1258.1,1978.5 1310.2,784.3 1308.8,715.5\" /></svg>"
+        }
+      },
+      "body": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0002/gcps",
+        "type": "FeatureCollection",
+        "transformation": {
+          "type": "helmert"
+        },
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                953.0,
+                350.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0291848,
+                40.7359028
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                1318.0,
+                350.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0289943,
+                40.7365562
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0003/georef",
+      "type": "Annotation",
+      "@context": [
+        "http://iiif.io/api/extension/georef/1/context.json",
+        "http://iiif.io/api/presentation/3/context.json"
+      ],
+      "label": "Hudson Co., New-Jersey | 1951 | sanborn05511_034 p3",
+      "metadata": [
+        {
+          "label": "streets",
+          "value": "3"
+        },
+        {
+          "label": "intersections",
+          "value": "2"
+        },
+        {
+          "label": "confidence",
+          "value": "0.38"
+        },
+        {
+          "label": "confidence_model",
+          "value": "corpus-v2"
+        }
+      ],
+      "created": "2026-10-24T14:53:47Z",
+      "modified": "2026-10-24T14:53:47Z",
+      "motivation": "georeferencing",
+      "target": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0003/selector",
+        "type": "SpecificResource",
+        "source": {
+          "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0003",
+          "type": "ImageService3",
+          "width": 1427,
+          "height": 2038
+        },
+        "selector": {
+          "type": "SvgSelector",
+          "value": "<svg><polygon points=\"1111.6,124.6 1265.4,126.2 1332.8,1124.3 1279.8,1949.3 1061.9,1971.1 999.3,1856.2 712.1,1858.1 271.8,1974.7 152.5,1894.5 107.5,1678.8 144.9,541.5 141.9,541.5 148.0,128.0 439.0,128.0 1111.6,124.6\" /></svg>"
+        }
+      },
+      "body": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0003/gcps",
+        "type": "FeatureCollection",
+        "transformation": {
+          "type": "helmert"
+        },
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                439.0,
+                128.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0288271,
+                40.7371021
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                148.0,
+                128.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0289943,
+                40.7365562
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0006/georef",
+      "type": "Annotation",
+      "@context": [
+        "http://iiif.io/api/extension/georef/1/context.json",
+        "http://iiif.io/api/presentation/3/context.json"
+      ],
+      "label": "Hudson Co., New-Jersey | 1951 | sanborn05511_034 p6",
+      "metadata": [
+        {
+          "label": "streets",
+          "value": "3"
+        },
+        {
+          "label": "intersections",
+          "value": "1"
+        },
+        {
+          "label": "confidence",
+          "value": "0.31"
+        },
+        {
+          "label": "confidence_model",
+          "value": "corpus-v2"
+        }
+      ],
+      "created": "2026-10-24T14:53:47Z",
+      "modified": "2026-10-24T14:53:47Z",
+      "motivation": "georeferencing",
+      "target": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0006/selector",
+        "type": "SpecificResource",
+        "source": {
+          "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0006",
+          "type": "ImageService3",
+          "width": 1418,
+          "height": 2038
+        },
+        "selector": {
+          "type": "SvgSelector",
+          "value": "<svg><polygon points=\"238.0,92.0 238.2,88.2 1286.5,33.1 1357.7,248.0 1349.5,439.9 1338.0,440.0 1339.0,481.0 1347.7,481.0 1310.9,1337.5 1352.2,1899.2 1328.3,1980.8 1107.6,2000.8 783.5,1942.3 354.6,2001.7 154.3,1956.0 59.8,1536.3 52.2,988.4 111.0,867.5 50.0,778.0 204.9,391.0 201.8,93.7 238.0,92.0\" /></svg>"
+        }
+      },
+      "body": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0006/gcps",
+        "type": "FeatureCollection",
+        "transformation": {
+          "type": "polynomial",
+          "options": {
+            "order": 1
+          }
+        },
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                0.0,
+                0.0
+              ],
+              "type": "corner"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.02736064442949,
+                40.74272062344435
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                1418.0,
+                0.0
+              ],
+              "type": "corner"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.02648490247572,
+                40.74526006775318
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                1418.0,
+                2038.0
+              ],
+              "type": "corner"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.02166773235345,
+                40.74430644026215
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                0.0,
+                2038.0
+              ],
+              "type": "corner"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.02254347430723,
+                40.74176699595332
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                238.0,
+                92.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0269962,
+                40.7431038
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0015/georef",
+      "type": "Annotation",
+      "@context": [
+        "http://iiif.io/api/extension/georef/1/context.json",
+        "http://iiif.io/api/presentation/3/context.json"
+      ],
+      "label": "Hudson Co., New-Jersey | 1951 | sanborn05511_034 p15",
+      "metadata": [
+        {
+          "label": "streets",
+          "value": "7"
+        },
+        {
+          "label": "intersections",
+          "value": "19"
+        },
+        {
+          "label": "confidence",
+          "value": "0.99"
+        },
+        {
+          "label": "confidence_model",
+          "value": "corpus-v2"
+        }
+      ],
+      "created": "2026-10-24T14:53:47Z",
+      "modified": "2026-10-24T14:53:47Z",
+      "motivation": "georeferencing",
+      "target": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0015/selector",
+        "type": "SpecificResource",
+        "source": {
+          "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0015",
+          "type": "ImageService3",
+          "width": 1428,
+          "height": 2038
+        },
+        "selector": {
+          "type": "SvgSelector",
+          "value": "<svg><polygon points=\"108.0,1148.4 103.8,1148.3 111.2,614.2 112.1,101.5 464.2,106.8 983.4,106.6 1351.0,110.0 1346.2,419.1 1346.0,455.9 1345.8,488.0 1344.6,610.6 1344.7,751.9 1344.5,788.3 1337.6,790.2 1341.8,1752.1 1399.4,1752.3 1353.3,2011.8 178.0,1999.1 93.3,1953.8 108.0,1148.4\" /></svg>"
+        }
+      },
+      "body": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0015/gcps",
+        "type": "FeatureCollection",
+        "transformation": {
+          "type": "helmert"
+        },
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                451.0,
+                1149.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0314563,
+                40.7356055
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                1351.0,
+                110.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0288271,
+                40.7371021
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0016/georef",
+      "type": "Annotation",
+      "@context": [
+        "http://iiif.io/api/extension/georef/1/context.json",
+        "http://iiif.io/api/presentation/3/context.json"
+      ],
+      "label": "Hudson Co., New-Jersey | 1951 | sanborn05511_034 p16",
+      "metadata": [
+        {
+          "label": "streets",
+          "value": "7"
+        },
+        {
+          "label": "intersections",
+          "value": "12"
+        },
+        {
+          "label": "confidence",
+          "value": "0.99"
+        },
+        {
+          "label": "confidence_model",
+          "value": "corpus-v2"
+        }
+      ],
+      "created": "2026-10-24T14:53:47Z",
+      "modified": "2026-10-24T14:53:47Z",
+      "motivation": "georeferencing",
+      "target": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0016/selector",
+        "type": "SpecificResource",
+        "source": {
+          "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0016",
+          "type": "ImageService3",
+          "width": 1417,
+          "height": 2038
+        },
+        "selector": {
+          "type": "SvgSelector",
+          "value": "<svg><polygon points=\"109.6,353.3 106.9,320.1 609.2,326.2 1311.5,321.9 1307.0,868.4 1314.7,867.8 1312.8,1027.5 1315.3,1725.9 955.9,1727.6 448.6,1734.8 104.4,1734.4 109.6,353.3\" /></svg>"
+        }
+      },
+      "body": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0016/gcps",
+        "type": "FeatureCollection",
+        "transformation": {
+          "type": "helmert"
+        },
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                449.0,
+                1024.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0305073,
+                40.7387315
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                909.0,
+                324.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0290253,
+                40.7398049
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0017/georef",
+      "type": "Annotation",
+      "@context": [
+        "http://iiif.io/api/extension/georef/1/context.json",
+        "http://iiif.io/api/presentation/3/context.json"
+      ],
+      "label": "Hudson Co., New-Jersey | 1951 | sanborn05511_034 p17",
+      "metadata": [
+        {
+          "label": "streets",
+          "value": "7"
+        },
+        {
+          "label": "intersections",
+          "value": "12"
+        },
+        {
+          "label": "confidence",
+          "value": "0.99"
+        },
+        {
+          "label": "confidence_model",
+          "value": "corpus-v2"
+        }
+      ],
+      "created": "2026-10-24T14:53:47Z",
+      "modified": "2026-10-24T14:53:47Z",
+      "motivation": "georeferencing",
+      "target": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0017/selector",
+        "type": "SpecificResource",
+        "source": {
+          "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0017",
+          "type": "ImageService3",
+          "width": 1428,
+          "height": 2038
+        },
+        "selector": {
+          "type": "SvgSelector",
+          "value": "<svg><polygon points=\"615.6,1639.9 116.8,1635.1 113.0,1602.6 111.6,975.2 120.5,903.4 120.2,610.1 115.0,426.0 501.8,428.8 940.9,425.7 1252.7,419.9 1285.5,610.0 1230.7,756.2 1316.7,966.0 1312.8,1633.8 615.6,1639.9\" /></svg>"
+        }
+      },
+      "body": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0017/gcps",
+        "type": "FeatureCollection",
+        "transformation": {
+          "type": "helmert"
+        },
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                115.0,
+                426.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0302637,
+                40.7423464
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                907.0,
+                426.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0283621,
+                40.7420104
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0018/georef",
+      "type": "Annotation",
+      "@context": [
+        "http://iiif.io/api/extension/georef/1/context.json",
+        "http://iiif.io/api/presentation/3/context.json"
+      ],
+      "label": "Hudson Co., New-Jersey | 1951 | sanborn05511_034 p18",
+      "metadata": [
+        {
+          "label": "streets",
+          "value": "7"
+        },
+        {
+          "label": "intersections",
+          "value": "11"
+        },
+        {
+          "label": "confidence",
+          "value": "0.99"
+        },
+        {
+          "label": "confidence_model",
+          "value": "corpus-v2"
+        }
+      ],
+      "created": "2026-10-24T14:53:47Z",
+      "modified": "2026-10-24T14:53:47Z",
+      "motivation": "georeferencing",
+      "target": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0018/selector",
+        "type": "SpecificResource",
+        "source": {
+          "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0018",
+          "type": "ImageService3",
+          "width": 1415,
+          "height": 2038
+        },
+        "selector": {
+          "type": "SvgSelector",
+          "value": "<svg><polygon points=\"94.7,1072.8 102.7,1009.5 87.2,338.2 423.7,328.2 890.3,320.2 886.5,162.9 1274.9,316.1 1303.9,1031.2 1307.7,1031.5 1308.8,1067.8 1305.7,1067.8 1254.5,1727.7 940.1,1737.3 497.4,1745.7 107.5,1747.4 94.7,1072.8\" /></svg>"
+        }
+      },
+      "body": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0018/gcps",
+        "type": "FeatureCollection",
+        "transformation": {
+          "type": "helmert"
+        },
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                99.0,
+                1040.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0298711,
+                40.7436228
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                906.0,
+                1738.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0283621,
+                40.7420104
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0019/georef",
+      "type": "Annotation",
+      "@context": [
+        "http://iiif.io/api/extension/georef/1/context.json",
+        "http://iiif.io/api/presentation/3/context.json"
+      ],
+      "label": "Hudson Co., New-Jersey | 1951 | sanborn05511_034 p19",
+      "metadata": [
+        {
+          "label": "streets",
+          "value": "7"
+        },
+        {
+          "label": "intersections",
+          "value": "11"
+        },
+        {
+          "label": "confidence",
+          "value": "0.99"
+        },
+        {
+          "label": "confidence_model",
+          "value": "corpus-v2"
+        }
+      ],
+      "created": "2026-10-24T14:53:47Z",
+      "modified": "2026-10-24T14:53:47Z",
+      "motivation": "georeferencing",
+      "target": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0019/selector",
+        "type": "SpecificResource",
+        "source": {
+          "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0019",
+          "type": "ImageService3",
+          "width": 1410,
+          "height": 2038
+        },
+        "selector": {
+          "type": "SvgSelector",
+          "value": "<svg><polygon points=\"1287.0,1738.4 900.9,1578.5 902.0,1736.0 434.9,1736.1 98.0,1740.5 96.5,1033.1 103.4,331.8 503.7,332.7 940.0,339.0 1290.6,337.9 1344.0,463.7 1340.0,905.7 1313.0,1016.5 1220.0,1067.7 1278.7,1387.8 1287.0,1738.4\" /></svg>"
+        }
+      },
+      "body": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0019/gcps",
+        "type": "FeatureCollection",
+        "transformation": {
+          "type": "helmert"
+        },
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                902.0,
+                1736.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0275723,
+                40.7445679
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                443.0,
+                332.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0279033,
+                40.74729
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0020/georef",
+      "type": "Annotation",
+      "@context": [
+        "http://iiif.io/api/extension/georef/1/context.json",
+        "http://iiif.io/api/presentation/3/context.json"
+      ],
+      "label": "Hudson Co., New-Jersey | 1951 | sanborn05511_034 p20",
+      "metadata": [
+        {
+          "label": "streets",
+          "value": "0"
+        },
+        {
+          "label": "intersections",
+          "value": "0"
+        },
+        {
+          "label": "confidence",
+          "value": "0.96"
+        },
+        {
+          "label": "confidence_model",
+          "value": "corpus-v2"
+        }
+      ],
+      "created": "2026-10-24T14:53:47Z",
+      "modified": "2026-10-24T14:53:47Z",
+      "motivation": "georeferencing",
+      "target": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0020/selector",
+        "type": "SpecificResource",
+        "source": {
+          "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0020",
+          "type": "ImageService3",
+          "width": 1417,
+          "height": 2038
+        },
+        "selector": {
+          "type": "SvgSelector",
+          "value": "<svg><polygon points=\"87.5,1094.4 81.5,344.2 81.3,287.9 363.8,283.3 849.2,279.8 922.4,375.7 1152.2,319.8 1124.5,174.3 1198.0,164.0 1314.7,736.8 1341.7,1597.7 1276.5,1704.9 1305.4,1770.5 949.9,1776.8 507.2,1776.9 101.2,1782.0 87.5,1094.4\" /></svg>"
+        }
+      },
+      "body": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0020/gcps",
+        "type": "FeatureCollection",
+        "transformation": {
+          "type": "helmert"
+        },
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                87.0,
+                1782.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.02874537698763,
+                40.747436224085035
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                903.0,
+                1076.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0264336730991,
+                40.748335547423196
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0021/georef",
+      "type": "Annotation",
+      "@context": [
+        "http://iiif.io/api/extension/georef/1/context.json",
+        "http://iiif.io/api/presentation/3/context.json"
+      ],
+      "label": "Hudson Co., New-Jersey | 1951 | sanborn05511_034 p21",
+      "metadata": [
+        {
+          "label": "streets",
+          "value": "7"
+        },
+        {
+          "label": "intersections",
+          "value": "12"
+        },
+        {
+          "label": "confidence",
+          "value": "0.99"
+        },
+        {
+          "label": "confidence_model",
+          "value": "corpus-v2"
+        }
+      ],
+      "created": "2026-10-24T14:53:47Z",
+      "modified": "2026-10-24T14:53:47Z",
+      "motivation": "georeferencing",
+      "target": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0021/selector",
+        "type": "SpecificResource",
+        "source": {
+          "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0021",
+          "type": "ImageService3",
+          "width": 1410,
+          "height": 2038
+        },
+        "selector": {
+          "type": "SvgSelector",
+          "value": "<svg><polygon points=\"519.1,1947.3 236.3,1947.6 236.7,1328.5 244.8,93.0 1050.6,98.6 1050.5,111.3 1001.4,115.1 1068.0,274.5 1051.7,1704.9 999.9,1944.4 1005.0,1951.2 519.1,1947.3\" /></svg>"
+        }
+      },
+      "body": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0021/gcps",
+        "type": "FeatureCollection",
+        "transformation": {
+          "type": "helmert"
+        },
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                237.0,
+                1290.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.027555,
+                40.7512559
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                585.0,
+                583.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0263613,
+                40.752372
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0022/georef",
+      "type": "Annotation",
+      "@context": [
+        "http://iiif.io/api/extension/georef/1/context.json",
+        "http://iiif.io/api/presentation/3/context.json"
+      ],
+      "label": "Hudson Co., New-Jersey | 1951 | sanborn05511_034 p22",
+      "metadata": [
+        {
+          "label": "streets",
+          "value": "0"
+        },
+        {
+          "label": "intersections",
+          "value": "0"
+        },
+        {
+          "label": "confidence",
+          "value": "0.97"
+        },
+        {
+          "label": "confidence_model",
+          "value": "corpus-v2"
+        }
+      ],
+      "created": "2026-10-24T14:53:47Z",
+      "modified": "2026-10-24T14:53:47Z",
+      "motivation": "georeferencing",
+      "target": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0022/selector",
+        "type": "SpecificResource",
+        "source": {
+          "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0022",
+          "type": "ImageService3",
+          "width": 1419,
+          "height": 2038
+        },
+        "selector": {
+          "type": "SvgSelector",
+          "value": "<svg><polygon points=\"1294.3,1781.3 1249.7,1971.0 893.8,1980.7 262.9,1868.9 179.7,1769.3 103.9,1298.8 158.8,214.7 92.2,158.9 94.2,105.6 288.3,102.9 1270.4,97.5 1273.4,928.3 1275.7,1107.1 1289.0,1418.5 1308.6,1458.5 1256.3,1484.2 1322.3,1773.5 1294.3,1781.3\" /></svg>"
+        }
+      },
+      "body": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0022/gcps",
+        "type": "FeatureCollection",
+        "transformation": {
+          "type": "helmert"
+        },
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                497.0,
+                110.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.04195731317903,
+                40.73938813497333
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                1280.0,
+                110.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.04008885293653,
+                40.73905283386867
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0023/georef",
+      "type": "Annotation",
+      "@context": [
+        "http://iiif.io/api/extension/georef/1/context.json",
+        "http://iiif.io/api/presentation/3/context.json"
+      ],
+      "label": "Hudson Co., New-Jersey | 1951 | sanborn05511_034 p23",
+      "metadata": [
+        {
+          "label": "streets",
+          "value": "7"
+        },
+        {
+          "label": "intersections",
+          "value": "7"
+        },
+        {
+          "label": "confidence",
+          "value": "1.00"
+        },
+        {
+          "label": "confidence_model",
+          "value": "corpus-v2"
+        }
+      ],
+      "created": "2026-10-24T14:53:47Z",
+      "modified": "2026-10-24T14:53:47Z",
+      "motivation": "georeferencing",
+      "target": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0023/selector",
+        "type": "SpecificResource",
+        "source": {
+          "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0023",
+          "type": "ImageService3",
+          "width": 1406,
+          "height": 2038
+        },
+        "selector": {
+          "type": "SvgSelector",
+          "value": "<svg><polygon points=\"95.8,1638.1 148.4,1612.7 129.1,1572.5 118.2,1260.6 117.4,1081.6 121.0,249.7 1294.0,252.0 1293.8,1033.0 1299.6,1080.6 1242.7,1106.2 1218.7,1283.5 1287.8,1283.8 1162.9,1916.5 865.9,1984.3 654.1,1905.9 314.1,1886.7 159.6,1928.3 95.8,1638.1\" /></svg>"
+        }
+      },
+      "body": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0023/gcps",
+        "type": "FeatureCollection",
+        "transformation": {
+          "type": "helmert"
+        },
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                510.0,
+                1263.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0397286,
+                40.7370856
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                1294.0,
+                252.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0373053,
+                40.7385905
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0024/georef",
+      "type": "Annotation",
+      "@context": [
+        "http://iiif.io/api/extension/georef/1/context.json",
+        "http://iiif.io/api/presentation/3/context.json"
+      ],
+      "label": "Hudson Co., New-Jersey | 1951 | sanborn05511_034 p24",
+      "metadata": [
+        {
+          "label": "streets",
+          "value": "6"
+        },
+        {
+          "label": "intersections",
+          "value": "5"
+        },
+        {
+          "label": "confidence",
+          "value": "0.98"
+        },
+        {
+          "label": "confidence_model",
+          "value": "corpus-v2"
+        }
+      ],
+      "created": "2026-10-24T14:53:47Z",
+      "modified": "2026-10-24T14:53:47Z",
+      "motivation": "georeferencing",
+      "target": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0024/selector",
+        "type": "SpecificResource",
+        "source": {
+          "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0024",
+          "type": "ImageService3",
+          "width": 1419,
+          "height": 2038
+        },
+        "selector": {
+          "type": "SvgSelector",
+          "value": "<svg><polygon points=\"195.4,1167.9 127.3,1168.2 149.4,993.4 205.3,967.7 199.2,921.0 193.0,152.0 919.1,152.3 1346.3,153.6 1345.8,446.8 1348.6,543.8 1349.0,911.9 1353.0,1160.2 1318.4,1161.4 1328.3,1894.5 1082.8,1994.7 657.4,2000.0 160.4,1889.8 85.2,1790.0 77.5,1791.8 195.4,1167.9\" /></svg>"
+        }
+      },
+      "body": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0024/gcps",
+        "type": "FeatureCollection",
+        "transformation": {
+          "type": "helmert"
+        },
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                193.0,
+                152.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0373053,
+                40.7385905
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                967.0,
+                152.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.035432,
+                40.7382538
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0025/georef",
+      "type": "Annotation",
+      "@context": [
+        "http://iiif.io/api/extension/georef/1/context.json",
+        "http://iiif.io/api/presentation/3/context.json"
+      ],
+      "label": "Hudson Co., New-Jersey | 1951 | sanborn05511_034 p25",
+      "metadata": [
+        {
+          "label": "streets",
+          "value": "0"
+        },
+        {
+          "label": "intersections",
+          "value": "0"
+        },
+        {
+          "label": "confidence",
+          "value": "0.99"
+        },
+        {
+          "label": "confidence_model",
+          "value": "corpus-v2"
+        }
+      ],
+      "created": "2026-10-24T14:53:47Z",
+      "modified": "2026-10-24T14:53:47Z",
+      "motivation": "georeferencing",
+      "target": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0025/selector",
+        "type": "SpecificResource",
+        "source": {
+          "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0025",
+          "type": "ImageService3",
+          "width": 1406,
+          "height": 2038
+        },
+        "selector": {
+          "type": "SvgSelector",
+          "value": "<svg><polygon points=\"94.5,1215.4 129.8,1214.5 127.3,961.5 129.3,586.4 127.0,487.5 129.4,188.9 562.1,186.8 954.0,191.5 1305.0,192.1 1311.2,694.5 1311.2,1217.8 1315.4,1217.9 1312.0,2007.2 1225.6,1962.4 157.6,1939.3 100.0,1962.4 94.5,1215.4\" /></svg>"
+        }
+      },
+      "body": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0025/gcps",
+        "type": "FeatureCollection",
+        "transformation": {
+          "type": "helmert"
+        },
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                521.0,
+                1230.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.03415450394247,
+                40.73604623996575
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                135.0,
+                192.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.03450321057483,
+                40.738077885567044
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0026/georef",
+      "type": "Annotation",
+      "@context": [
+        "http://iiif.io/api/extension/georef/1/context.json",
+        "http://iiif.io/api/presentation/3/context.json"
+      ],
+      "label": "Hudson Co., New-Jersey | 1951 | sanborn05511_034 p26",
+      "metadata": [
+        {
+          "label": "streets",
+          "value": "7"
+        },
+        {
+          "label": "intersections",
+          "value": "12"
+        },
+        {
+          "label": "confidence",
+          "value": "0.99"
+        },
+        {
+          "label": "confidence_model",
+          "value": "corpus-v2"
+        }
+      ],
+      "created": "2026-10-24T14:53:47Z",
+      "modified": "2026-10-24T14:53:47Z",
+      "motivation": "georeferencing",
+      "target": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0026/selector",
+        "type": "SpecificResource",
+        "source": {
+          "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0026",
+          "type": "ImageService3",
+          "width": 1419,
+          "height": 2038
+        },
+        "selector": {
+          "type": "SvgSelector",
+          "value": "<svg><polygon points=\"124.6,1715.8 125.0,979.9 129.9,315.1 521.9,313.9 1304.0,317.7 1296.0,1720.0 124.6,1715.8\" /></svg>"
+        }
+      },
+      "body": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0026/gcps",
+        "type": "FeatureCollection",
+        "transformation": {
+          "type": "helmert"
+        },
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                125.0,
+                1013.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0397225,
+                40.7403529
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                1296.0,
+                1720.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0373053,
+                40.7385905
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0027/georef",
+      "type": "Annotation",
+      "@context": [
+        "http://iiif.io/api/extension/georef/1/context.json",
+        "http://iiif.io/api/presentation/3/context.json"
+      ],
+      "label": "Hudson Co., New-Jersey | 1951 | sanborn05511_034 p27",
+      "metadata": [
+        {
+          "label": "streets",
+          "value": "0"
+        },
+        {
+          "label": "intersections",
+          "value": "0"
+        },
+        {
+          "label": "confidence",
+          "value": "0.98"
+        },
+        {
+          "label": "confidence_model",
+          "value": "corpus-v2"
+        }
+      ],
+      "created": "2026-10-24T14:53:47Z",
+      "modified": "2026-10-24T14:53:47Z",
+      "motivation": "georeferencing",
+      "target": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0027/selector",
+        "type": "SpecificResource",
+        "source": {
+          "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0027",
+          "type": "ImageService3",
+          "width": 1411,
+          "height": 2038
+        },
+        "selector": {
+          "type": "SvgSelector",
+          "value": "<svg><polygon points=\"139.9,391.8 909.3,403.4 958.2,404.8 1304.2,414.8 1292.3,1117.6 1278.5,1821.3 846.2,1809.3 111.5,1791.0 139.9,391.8\" /></svg>"
+        }
+      },
+      "body": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0027/gcps",
+        "type": "FeatureCollection",
+        "transformation": {
+          "type": "helmert"
+        },
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                117.0,
+                1794.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.03729349466097,
+                40.73858286879528
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                507.0,
+                1096.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.03600105094168,
+                40.73970414078462
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0028/georef",
+      "type": "Annotation",
+      "@context": [
+        "http://iiif.io/api/extension/georef/1/context.json",
+        "http://iiif.io/api/presentation/3/context.json"
+      ],
+      "label": "Hudson Co., New-Jersey | 1951 | sanborn05511_034 p28",
+      "metadata": [
+        {
+          "label": "streets",
+          "value": "7"
+        },
+        {
+          "label": "intersections",
+          "value": "12"
+        },
+        {
+          "label": "confidence",
+          "value": "0.99"
+        },
+        {
+          "label": "confidence_model",
+          "value": "corpus-v2"
+        }
+      ],
+      "created": "2026-10-24T14:53:47Z",
+      "modified": "2026-10-24T14:53:47Z",
+      "motivation": "georeferencing",
+      "target": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0028/selector",
+        "type": "SpecificResource",
+        "source": {
+          "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0028",
+          "type": "ImageService3",
+          "width": 1419,
+          "height": 2038
+        },
+        "selector": {
+          "type": "SvgSelector",
+          "value": "<svg><polygon points=\"127.0,1042.0 121.7,332.9 909.9,326.4 1302.5,326.6 1305.4,360.1 1309.0,1748.0 957.1,1749.6 564.3,1747.3 130.5,1752.0 127.0,1042.0\" /></svg>"
+        }
+      },
+      "body": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0028/gcps",
+        "type": "FeatureCollection",
+        "transformation": {
+          "type": "helmert"
+        },
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                521.0,
+                1748.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0335872,
+                40.7379268
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                1309.0,
+                1748.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0317198,
+                40.7375912
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0029/georef",
+      "type": "Annotation",
+      "@context": [
+        "http://iiif.io/api/extension/georef/1/context.json",
+        "http://iiif.io/api/presentation/3/context.json"
+      ],
+      "label": "Hudson Co., New-Jersey | 1951 | sanborn05511_034 p29",
+      "metadata": [
+        {
+          "label": "streets",
+          "value": "6"
+        },
+        {
+          "label": "intersections",
+          "value": "8"
+        },
+        {
+          "label": "confidence",
+          "value": "0.99"
+        },
+        {
+          "label": "confidence_model",
+          "value": "corpus-v2"
+        }
+      ],
+      "created": "2026-10-24T14:53:47Z",
+      "modified": "2026-10-24T14:53:47Z",
+      "motivation": "georeferencing",
+      "target": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0029/selector",
+        "type": "SpecificResource",
+        "source": {
+          "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0029",
+          "type": "ImageService3",
+          "width": 1403,
+          "height": 2038
+        },
+        "selector": {
+          "type": "SvgSelector",
+          "value": "<svg><polygon points=\"105.0,1685.4 107.0,1013.1 99.2,456.2 495.0,459.7 892.4,471.7 892.4,453.9 1276.5,456.2 1278.8,1016.5 1279.8,1686.1 930.5,1682.7 881.2,1682.2 105.0,1685.4\" /></svg>"
+        }
+      },
+      "body": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0029/gcps",
+        "type": "FeatureCollection",
+        "transformation": {
+          "type": "helmert"
+        },
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                495.0,
+                458.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0349252,
+                40.7431728
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                1279.0,
+                978.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0333506,
+                40.7419113
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0030/georef",
+      "type": "Annotation",
+      "@context": [
+        "http://iiif.io/api/extension/georef/1/context.json",
+        "http://iiif.io/api/presentation/3/context.json"
+      ],
+      "label": "Hudson Co., New-Jersey | 1951 | sanborn05511_034 p30",
+      "metadata": [
+        {
+          "label": "streets",
+          "value": "7"
+        },
+        {
+          "label": "intersections",
+          "value": "12"
+        },
+        {
+          "label": "confidence",
+          "value": "0.99"
+        },
+        {
+          "label": "confidence_model",
+          "value": "corpus-v2"
+        }
+      ],
+      "created": "2026-10-24T14:53:47Z",
+      "modified": "2026-10-24T14:53:47Z",
+      "motivation": "georeferencing",
+      "target": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0030/selector",
+        "type": "SpecificResource",
+        "source": {
+          "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0030",
+          "type": "ImageService3",
+          "width": 1417,
+          "height": 2038
+        },
+        "selector": {
+          "type": "SvgSelector",
+          "value": "<svg><polygon points=\"110.0,982.3 109.5,423.4 470.8,422.4 861.1,425.5 1290.1,433.1 1294.5,619.0 1293.5,915.0 1284.2,987.5 1282.8,1620.8 1286.5,1653.5 895.0,1650.0 109.0,1650.0 110.0,982.3\" /></svg>"
+        }
+      },
+      "body": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0030/gcps",
+        "type": "FeatureCollection",
+        "transformation": {
+          "type": "helmert"
+        },
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                109.0,
+                1650.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0337381,
+                40.7406379
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                895.0,
+                1650.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0318666,
+                40.7403139
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0031/georef",
+      "type": "Annotation",
+      "@context": [
+        "http://iiif.io/api/extension/georef/1/context.json",
+        "http://iiif.io/api/presentation/3/context.json"
+      ],
+      "label": "Hudson Co., New-Jersey | 1951 | sanborn05511_034 p31",
+      "metadata": [
+        {
+          "label": "streets",
+          "value": "9"
+        },
+        {
+          "label": "intersections",
+          "value": "20"
+        },
+        {
+          "label": "confidence",
+          "value": "0.99"
+        },
+        {
+          "label": "confidence_model",
+          "value": "corpus-v2"
+        }
+      ],
+      "created": "2026-10-24T14:53:47Z",
+      "modified": "2026-10-24T14:53:47Z",
+      "motivation": "georeferencing",
+      "target": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0031/selector",
+        "type": "SpecificResource",
+        "source": {
+          "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0031",
+          "type": "ImageService3",
+          "width": 1406,
+          "height": 2038
+        },
+        "selector": {
+          "type": "SvgSelector",
+          "value": "<svg><polygon points=\"110.9,1088.7 112.5,399.8 492.4,393.3 880.6,396.4 1266.5,397.0 1265.2,599.1 1268.5,1379.3 1269.2,1778.3 891.9,1778.0 892.0,1795.4 501.7,1785.5 113.0,1784.0 110.9,1088.7\" /></svg>"
+        }
+      },
+      "body": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0031/gcps",
+        "type": "FeatureCollection",
+        "transformation": {
+          "type": "helmert"
+        },
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                113.0,
+                1784.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0358634,
+                40.7433408
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                885.0,
+                805.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0334405,
+                40.7447967
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0032/georef",
+      "type": "Annotation",
+      "@context": [
+        "http://iiif.io/api/extension/georef/1/context.json",
+        "http://iiif.io/api/presentation/3/context.json"
+      ],
+      "label": "Hudson Co., New-Jersey | 1951 | sanborn05511_034 p32",
+      "metadata": [
+        {
+          "label": "streets",
+          "value": "7"
+        },
+        {
+          "label": "intersections",
+          "value": "12"
+        },
+        {
+          "label": "confidence",
+          "value": "0.99"
+        },
+        {
+          "label": "confidence_model",
+          "value": "corpus-v2"
+        }
+      ],
+      "created": "2026-10-24T14:53:47Z",
+      "modified": "2026-10-24T14:53:47Z",
+      "motivation": "georeferencing",
+      "target": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0032/selector",
+        "type": "SpecificResource",
+        "source": {
+          "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0032",
+          "type": "ImageService3",
+          "width": 1417,
+          "height": 2038
+        },
+        "selector": {
+          "type": "SvgSelector",
+          "value": "<svg><polygon points=\"114.1,1332.5 115.5,537.6 118.0,331.8 903.0,330.0 1296.8,330.9 1302.5,1005.3 1293.7,1068.7 1296.8,1746.3 866.4,1739.5 474.8,1737.2 112.3,1739.0 114.1,1332.5\" /></svg>"
+        }
+      },
+      "body": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0032/gcps",
+        "type": "FeatureCollection",
+        "transformation": {
+          "type": "helmert"
+        },
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                903.0,
+                1034.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0308083,
+                40.74379
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                903.0,
+                330.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0304233,
+                40.7450554
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0033/georef",
+      "type": "Annotation",
+      "@context": [
+        "http://iiif.io/api/extension/georef/1/context.json",
+        "http://iiif.io/api/presentation/3/context.json"
+      ],
+      "label": "Hudson Co., New-Jersey | 1951 | sanborn05511_034 p33",
+      "metadata": [
+        {
+          "label": "streets",
+          "value": "3"
+        },
+        {
+          "label": "intersections",
+          "value": "1"
+        },
+        {
+          "label": "confidence",
+          "value": "0.41"
+        },
+        {
+          "label": "confidence_model",
+          "value": "corpus-v2"
+        }
+      ],
+      "created": "2026-10-24T14:53:47Z",
+      "modified": "2026-10-24T14:53:47Z",
+      "motivation": "georeferencing",
+      "target": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0033/selector",
+        "type": "SpecificResource",
+        "source": {
+          "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0033",
+          "type": "ImageService3",
+          "width": 1406,
+          "height": 2038
+        },
+        "selector": {
+          "type": "SvgSelector",
+          "value": "<svg><polygon points=\"1111.3,175.7 1118.8,810.5 1117.3,864.0 1184.6,919.5 1139.4,2008.1 1119.2,1889.0 921.2,1877.7 773.3,1734.0 384.5,1709.8 289.7,1507.9 398.5,1218.4 332.5,889.4 451.6,672.4 395.8,445.9 341.1,436.9 312.0,136.3 446.6,73.2 623.0,179.8 840.7,88.7 1050.9,79.3 1111.3,175.7\" /></svg>"
+        }
+      },
+      "body": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0033/gcps",
+        "type": "FeatureCollection",
+        "transformation": {
+          "type": "polynomial",
+          "options": {
+            "order": 1
+          }
+        },
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                0.0,
+                0.0
+              ],
+              "type": "corner"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0450966408121,
+                40.74152071076824
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                1406.0,
+                0.0
+              ],
+              "type": "corner"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.04176145867655,
+                40.740898199859195
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                1406.0,
+                2038.0
+              ],
+              "type": "corner"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.04295240220205,
+                40.73723540097982
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                0.0,
+                2038.0
+              ],
+              "type": "corner"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0462875843376,
+                40.73785791188887
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                1110.0,
+                97.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0425191,
+                40.7408547
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0034/georef",
+      "type": "Annotation",
+      "@context": [
+        "http://iiif.io/api/extension/georef/1/context.json",
+        "http://iiif.io/api/presentation/3/context.json"
+      ],
+      "label": "Hudson Co., New-Jersey | 1951 | sanborn05511_034 p34",
+      "metadata": [
+        {
+          "label": "streets",
+          "value": "7"
+        },
+        {
+          "label": "intersections",
+          "value": "10"
+        },
+        {
+          "label": "confidence",
+          "value": "0.95"
+        },
+        {
+          "label": "confidence_model",
+          "value": "corpus-v2"
+        }
+      ],
+      "created": "2026-10-24T14:53:47Z",
+      "modified": "2026-10-24T14:53:47Z",
+      "motivation": "georeferencing",
+      "target": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0034/selector",
+        "type": "SpecificResource",
+        "source": {
+          "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0034",
+          "type": "ImageService3",
+          "width": 1413,
+          "height": 2038
+        },
+        "selector": {
+          "type": "SvgSelector",
+          "value": "<svg><polygon points=\"350.4,1743.7 158.0,1746.0 157.6,1119.2 99.0,1023.4 111.4,1023.0 49.3,852.8 95.4,450.3 88.2,376.3 545.9,350.1 937.9,364.9 937.7,354.1 1318.8,352.3 1318.8,1011.2 1323.7,1740.6 350.4,1743.7\" /></svg>"
+        }
+      },
+      "body": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0034/gcps",
+        "type": "FeatureCollection",
+        "transformation": {
+          "type": "helmert"
+        },
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                158.0,
+                1746.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.042916,
+                40.7395686
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                1319.0,
+                1044.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0397225,
+                40.7403529
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0035/georef",
+      "type": "Annotation",
+      "@context": [
+        "http://iiif.io/api/extension/georef/1/context.json",
+        "http://iiif.io/api/presentation/3/context.json"
+      ],
+      "label": "Hudson Co., New-Jersey | 1951 | sanborn05511_034 p35",
+      "metadata": [
+        {
+          "label": "streets",
+          "value": "6"
+        },
+        {
+          "label": "intersections",
+          "value": "7"
+        },
+        {
+          "label": "confidence",
+          "value": "0.97"
+        },
+        {
+          "label": "confidence_model",
+          "value": "corpus-v2"
+        }
+      ],
+      "created": "2026-10-24T14:53:47Z",
+      "modified": "2026-10-24T14:53:47Z",
+      "motivation": "georeferencing",
+      "target": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0035/selector",
+        "type": "SpecificResource",
+        "source": {
+          "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0035",
+          "type": "ImageService3",
+          "width": 1406,
+          "height": 2038
+        },
+        "selector": {
+          "type": "SvgSelector",
+          "value": "<svg><polygon points=\"967.2,1659.9 967.4,1670.7 575.8,1654.1 118.3,1678.1 66.0,1109.1 100.0,614.4 190.8,431.3 192.6,408.4 232.4,417.5 526.2,419.4 663.6,440.1 745.6,445.1 1348.0,449.0 1350.4,957.1 1348.0,1660.0 967.2,1659.9\" /></svg>"
+        }
+      },
+      "body": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0035/gcps",
+        "type": "FeatureCollection",
+        "transformation": {
+          "type": "helmert"
+        },
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                1348.0,
+                1660.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0393323,
+                40.7416155
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                1348.0,
+                449.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0386614,
+                40.7438299
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0036/georef",
+      "type": "Annotation",
+      "@context": [
+        "http://iiif.io/api/extension/georef/1/context.json",
+        "http://iiif.io/api/presentation/3/context.json"
+      ],
+      "label": "Hudson Co., New-Jersey | 1951 | sanborn05511_034 p36",
+      "metadata": [
+        {
+          "label": "streets",
+          "value": "7"
+        },
+        {
+          "label": "intersections",
+          "value": "12"
+        },
+        {
+          "label": "confidence",
+          "value": "0.99"
+        },
+        {
+          "label": "confidence_model",
+          "value": "corpus-v2"
+        }
+      ],
+      "created": "2026-10-24T14:53:47Z",
+      "modified": "2026-10-24T14:53:47Z",
+      "motivation": "georeferencing",
+      "target": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0036/selector",
+        "type": "SpecificResource",
+        "source": {
+          "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0036",
+          "type": "ImageService3",
+          "width": 1403,
+          "height": 2038
+        },
+        "selector": {
+          "type": "SvgSelector",
+          "value": "<svg><polygon points=\"493.4,1663.4 104.7,1665.7 107.0,962.0 104.5,453.2 529.6,453.5 882.1,451.8 1265.6,454.3 1272.2,1002.9 1269.0,1665.0 493.4,1663.4\" /></svg>"
+        }
+      },
+      "body": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0036/gcps",
+        "type": "FeatureCollection",
+        "transformation": {
+          "type": "helmert"
+        },
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                107.0,
+                962.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0389372,
+                40.7428997
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                1269.0,
+                1665.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0365256,
+                40.7411284
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0037/georef",
+      "type": "Annotation",
+      "@context": [
+        "http://iiif.io/api/extension/georef/1/context.json",
+        "http://iiif.io/api/presentation/3/context.json"
+      ],
+      "label": "Hudson Co., New-Jersey | 1951 | sanborn05511_034 p37",
+      "metadata": [
+        {
+          "label": "streets",
+          "value": "7"
+        },
+        {
+          "label": "intersections",
+          "value": "11"
+        },
+        {
+          "label": "confidence",
+          "value": "0.95"
+        },
+        {
+          "label": "confidence_model",
+          "value": "corpus-v2"
+        }
+      ],
+      "created": "2026-10-24T14:53:47Z",
+      "modified": "2026-10-24T14:53:47Z",
+      "motivation": "georeferencing",
+      "target": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0037/selector",
+        "type": "SpecificResource",
+        "source": {
+          "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0037",
+          "type": "ImageService3",
+          "width": 1414,
+          "height": 2038
+        },
+        "selector": {
+          "type": "SvgSelector",
+          "value": "<svg><polygon points=\"129.7,1482.3 76.2,587.6 185.0,370.8 306.5,314.6 275.7,172.8 357.4,147.4 538.1,415.4 553.2,321.4 617.5,339.2 1296.3,351.1 1286.2,1020.1 1276.1,1756.0 668.0,1745.1 585.3,1739.1 446.9,1716.5 150.3,1711.2 110.2,1701.5 129.7,1482.3\" /></svg>"
+        }
+      },
+      "body": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0037/gcps",
+        "type": "FeatureCollection",
+        "transformation": {
+          "type": "helmert"
+        },
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                508.0,
+                1040.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0401291,
+                40.7454334
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                888.0,
+                1749.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.039588,
+                40.7439958
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0038/georef",
+      "type": "Annotation",
+      "@context": [
+        "http://iiif.io/api/extension/georef/1/context.json",
+        "http://iiif.io/api/presentation/3/context.json"
+      ],
+      "label": "Hudson Co., New-Jersey | 1951 | sanborn05511_034 p38",
+      "metadata": [
+        {
+          "label": "streets",
+          "value": "0"
+        },
+        {
+          "label": "intersections",
+          "value": "0"
+        },
+        {
+          "label": "confidence",
+          "value": "0.99"
+        },
+        {
+          "label": "confidence_model",
+          "value": "corpus-v2"
+        }
+      ],
+      "created": "2026-10-24T14:53:47Z",
+      "modified": "2026-10-24T14:53:47Z",
+      "motivation": "georeferencing",
+      "target": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0038/selector",
+        "type": "SpecificResource",
+        "source": {
+          "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0038",
+          "type": "ImageService3",
+          "width": 1403,
+          "height": 2038
+        },
+        "selector": {
+          "type": "SvgSelector",
+          "value": "<svg><polygon points=\"105.0,1016.1 109.1,349.8 1280.0,359.2 1271.8,1052.9 1267.3,1753.2 882.3,1749.6 528.3,1750.4 101.5,1749.0 105.0,1016.1\" /></svg>"
+        }
+      },
+      "body": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0038/gcps",
+        "type": "FeatureCollection",
+        "transformation": {
+          "type": "helmert"
+        },
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                495.0,
+                1054.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.03733747052033,
+                40.74493201051666
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                1265.0,
+                356.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0351076161488,
+                40.745884201257304
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0039/georef",
+      "type": "Annotation",
+      "@context": [
+        "http://iiif.io/api/extension/georef/1/context.json",
+        "http://iiif.io/api/presentation/3/context.json"
+      ],
+      "label": "Hudson Co., New-Jersey | 1951 | sanborn05511_034 p39",
+      "metadata": [
+        {
+          "label": "streets",
+          "value": "6"
+        },
+        {
+          "label": "intersections",
+          "value": "6"
+        },
+        {
+          "label": "confidence",
+          "value": "0.95"
+        },
+        {
+          "label": "confidence_model",
+          "value": "corpus-v2"
+        }
+      ],
+      "created": "2026-10-24T14:53:47Z",
+      "modified": "2026-10-24T14:53:47Z",
+      "motivation": "georeferencing",
+      "target": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0039/selector",
+        "type": "SpecificResource",
+        "source": {
+          "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0039",
+          "type": "ImageService3",
+          "width": 1414,
+          "height": 2038
+        },
+        "selector": {
+          "type": "SvgSelector",
+          "value": "<svg><polygon points=\"466.4,1731.0 402.4,1714.4 388.9,1807.9 205.3,1544.9 282.6,1519.5 247.4,580.8 270.2,457.1 305.3,421.2 753.4,399.4 754.1,397.1 758.2,390.2 764.7,385.1 787.9,379.9 1087.0,375.8 1099.5,375.6 1140.0,376.0 1132.0,1001.9 1140.0,1732.0 466.4,1731.0\" /></svg>"
+        }
+      },
+      "body": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0039/gcps",
+        "type": "FeatureCollection",
+        "transformation": {
+          "type": "helmert"
+        },
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                1140.0,
+                1732.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0378805,
+                40.7463729
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                1140.0,
+                376.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0371152,
+                40.7488455
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0040/georef",
+      "type": "Annotation",
+      "@context": [
+        "http://iiif.io/api/extension/georef/1/context.json",
+        "http://iiif.io/api/presentation/3/context.json"
+      ],
+      "label": "Hudson Co., New-Jersey | 1951 | sanborn05511_034 p40",
+      "metadata": [
+        {
+          "label": "streets",
+          "value": "7"
+        },
+        {
+          "label": "intersections",
+          "value": "12"
+        },
+        {
+          "label": "confidence",
+          "value": "0.99"
+        },
+        {
+          "label": "confidence_model",
+          "value": "corpus-v2"
+        }
+      ],
+      "created": "2026-10-24T14:53:47Z",
+      "modified": "2026-10-24T14:53:47Z",
+      "motivation": "georeferencing",
+      "target": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0040/selector",
+        "type": "SpecificResource",
+        "source": {
+          "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0040",
+          "type": "ImageService3",
+          "width": 1405,
+          "height": 2038
+        },
+        "selector": {
+          "type": "SvgSelector",
+          "value": "<svg><polygon points=\"136.7,1710.7 130.0,980.8 139.3,355.2 873.5,353.3 1262.9,357.1 1295.7,338.1 1299.7,981.2 1302.8,1714.1 136.7,1710.7\" /></svg>"
+        }
+      },
+      "body": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0040/gcps",
+        "type": "FeatureCollection",
+        "transformation": {
+          "type": "helmert"
+        },
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                525.0,
+                1712.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0369457,
+                40.7462058
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                525.0,
+                1012.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0365538,
+                40.7474833
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0041/georef",
+      "type": "Annotation",
+      "@context": [
+        "http://iiif.io/api/extension/georef/1/context.json",
+        "http://iiif.io/api/presentation/3/context.json"
+      ],
+      "label": "Hudson Co., New-Jersey | 1951 | sanborn05511_034 p41",
+      "metadata": [
+        {
+          "label": "streets",
+          "value": "7"
+        },
+        {
+          "label": "intersections",
+          "value": "12"
+        },
+        {
+          "label": "confidence",
+          "value": "0.99"
+        },
+        {
+          "label": "confidence_model",
+          "value": "corpus-v2"
+        }
+      ],
+      "created": "2026-10-24T14:53:47Z",
+      "modified": "2026-10-24T14:53:47Z",
+      "motivation": "georeferencing",
+      "target": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0041/selector",
+        "type": "SpecificResource",
+        "source": {
+          "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0041",
+          "type": "ImageService3",
+          "width": 1414,
+          "height": 2038
+        },
+        "selector": {
+          "type": "SvgSelector",
+          "value": "<svg><polygon points=\"104.4,1019.2 102.3,373.4 139.3,353.7 492.1,358.0 1266.9,357.1 1267.3,1760.6 878.7,1757.2 487.8,1751.2 105.2,1755.0 104.4,1019.2\" /></svg>"
+        }
+      },
+      "body": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0041/gcps",
+        "type": "FeatureCollection",
+        "transformation": {
+          "type": "helmert"
+        },
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                1268.0,
+                1054.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.031896,
+                40.7466624
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                488.0,
+                358.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0333856,
+                40.7482535
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0042/georef",
+      "type": "Annotation",
+      "@context": [
+        "http://iiif.io/api/extension/georef/1/context.json",
+        "http://iiif.io/api/presentation/3/context.json"
+      ],
+      "label": "Hudson Co., New-Jersey | 1951 | sanborn05511_034 p42",
+      "metadata": [
+        {
+          "label": "streets",
+          "value": "0"
+        },
+        {
+          "label": "intersections",
+          "value": "0"
+        },
+        {
+          "label": "confidence",
+          "value": "0.99"
+        },
+        {
+          "label": "confidence_model",
+          "value": "corpus-v2"
+        }
+      ],
+      "created": "2026-10-24T14:53:47Z",
+      "modified": "2026-10-24T14:53:47Z",
+      "motivation": "georeferencing",
+      "target": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0042/selector",
+        "type": "SpecificResource",
+        "source": {
+          "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0042",
+          "type": "ImageService3",
+          "width": 1411,
+          "height": 2038
+        },
+        "selector": {
+          "type": "SvgSelector",
+          "value": "<svg><polygon points=\"122.6,362.8 908.1,355.9 1300.2,350.0 1306.1,1050.6 1320.4,1757.0 928.4,1762.3 146.9,1776.3 122.6,362.8\" /></svg>"
+        }
+      },
+      "body": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0042/gcps",
+        "type": "FeatureCollection",
+        "transformation": {
+          "type": "helmert"
+        },
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                531.0,
+                1776.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.03137466122735,
+                40.74520729569506
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                139.0,
+                360.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.03147453892917,
+                40.74792820349791
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0043/georef",
+      "type": "Annotation",
+      "@context": [
+        "http://iiif.io/api/extension/georef/1/context.json",
+        "http://iiif.io/api/presentation/3/context.json"
+      ],
+      "label": "Hudson Co., New-Jersey | 1951 | sanborn05511_034 p43",
+      "metadata": [
+        {
+          "label": "streets",
+          "value": "3"
+        },
+        {
+          "label": "intersections",
+          "value": "3"
+        },
+        {
+          "label": "confidence",
+          "value": "0.76"
+        },
+        {
+          "label": "confidence_model",
+          "value": "corpus-v2"
+        }
+      ],
+      "created": "2026-10-24T14:53:47Z",
+      "modified": "2026-10-24T14:53:47Z",
+      "motivation": "georeferencing",
+      "target": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0043/selector",
+        "type": "SpecificResource",
+        "source": {
+          "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0043",
+          "type": "ImageService3",
+          "width": 1413,
+          "height": 2038
+        },
+        "selector": {
+          "type": "SvgSelector",
+          "value": "<svg><polygon points=\"563.1,1727.2 551.7,1741.4 101.6,1759.8 198.9,1661.8 389.8,506.4 283.4,167.2 376.0,183.3 494.1,312.3 910.8,351.5 940.2,337.6 939.9,430.2 940.1,1065.0 940.0,1669.6 940.0,1721.0 899.3,1720.3 586.5,1722.2 563.1,1727.2\" /></svg>"
+        }
+      },
+      "body": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0043/gcps",
+        "type": "FeatureCollection",
+        "transformation": {
+          "type": "helmert"
+        },
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                940.0,
+                1721.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0371152,
+                40.7488455
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                940.0,
+                393.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0363935,
+                40.7512617
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0044/georef",
+      "type": "Annotation",
+      "@context": [
+        "http://iiif.io/api/extension/georef/1/context.json",
+        "http://iiif.io/api/presentation/3/context.json"
+      ],
+      "label": "Hudson Co., New-Jersey | 1951 | sanborn05511_034 p44",
+      "metadata": [
+        {
+          "label": "streets",
+          "value": "7"
+        },
+        {
+          "label": "intersections",
+          "value": "11"
+        },
+        {
+          "label": "confidence",
+          "value": "0.99"
+        },
+        {
+          "label": "confidence_model",
+          "value": "corpus-v2"
+        }
+      ],
+      "created": "2026-10-24T14:53:47Z",
+      "modified": "2026-10-24T14:53:47Z",
+      "motivation": "georeferencing",
+      "target": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0044/selector",
+        "type": "SpecificResource",
+        "source": {
+          "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0044",
+          "type": "ImageService3",
+          "width": 1411,
+          "height": 2038
+        },
+        "selector": {
+          "type": "SvgSelector",
+          "value": "<svg><polygon points=\"1304.2,278.3 1285.6,1705.5 1258.2,1721.6 866.5,1719.3 128.0,1724.0 121.8,1067.0 115.2,394.1 894.4,391.3 1284.0,392.0 1285.0,277.9 1304.2,278.3\" /></svg>"
+        }
+      },
+      "body": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0044/gcps",
+        "type": "FeatureCollection",
+        "transformation": {
+          "type": "helmert"
+        },
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                128.0,
+                1724.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0371152,
+                40.7488455
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                1284.0,
+                392.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0335958,
+                40.7507645
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0045/georef",
+      "type": "Annotation",
+      "@context": [
+        "http://iiif.io/api/extension/georef/1/context.json",
+        "http://iiif.io/api/presentation/3/context.json"
+      ],
+      "label": "Hudson Co., New-Jersey | 1951 | sanborn05511_034 p45",
+      "metadata": [
+        {
+          "label": "streets",
+          "value": "7"
+        },
+        {
+          "label": "intersections",
+          "value": "12"
+        },
+        {
+          "label": "confidence",
+          "value": "0.98"
+        },
+        {
+          "label": "confidence_model",
+          "value": "corpus-v2"
+        }
+      ],
+      "created": "2026-10-24T14:53:47Z",
+      "modified": "2026-10-24T14:53:47Z",
+      "motivation": "georeferencing",
+      "target": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0045/selector",
+        "type": "SpecificResource",
+        "source": {
+          "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0045",
+          "type": "ImageService3",
+          "width": 1413,
+          "height": 2038
+        },
+        "selector": {
+          "type": "SvgSelector",
+          "value": "<svg><polygon points=\"98.5,1783.9 123.3,366.6 145.3,367.2 529.7,369.9 877.3,369.9 1222.4,374.1 1271.8,347.1 1262.7,457.2 1259.7,1096.4 1262.5,1761.8 491.7,1764.5 140.7,1761.0 103.9,1780.7 98.5,1783.9\" /></svg>"
+        }
+      },
+      "body": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0045/gcps",
+        "type": "FeatureCollection",
+        "transformation": {
+          "type": "helmert"
+        },
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                493.0,
+                1064.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0329811,
+                40.7495312
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                493.0,
+                370.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0325933,
+                40.7507993
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0046/georef",
+      "type": "Annotation",
+      "@context": [
+        "http://iiif.io/api/extension/georef/1/context.json",
+        "http://iiif.io/api/presentation/3/context.json"
+      ],
+      "label": "Hudson Co., New-Jersey | 1951 | sanborn05511_034 p46",
+      "metadata": [
+        {
+          "label": "streets",
+          "value": "8"
+        },
+        {
+          "label": "intersections",
+          "value": "19"
+        },
+        {
+          "label": "confidence",
+          "value": "0.99"
+        },
+        {
+          "label": "confidence_model",
+          "value": "corpus-v2"
+        }
+      ],
+      "created": "2026-10-24T14:53:47Z",
+      "modified": "2026-10-24T14:53:47Z",
+      "motivation": "georeferencing",
+      "target": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0046/selector",
+        "type": "SpecificResource",
+        "source": {
+          "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0046",
+          "type": "ImageService3",
+          "width": 1411,
+          "height": 2038
+        },
+        "selector": {
+          "type": "SvgSelector",
+          "value": "<svg><polygon points=\"108.2,1969.6 100.5,1464.2 103.7,1272.2 105.8,752.2 497.4,751.3 502.4,52.9 854.9,59.6 1239.3,63.0 1304.2,68.7 1296.5,757.5 1296.8,1830.9 1288.1,1952.0 1238.2,1979.2 889.4,1974.5 538.1,1973.9 149.7,1970.7 108.2,1969.6\" /></svg>"
+        }
+      },
+      "body": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0046/gcps",
+        "type": "FeatureCollection",
+        "transformation": {
+          "type": "helmert"
+        },
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                501.0,
+                1974.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0325933,
+                40.7507993
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                1297.0,
+                1270.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.030306,
+                40.7517412
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0047/georef",
+      "type": "Annotation",
+      "@context": [
+        "http://iiif.io/api/extension/georef/1/context.json",
+        "http://iiif.io/api/presentation/3/context.json"
+      ],
+      "label": "Hudson Co., New-Jersey | 1951 | sanborn05511_034 p47",
+      "metadata": [
+        {
+          "label": "streets",
+          "value": "0"
+        },
+        {
+          "label": "intersections",
+          "value": "0"
+        },
+        {
+          "label": "confidence",
+          "value": "0.98"
+        },
+        {
+          "label": "confidence_model",
+          "value": "corpus-v2"
+        }
+      ],
+      "created": "2026-10-24T14:53:47Z",
+      "modified": "2026-10-24T14:53:47Z",
+      "motivation": "georeferencing",
+      "target": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0047/selector",
+        "type": "SpecificResource",
+        "source": {
+          "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0047",
+          "type": "ImageService3",
+          "width": 1410,
+          "height": 2038
+        },
+        "selector": {
+          "type": "SvgSelector",
+          "value": "<svg><polygon points=\"102.6,1088.1 118.8,437.8 130.3,325.9 198.2,288.1 904.3,305.1 902.5,358.8 1270.2,363.2 1300.4,370.1 1283.1,1112.7 1275.4,1793.5 881.3,1785.7 91.9,1765.2 102.6,1088.1\" /></svg>"
+        }
+      },
+      "body": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0047/gcps",
+        "type": "FeatureCollection",
+        "transformation": {
+          "type": "helmert"
+        },
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                100.0,
+                1768.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0314970958963,
+                40.74792235355604
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                1276.0,
+                1768.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.02869779839833,
+                40.74747578227671
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0048/georef",
+      "type": "Annotation",
+      "@context": [
+        "http://iiif.io/api/extension/georef/1/context.json",
+        "http://iiif.io/api/presentation/3/context.json"
+      ],
+      "label": "Hudson Co., New-Jersey | 1951 | sanborn05511_034 p48",
+      "metadata": [
+        {
+          "label": "streets",
+          "value": "8"
+        },
+        {
+          "label": "intersections",
+          "value": "17"
+        },
+        {
+          "label": "confidence",
+          "value": "1.00"
+        },
+        {
+          "label": "confidence_model",
+          "value": "corpus-v2"
+        }
+      ],
+      "created": "2026-10-24T14:53:47Z",
+      "modified": "2026-10-24T14:53:47Z",
+      "motivation": "georeferencing",
+      "target": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0048/selector",
+        "type": "SpecificResource",
+        "source": {
+          "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0048",
+          "type": "ImageService3",
+          "width": 1416,
+          "height": 2038
+        },
+        "selector": {
+          "type": "SvgSelector",
+          "value": "<svg><polygon points=\"157.7,1824.3 154.7,748.0 160.6,57.3 520.9,76.5 772.0,80.9 1271.8,81.2 1314.0,83.0 1312.4,1299.8 1315.2,1909.5 1314.8,1965.0 1284.6,1958.8 918.6,1962.2 919.2,1908.7 216.1,1906.7 149.2,1945.7 157.7,1824.3\" /></svg>"
+        }
+      },
+      "body": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0048/gcps",
+        "type": "FeatureCollection",
+        "transformation": {
+          "type": "helmert"
+        },
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                526.0,
+                1262.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0294267,
+                40.7515859
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                1314.0,
+                83.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0268982,
+                40.7533806
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0049/georef",
+      "type": "Annotation",
+      "@context": [
+        "http://iiif.io/api/extension/georef/1/context.json",
+        "http://iiif.io/api/presentation/3/context.json"
+      ],
+      "label": "Hudson Co., New-Jersey | 1951 | sanborn05511_034 p49",
+      "metadata": [
+        {
+          "label": "streets",
+          "value": "0"
+        },
+        {
+          "label": "intersections",
+          "value": "0"
+        },
+        {
+          "label": "confidence",
+          "value": "0.89"
+        },
+        {
+          "label": "confidence_model",
+          "value": "corpus-v2"
+        }
+      ],
+      "created": "2026-10-24T14:53:47Z",
+      "modified": "2026-10-24T14:53:47Z",
+      "motivation": "georeferencing",
+      "target": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0049/selector",
+        "type": "SpecificResource",
+        "source": {
+          "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0049",
+          "type": "ImageService3",
+          "width": 1409,
+          "height": 2038
+        },
+        "selector": {
+          "type": "SvgSelector",
+          "value": "<svg><polygon points=\"91.4,830.4 98.5,419.0 105.5,212.3 267.5,215.4 511.8,213.8 1071.3,223.6 1201.9,229.3 1337.1,240.9 1408.0,242.2 1408.0,256.2 1329.1,254.6 1368.7,467.0 1267.5,709.7 1177.5,747.5 1163.8,854.8 1196.7,1093.2 1279.8,1222.6 1320.9,1612.6 1268.0,1937.0 570.8,1976.7 391.7,1886.4 162.1,1874.5 82.8,1762.7 67.0,1518.1 77.3,1518.3 89.3,865.0 91.4,830.4\" /></svg>"
+        }
+      },
+      "body": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0049/gcps",
+        "type": "FeatureCollection",
+        "transformation": {
+          "type": "helmert"
+        },
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                93.0,
+                1166.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.02602276421895,
+                40.75324615306307
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                93.0,
+                214.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.02878495092236,
+                40.75369690614819
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0051/georef",
+      "type": "Annotation",
+      "@context": [
+        "http://iiif.io/api/extension/georef/1/context.json",
+        "http://iiif.io/api/presentation/3/context.json"
+      ],
+      "label": "Hudson Co., New-Jersey | 1951 | sanborn05511_034 p51",
+      "metadata": [
+        {
+          "label": "streets",
+          "value": "8"
+        },
+        {
+          "label": "intersections",
+          "value": "10"
+        },
+        {
+          "label": "confidence",
+          "value": "0.95"
+        },
+        {
+          "label": "confidence_model",
+          "value": "corpus-v2"
+        }
+      ],
+      "created": "2026-10-24T14:53:47Z",
+      "modified": "2026-10-24T14:53:47Z",
+      "motivation": "georeferencing",
+      "target": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0051/selector",
+        "type": "SpecificResource",
+        "source": {
+          "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0051",
+          "type": "ImageService3",
+          "width": 1409,
+          "height": 2038
+        },
+        "selector": {
+          "type": "SvgSelector",
+          "value": "<svg><polygon points=\"1220.5,1686.5 434.0,1666.5 171.2,1663.2 157.4,1663.0 109.2,528.9 143.6,530.2 196.4,363.9 286.6,337.1 254.8,189.0 332.4,172.4 426.1,196.6 471.9,341.6 920.9,370.8 1245.2,301.1 1316.4,529.4 1297.1,1433.9 1280.2,1435.1 1278.6,1520.3 1264.5,1682.9 1220.5,1686.5\" /></svg>"
+        }
+      },
+      "body": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0051/gcps",
+        "type": "FeatureCollection",
+        "transformation": {
+          "type": "helmert"
+        },
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                285.0,
+                472.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0297843,
+                40.7587251
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                501.0,
+                1668.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0298825,
+                40.7564538
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0052/georef",
+      "type": "Annotation",
+      "@context": [
+        "http://iiif.io/api/extension/georef/1/context.json",
+        "http://iiif.io/api/presentation/3/context.json"
+      ],
+      "label": "Hudson Co., New-Jersey | 1951 | sanborn05511_034 p52",
+      "metadata": [
+        {
+          "label": "streets",
+          "value": "0"
+        },
+        {
+          "label": "intersections",
+          "value": "0"
+        },
+        {
+          "label": "confidence",
+          "value": "0.99"
+        },
+        {
+          "label": "confidence_model",
+          "value": "corpus-v2"
+        }
+      ],
+      "created": "2026-10-24T14:53:47Z",
+      "modified": "2026-10-24T14:53:47Z",
+      "motivation": "georeferencing",
+      "target": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0052/selector",
+        "type": "SpecificResource",
+        "source": {
+          "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0052",
+          "type": "ImageService3",
+          "width": 1434,
+          "height": 2038
+        },
+        "selector": {
+          "type": "SvgSelector",
+          "value": "<svg><polygon points=\"956.5,1671.3 890.8,1665.7 500.8,1662.7 143.1,1656.3 145.6,1027.5 143.9,341.4 186.4,341.4 203.5,341.4 472.1,340.4 1276.2,347.9 1321.2,343.5 1316.7,504.1 1315.2,1191.8 1321.7,1492.1 1321.0,1691.2 956.5,1671.3\" /></svg>"
+        }
+      },
+      "body": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0052/gcps",
+        "type": "FeatureCollection",
+        "transformation": {
+          "type": "helmert"
+        },
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                533.0,
+                1033.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.03027746133976,
+                40.755223335656936
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                1308.0,
+                1033.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.02845400727811,
+                40.7549035430484
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0053__2/georef",
+      "type": "Annotation",
+      "@context": [
+        "http://iiif.io/api/extension/georef/1/context.json",
+        "http://iiif.io/api/presentation/3/context.json"
+      ],
+      "label": "Hudson Co., New-Jersey | 1951 | sanborn05511_034 p53 [2]",
+      "metadata": [
+        {
+          "label": "streets",
+          "value": "4"
+        },
+        {
+          "label": "intersections",
+          "value": "2"
+        },
+        {
+          "label": "confidence",
+          "value": "0.22"
+        },
+        {
+          "label": "confidence_provisional",
+          "value": "true"
+        },
+        {
+          "label": "confidence_model",
+          "value": "corpus-v2"
+        },
+        {
+          "label": "split_canvas_x",
+          "value": "2284.0"
+        },
+        {
+          "label": "split_canvas_y",
+          "value": "0.0"
+        },
+        {
+          "label": "split_canvas_w",
+          "value": "3368.0"
+        },
+        {
+          "label": "split_canvas_h",
+          "value": "8152.0"
+        }
+      ],
+      "created": "2026-10-24T14:53:47Z",
+      "modified": "2026-10-24T14:53:47Z",
+      "motivation": "georeferencing",
+      "target": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0053__2/selector",
+        "type": "SpecificResource",
+        "source": {
+          "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0053",
+          "type": "ImageService3",
+          "width": 1413,
+          "height": 2038
+        },
+        "selector": {
+          "type": "SvgSelector",
+          "value": "<svg><polygon points=\"1236.2,1730.0 1231.0,1465.6 1237.9,1377.8 1239.0,1126.1 1236.0,1030.2 1236.8,513.0 1237.6,513.0 1086.8,237.1 648.9,304.1 699.7,963.7 674.8,1447.2 744.3,1714.8 811.9,1784.5 1236.2,1736.0 1236.2,1730.0\" /></svg>"
+        }
+      },
+      "body": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0053__2/gcps",
+        "type": "FeatureCollection",
+        "transformation": {
+          "type": "helmert"
+        },
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                1236.2,
+                1730.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0347207,
+                40.7535092
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                1236.2,
+                1039.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0343038,
+                40.7548556
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0054/georef",
+      "type": "Annotation",
+      "@context": [
+        "http://iiif.io/api/extension/georef/1/context.json",
+        "http://iiif.io/api/presentation/3/context.json"
+      ],
+      "label": "Hudson Co., New-Jersey | 1951 | sanborn05511_034 p54",
+      "metadata": [
+        {
+          "label": "streets",
+          "value": "7"
+        },
+        {
+          "label": "intersections",
+          "value": "13"
+        },
+        {
+          "label": "confidence",
+          "value": "0.98"
+        },
+        {
+          "label": "confidence_model",
+          "value": "corpus-v2"
+        }
+      ],
+      "created": "2026-10-24T14:53:47Z",
+      "modified": "2026-10-24T14:53:47Z",
+      "motivation": "georeferencing",
+      "target": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0054/selector",
+        "type": "SpecificResource",
+        "source": {
+          "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0054",
+          "type": "ImageService3",
+          "width": 1434,
+          "height": 2038
+        },
+        "selector": {
+          "type": "SvgSelector",
+          "value": "<svg><polygon points=\"137.3,1655.1 168.2,1640.2 203.2,1191.4 108.8,825.7 109.2,482.3 63.9,435.9 521.5,382.4 521.5,375.9 916.4,375.1 1299.3,376.6 1301.0,896.1 1299.2,1087.9 1310.5,1592.8 1309.6,1707.2 919.0,1707.0 137.8,1710.8 137.3,1655.1\" /></svg>"
+        }
+      },
+      "body": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0054/gcps",
+        "type": "FeatureCollection",
+        "transformation": {
+          "type": "helmert"
+        },
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                133.0,
+                1049.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0360293,
+                40.7524597
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                919.0,
+                1707.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0345276,
+                40.7509327
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0055/georef",
+      "type": "Annotation",
+      "@context": [
+        "http://iiif.io/api/extension/georef/1/context.json",
+        "http://iiif.io/api/presentation/3/context.json"
+      ],
+      "label": "Hudson Co., New-Jersey | 1951 | sanborn05511_034 p55",
+      "metadata": [
+        {
+          "label": "streets",
+          "value": "7"
+        },
+        {
+          "label": "intersections",
+          "value": "12"
+        },
+        {
+          "label": "confidence",
+          "value": "0.98"
+        },
+        {
+          "label": "confidence_model",
+          "value": "corpus-v2"
+        }
+      ],
+      "created": "2026-10-24T14:53:47Z",
+      "modified": "2026-10-24T14:53:47Z",
+      "motivation": "georeferencing",
+      "target": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0055/selector",
+        "type": "SpecificResource",
+        "source": {
+          "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0055",
+          "type": "ImageService3",
+          "width": 1412,
+          "height": 2038
+        },
+        "selector": {
+          "type": "SvgSelector",
+          "value": "<svg><polygon points=\"508.6,1726.2 118.0,1726.0 112.3,1444.4 119.6,1350.8 120.6,1082.7 117.3,980.5 118.0,429.6 156.3,429.4 1276.0,423.8 1275.6,1036.1 1274.0,1726.0 887.1,1728.7 508.6,1726.2\" /></svg>"
+        }
+      },
+      "body": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0055/gcps",
+        "type": "FeatureCollection",
+        "transformation": {
+          "type": "helmert"
+        },
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                118.0,
+                1726.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0347207,
+                40.7535092
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                1274.0,
+                1726.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0319298,
+                40.7530122
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0056/georef",
+      "type": "Annotation",
+      "@context": [
+        "http://iiif.io/api/extension/georef/1/context.json",
+        "http://iiif.io/api/presentation/3/context.json"
+      ],
+      "label": "Hudson Co., New-Jersey | 1951 | sanborn05511_034 p56",
+      "metadata": [
+        {
+          "label": "streets",
+          "value": "0"
+        },
+        {
+          "label": "intersections",
+          "value": "0"
+        },
+        {
+          "label": "confidence",
+          "value": "0.78"
+        },
+        {
+          "label": "confidence_model",
+          "value": "corpus-v2"
+        }
+      ],
+      "created": "2026-10-24T14:53:47Z",
+      "modified": "2026-10-24T14:53:47Z",
+      "motivation": "georeferencing",
+      "target": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0056/selector",
+        "type": "SpecificResource",
+        "source": {
+          "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0056",
+          "type": "ImageService3",
+          "width": 1436,
+          "height": 2038
+        },
+        "selector": {
+          "type": "SvgSelector",
+          "value": "<svg><polygon points=\"219.7,1922.1 180.9,1922.1 15.9,1617.7 92.5,1606.3 82.8,1068.0 167.4,576.4 137.6,149.2 632.5,50.5 1354.6,65.7 1421.6,1231.1 1418.6,1231.2 1375.8,1231.2 1376.7,1921.5 219.7,1922.1\" /></svg>"
+        }
+      },
+      "body": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0056/gcps",
+        "type": "FeatureCollection",
+        "transformation": {
+          "type": "helmert"
+        },
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                966.0,
+                1926.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0321489237896,
+                40.75555260960384
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                1361.0,
+                1926.0
+              ],
+              "type": "gcp"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0312250837432,
+                40.75539143070858
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
