@@ -1,0 +1,170 @@
+{
+  "type": "Annotation",
+  "@context": [
+    "http://iiif.io/api/extension/georef/1/context.json",
+    "http://iiif.io/api/presentation/3/context.json"
+  ],
+  "label": "Hudson Co., New-Jersey | 1891 | sanborn05511_007 sheet 8 (right page) | manual correction",
+  "metadata": [
+    {
+      "label": "atlas",
+      "value": "Sanborn-Perris Map Co., Hudson County vol. 7 (Hoboken), 1891"
+    },
+    {
+      "label": "loc_item",
+      "value": "https://www.loc.gov/item/sanborn05511_007/"
+    },
+    {
+      "label": "loc_image",
+      "value": "https://www.loc.gov/resource/g3814hm.g3814hm_g05511189107/?sp=18"
+    },
+    {
+      "label": "gcps",
+      "value": "6 street-centre intersections (Garden, Washington, River x 4th, 5th)"
+    },
+    {
+      "label": "ground_truth",
+      "value": "OpenStreetMap street-centreline nodes (ODbL)"
+    },
+    {
+      "label": "rms_gcp_m",
+      "value": "1.11"
+    },
+    {
+      "label": "rms_check_m",
+      "value": "1.41"
+    },
+    {
+      "label": "replaces",
+      "value": "mapsnap corpus-v2.2 fit p8R (2 GCPs on River St, helmert, confidence 0.69)"
+    }
+  ],
+  "created": "2026-11-15T00:00:00Z",
+  "motivation": "georeferencing",
+  "target": {
+    "type": "SpecificResource",
+    "source": {
+      "id": "https://tile.loc.gov/image-services/iiif/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511189107:05511_07_1891-0008R",
+      "type": "ImageService2",
+      "width": 5683,
+      "height": 8149
+    },
+    "selector": {
+      "type": "SvgSelector",
+      "value": "<svg width=\"5683\" height=\"8149\"><polygon points=\"20,420 4199,420 4199,7277 20,7277\" /></svg>"
+    }
+  },
+  "body": {
+    "type": "FeatureCollection",
+    "transformation": {
+      "type": "polynomial",
+      "options": {
+        "order": 1
+      }
+    },
+    "features": [
+      {
+        "type": "Feature",
+        "properties": {
+          "resourceCoords": [
+            1911.7,
+            599.8
+          ],
+          "name": "Garden St & 4th St"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -74.031494,
+            40.741585
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "resourceCoords": [
+            4039.3,
+            595.8
+          ],
+          "name": "Garden St & 5th St"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -74.03119,
+            40.74252
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "resourceCoords": [
+            1911.7,
+            3570.7
+          ],
+          "name": "Washington St & 4th St"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -74.029739,
+            40.741277
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "resourceCoords": [
+            4047.3,
+            3566.7
+          ],
+          "name": "Washington St & 5th St"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -74.029456,
+            40.742199
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "resourceCoords": [
+            1911.7,
+            7069.4
+          ],
+          "name": "River St & 4th St"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -74.027644,
+            40.740906
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "resourceCoords": [
+            4047.3,
+            7065.4
+          ],
+          "name": "River St (River Ter) & 5th St"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -74.027378,
+            40.741852
+          ]
+        }
+      }
+    ]
+  }
+}
