@@ -36,7 +36,7 @@ inventory = [
       area="Jackson-Monroe St strip at the western city line, north of sheet 28L",
       pilot_relevance="low (outside pilot) but very visible error", priority="2",
       recommended_fix="Delete the current fit and georeference by hand next to 28L, using Jackson/Monroe St crossings with the numbered streets",
-      status="open"),
+      status="CORRECTED 2026-11-28 - 10th & 11th St at Monroe St; scale now 0.201 m/px (research/georeferencing/remaining_sheets/1891-0028R.json)"),
  dict(issue_id="SI-03", atlas="1891", loc_item="sanborn05511_007", sanborn_sheet="3 (left page)", page_code="0003L",
       loc_image_seq=7, source_url=LOC91.format(7), iiif_service=IIIF.format("g3814hm_g05511189107:05511_07_1891-0003L"),
       prototype_status="placed", mapsnap_confidence=0.09, mapsnap_fit="helmert, 2 GCPs",
@@ -46,7 +46,7 @@ inventory = [
       area="Waterfront east of River St around 5th-6th St (piers)",
       pilot_relevance="low", priority="3",
       recommended_fix="Re-fit with >=4 GCPs; River St and the 5th/6th St lines are visible on the sheet",
-      status="open"),
+      status="CORRECTED 2026-11-28 - River St (River Ter) at 5th and 6th St; rotation now 76.9 deg like its neighbours"),
  dict(issue_id="SI-04", atlas="1891", loc_item="sanborn05511_007", sanborn_sheet="7 (left page)", page_code="0007L",
       loc_image_seq=15, source_url=LOC91.format(15), iiif_service=IIIF.format("g3814hm_g05511189107:05511_07_1891-0007L"),
       prototype_status="unplaced (missing)", mapsnap_confidence="", mapsnap_fit="none - mapsnap estimate 40.74591,-74.03236 +/-983 m (tier 3), which is the wrong part of town",
@@ -56,7 +56,7 @@ inventory = [
       area="Observer Hwy / Hudson Place / Hoboken Terminal",
       pilot_relevance="MEDIUM - southern end of the Washington Street corridor", priority="2",
       recommended_fix="Georeference by hand: Washington, Bloomfield and Garden St centre lines at Ferry St (Observer Hwy) and Hudson Place give >=4 GCPs",
-      status="open"),
+      status="PLACED 2026-11-28 - 5 control points, 2.6 m leave-one-out error"),
  dict(issue_id="SI-05", atlas="later (1906-Apr 1951)", loc_item="sanborn05511_034", sanborn_sheet="4 (and neighbour 5)", page_code="0004 / 0005",
       loc_image_seq="10 / 12", source_url=LOC51.format(10), iiif_service=IIIF.format("g3814hm_g05511195107:05511_07_1951-0004"),
       prototype_status="unplaced (missing)", mapsnap_confidence="", mapsnap_fit="none - mapsnap tier-1 estimates p4 40.73897,-74.02781 +/-103 m; p5 40.74202,-74.02712 +/-257 m",
@@ -66,7 +66,7 @@ inventory = [
       area="East of River St / Sinatra Dr, roughly 1st-5th St",
       pilot_relevance="low-medium (adjacent to pilot blocks 226/227)", priority="3",
       recommended_fix="Georeference by hand; River St crossings with 3rd/4th/5th St are on the landward edge of both sheets. Skip the skeleton pages 4s/3s",
-      status="open"),
+      status="PLACED 2026-11-28 - sheet 4 (3rd & 4th St at River St) and sheet 5 (4th, 5th, 6th St; 3.4 m leave-one-out error)"),
 ]
 inv = pd.DataFrame(inventory)
 inv.to_csv(R / "sheet_inventory.csv", index=False)
@@ -121,9 +121,21 @@ P51 = [("53 panel 2",0.22,"helmert 2 GCPs","low confidence; scale 0.221 m/px",""
        ("2",0.61,"helmert 2 GCPs","low confidence",""),
        ("43",0.76,"helmert 2 GCPs","low confidence; small footprint (3.9 ha)",""),
        ("56",0.78,"helmert 2 GCPs","low confidence",""),
-       ("49",0.89,"helmert 2 GCPs","scale 0.250 m/px vs 0.20-0.21 for other later pages - check sheet scale bar","")]
+       ("49",0.89,"helmert 2 GCPs","none - scale 0.250 m/px is correct: this sheet is drawn at 60 ft to the inch (printed on the sheet), not 50","checked 2026-11-28")]
 for p, c, fit, issue, note in P51:
     add("later", p, "placed", c, fit, issue, "", note)
+# what happened to each page on 2026-11-28 (scripts/fit_remaining_sheets.py + merge_remaining_sheets.py)
+DONE = {("1891", p): "added to public/maps/1891.json" for p in ["1L", "3R", "4L", "4R", "5L", "5R", "6L", "6R", "7L", "21R", "24R"]}
+DONE.update({("1891", p): "re-fitted in public/maps/1891.json" for p in ["1R", "3L", "8R", "28R"]})
+DONE.update({("later", p): "added to public/maps/later.json" for p in ["4", "5", "7", "8", "10", "11", "12", "53 panel 1"]})
+DONE.update({("later", "9"): "fitted but NOT added: conflicts with sheet 10 by ~70 m; needs a better control point",
+             ("later", "3s"): "skeleton page - not needed", ("later", "4s"): "skeleton page - not needed",
+             ("later", "49"): "no change needed",
+             ("1891", "9R"): "already placed in the repo before 2026-11-28 ('plate 9', 5 block anchors)"})
+for p in ["1", "13", "14", "50"]:
+    DONE[("later", p)] = "still unplaced: pier/rail sheet with no surviving street crossing"
+for r in rows:
+    r["status_2026_11_28"] = DONE.get((r["atlas"], r["page"]), "unchanged")
 issues = pd.DataFrame(rows)
 issues.to_csv(R / "remaining_alignment_issues.csv", index=False)
 

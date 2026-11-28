@@ -168,6 +168,51 @@ No large map images are included; the scans are referenced by IIIF URL. The scre
    - the St. Peter & Paul German Catholic Church at 402 Hudson St on the 1891 sheet (the present church at 404 Hudson was dedicated in 1929);
    - Hudson Square, which is today's Stevens Park (parcel 232-1).
 
+## Update 28 Nov 2026: the remaining sheets
+
+Akshat asked for the remaining sheets. They are now in the app's map files, `public/maps/1891.json` and `public/maps/later.json`.
+
+**1891 atlas: all 56 pages are now placed.**
+- **Added (11 pages):** 1L, 3R, 4L, 4R, 5L, 5R, 6L, 6R, 7L, 21R and 24R.
+- **Re-fitted (4 pages):** 1R, 3L, 8R and 28R, replacing mapsnap's fits.
+  - 28R had been about 0.9 km off at half scale.
+  - 3L had been twisted about 20°.
+  - 8R now uses the corrected fit from 15 Nov.
+
+**Later atlas (to 1951): 8 pages added.** These are sheets 4, 5, 7, 8, 10, 11, 12 and the left panel of 53.
+
+**How each sheet was placed** (`scripts/fit_remaining_sheets.py`):
+- **Street crossings:** street-centre intersections read on the scan and matched to OpenStreetMap. The quoted error is *leave-one-out*: each point is predicted from a fit that leaves it out. Where a street no longer exists, the point is where today's street lines would cross, and the sheet's note says so.
+- **One crossing + atlas scale and rotation:** used where only one or two crossings survive. The later atlas is very consistent: 31 well-placed sheets have a median scale of 0.206 m/px and rotation of −13.06°, with the middle half within ±0.2°. The waterfront sheets are drawn turned a quarter turn, so their rotation is the atlas value plus 90°.
+- **Chained:** pier sheets with no streets at all are placed from a neighbouring sheet, using features both sheets show. These are marked approximate.
+
+Two independent checks:
+- **Castle Point (1891):** 3R/4L/4R placed from the south and 5L placed from the north agree within about 6 m along the river.
+- **Sheet 10 (later atlas):** its own Hudson St line falls within 0.5–0.7 m of today's Hudson St.
+
+The per-sheet results are in `georeferencing/remaining_sheets_report.csv`, and the inputs are in `georeferencing/remaining_sheets_gcps.json`. Overlay checks (each sheet drawn over today's streets) are in `screenshots/remaining_sheets/`.
+
+| Accuracy | Pages |
+|---|---|
+| Within about 1–3.5 m (3+ crossings, leave-one-out) | 1891: 1R, 5R, 7L, 21R · later: 5, 11, 53 |
+| 2 crossings, no independent check | 1891: 3L, 24R, 28R · later: 4, 7 |
+| 1 crossing + atlas scale/rotation | later: 8, 12 |
+| Chained from a neighbour (approximate) | 1891: 1L, 3R, 4L, 4R, 5L, 6L, 6R · later: 10 |
+
+**Not added:**
+- **Later sheet 9** (Elysian Park). Its only control point, the end of Castle Point Terrace, puts it about 70 m from sheet 10, whose placement is independently confirmed. The fit is kept in `georeferencing/remaining_sheets/` and is listed in `SKIP` in `scripts/merge_remaining_sheets.py`.
+- **Later sheets 1, 13, 14 and 50.** These are rail-yard and pier sheets at the Jersey City line and at Weehawken Cove, with no surviving street crossing. They would need placing by eye in the Allmaps Editor against an aerial photo.
+
+**Correction to 15 Nov:**
+- Later sheet 49 is drawn at **60 ft to the inch**; it says so on the sheet. mapsnap's 0.25 m/px for it is therefore right, and the "check scale" note is removed.
+- 1891's Ferry Street is today's Observer Highway; the fit of 7L confirms it.
+
+To redo or extend the work:
+```
+python scripts/fit_remaining_sheets.py     # fits + report
+python scripts/merge_remaining_sheets.py   # writes public/maps/*.json (safe to re-run)
+```
+
 ## Sources
 
 - Library of Congress, Sanborn Fire Insurance Map, Hudson County NJ vol. 7, 1891: https://www.loc.gov/item/sanborn05511_007/

@@ -1,0 +1,105 @@
+{
+  "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511189107:05511_07_1891-0005R/georef-local",
+  "type": "Annotation",
+  "@context": [
+    "http://iiif.io/api/extension/georef/1/context.json",
+    "http://iiif.io/api/presentation/3/context.json"
+  ],
+  "label": "Hudson Co., New-Jersey | 1891 | sanborn05511_007 p5R",
+  "metadata": [
+    {
+      "label": "confidence",
+      "value": "0.90"
+    },
+    {
+      "label": "confidence_model",
+      "value": "manual-gcps-leave-one-out"
+    },
+    {
+      "label": "placement",
+      "value": "3 street-centre intersections matched to OpenStreetMap; helmert"
+    },
+    {
+      "label": "error_m",
+      "value": "2.1"
+    },
+    {
+      "label": "note",
+      "value": "14th St ferry pier and Fletcher iron works. Control points are the Hudson St crossings at 12th (read on the left half, 5L), 13th and 14th, so all three lie on one line; the pier positions depend on the rotation of that 240 m baseline."
+    }
+  ],
+  "motivation": "georeferencing",
+  "target": {
+    "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511189107:05511_07_1891-0005R/selector-local",
+    "type": "SpecificResource",
+    "source": {
+      "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511189107:05511_07_1891-0005R",
+      "type": "ImageService3",
+      "width": 1418,
+      "height": 2038
+    },
+    "selector": {
+      "type": "SvgSelector",
+      "value": "<svg><polygon points=\"5,20 1405,20 1405,1985 5,1985\" /></svg>"
+    }
+  },
+  "body": {
+    "type": "FeatureCollection",
+    "transformation": {
+      "type": "helmert"
+    },
+    "features": [
+      {
+        "type": "Feature",
+        "properties": {
+          "resourceCoords": [
+            346,
+            156
+          ],
+          "name": "13th St & Hudson St"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -74.025256,
+            40.752165
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "resourceCoords": [
+            840,
+            156
+          ],
+          "name": "14th St & Hudson St"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -74.02501,
+            40.753045
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "resourceCoords": [
+            -361,
+            156
+          ],
+          "name": "12th St & Hudson St (read on 5L at 1004,147; moved to 5R pixels with the 1365 px half-page offset)"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -74.02564,
+            40.750913
+          ]
+        }
+      }
+    ]
+  }
+}

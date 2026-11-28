@@ -1,0 +1,122 @@
+{
+  "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511189107:05511_07_1891-0006L/georef-local",
+  "type": "Annotation",
+  "@context": [
+    "http://iiif.io/api/extension/georef/1/context.json",
+    "http://iiif.io/api/presentation/3/context.json"
+  ],
+  "label": "Hudson Co., New-Jersey | 1891 | sanborn05511_007 p6L",
+  "metadata": [
+    {
+      "label": "confidence",
+      "value": "0.20"
+    },
+    {
+      "label": "confidence_model",
+      "value": "manual-gcps-leave-one-out"
+    },
+    {
+      "label": "placement",
+      "value": "chained to 1891-0005R (no streets on this sheet); offset measured on a shared feature"
+    },
+    {
+      "label": "error_m",
+      "value": "nan"
+    },
+    {
+      "label": "note",
+      "value": "Piers only, no streets. Placed from sheet 5R: the pier edge at 6L x=110 is 5R x=1297; offset averaged over three shared lines (dashed line, bulkhead, pier edge). Approximate."
+    }
+  ],
+  "motivation": "georeferencing",
+  "target": {
+    "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511189107:05511_07_1891-0006L/selector-local",
+    "type": "SpecificResource",
+    "source": {
+      "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511189107:05511_07_1891-0006L",
+      "type": "ImageService3",
+      "width": 1420,
+      "height": 2038
+    },
+    "selector": {
+      "type": "SvgSelector",
+      "value": "<svg><polygon points=\"5,20 1410,20 1410,1985 5,1985\" /></svg>"
+    }
+  },
+  "body": {
+    "type": "FeatureCollection",
+    "transformation": {
+      "type": "helmert"
+    },
+    "features": [
+      {
+        "type": "Feature",
+        "properties": {
+          "resourceCoords": [
+            5,
+            20
+          ],
+          "name": "mask corner 1 (via 1891-0005R)"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -74.0251106,
+            40.7537187
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "resourceCoords": [
+            1410,
+            20
+          ],
+          "name": "mask corner 2 (via 1891-0005R)"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -74.0243718,
+            40.7562124
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "resourceCoords": [
+            1410,
+            1985
+          ],
+          "name": "mask corner 3 (via 1891-0005R)"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -74.0198006,
+            40.7554241
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "resourceCoords": [
+            5,
+            1985
+          ],
+          "name": "mask corner 4 (via 1891-0005R)"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -74.0205394,
+            40.7529304
+          ]
+        }
+      }
+    ]
+  }
+}

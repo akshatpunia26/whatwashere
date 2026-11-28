@@ -1,0 +1,130 @@
+{
+  "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0009/georef-local",
+  "type": "Annotation",
+  "@context": [
+    "http://iiif.io/api/extension/georef/1/context.json",
+    "http://iiif.io/api/presentation/3/context.json"
+  ],
+  "label": "Hudson Co., New-Jersey | 1951 | sanborn05511_034 p9",
+  "metadata": [
+    {
+      "label": "confidence",
+      "value": "0.25"
+    },
+    {
+      "label": "confidence_model",
+      "value": "manual-gcps-leave-one-out"
+    },
+    {
+      "label": "placement",
+      "value": "1 street-centre intersections matched to OpenStreetMap; fixed"
+    },
+    {
+      "label": "error_m",
+      "value": "nan"
+    },
+    {
+      "label": "measured_crossings",
+      "value": "Castle Point Ter north end (at Elysian Park)"
+    },
+    {
+      "label": "fixed_scale_rotation",
+      "value": "0.2060 m/px, 76.94 deg (atlas median)"
+    },
+    {
+      "label": "note",
+      "value": "Elysian Park, Hoboken Shore RR and piers. One control point: the north end of Castle Point Terrace at the park (matched to the end of the street in OpenStreetMap, so about +/-10 m along the street). Scale and rotation held at the atlas values. Approximate."
+    }
+  ],
+  "motivation": "georeferencing",
+  "target": {
+    "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0009/selector-local",
+    "type": "SpecificResource",
+    "source": {
+      "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0009",
+      "type": "ImageService3",
+      "width": 1427,
+      "height": 2038
+    },
+    "selector": {
+      "type": "SvgSelector",
+      "value": "<svg><polygon points=\"5,20 1420,20 1420,1990 5,1990\" /></svg>"
+    }
+  },
+  "body": {
+    "type": "FeatureCollection",
+    "transformation": {
+      "type": "helmert"
+    },
+    "features": [
+      {
+        "type": "Feature",
+        "properties": {
+          "resourceCoords": [
+            5.0,
+            20.0
+          ],
+          "name": "mask corner 1 (fitted)"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -74.0260771,
+            40.7474699
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "resourceCoords": [
+            1420.0,
+            20.0
+          ],
+          "name": "mask corner 2 (fitted)"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -74.0252961,
+            40.7500387
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "resourceCoords": [
+            1420.0,
+            1990.0
+          ],
+          "name": "mask corner 3 (fitted)"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -74.0206088,
+            40.7492091
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "resourceCoords": [
+            5.0,
+            1990.0
+          ],
+          "name": "mask corner 4 (fitted)"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -74.0213898,
+            40.7466403
+          ]
+        }
+      }
+    ]
+  }
+}

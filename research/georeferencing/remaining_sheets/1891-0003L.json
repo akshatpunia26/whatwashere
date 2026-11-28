@@ -1,0 +1,88 @@
+{
+  "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511189107:05511_07_1891-0003L/georef-local",
+  "type": "Annotation",
+  "@context": [
+    "http://iiif.io/api/extension/georef/1/context.json",
+    "http://iiif.io/api/presentation/3/context.json"
+  ],
+  "label": "Hudson Co., New-Jersey | 1891 | sanborn05511_007 p3L",
+  "metadata": [
+    {
+      "label": "confidence",
+      "value": "0.25"
+    },
+    {
+      "label": "confidence_model",
+      "value": "manual-gcps-leave-one-out"
+    },
+    {
+      "label": "placement",
+      "value": "2 street-centre intersections matched to OpenStreetMap; helmert"
+    },
+    {
+      "label": "error_m",
+      "value": "nan"
+    },
+    {
+      "label": "note",
+      "value": "River St (today River Terrace) at 5th and 6th St, with the piers below. Two control points; the piers are placed from the rotation of that 140 m baseline."
+    }
+  ],
+  "motivation": "georeferencing",
+  "target": {
+    "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511189107:05511_07_1891-0003L/selector-local",
+    "type": "SpecificResource",
+    "source": {
+      "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511189107:05511_07_1891-0003L",
+      "type": "ImageService3",
+      "width": 1420,
+      "height": 2038
+    },
+    "selector": {
+      "type": "SvgSelector",
+      "value": "<svg><polygon points=\"5,20 1415,20 1415,1990 5,1990\" /></svg>"
+    }
+  },
+  "body": {
+    "type": "FeatureCollection",
+    "transformation": {
+      "type": "helmert"
+    },
+    "features": [
+      {
+        "type": "Feature",
+        "properties": {
+          "resourceCoords": [
+            243,
+            183
+          ],
+          "name": "5th St & River St (River Ter)"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -74.027378,
+            40.741852
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "resourceCoords": [
+            955,
+            183
+          ],
+          "name": "6th St & River St (River Ter)"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -74.026996,
+            40.743104
+          ]
+        }
+      }
+    ]
+  }
+}

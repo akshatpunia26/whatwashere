@@ -1,48 +1,48 @@
-atlas,page,prototype_status,mapsnap_confidence,fit,issue,location,note
-1891,1L,unplaced,,mapsnap estimate tier 3,missing,"40.73806,-74.03074 +/-510 m",ferry slips at Hoboken Terminal; part of 12.7 ha south gap
-1891,3R,unplaced,,mapsnap estimate tier 3,missing,"40.75765,-74.02897 +/-510 m",waterfront
-1891,4L,unplaced,,mapsnap estimate tier 3,missing,"40.74714,-74.02370 +/-510 m","waterfront; part of 13.4 ha 1891 waterfront gap centred 40.74431,-74.02629"
-1891,4R,unplaced,,mapsnap estimate tier 3,missing,"40.74714,-74.02370 +/-510 m",waterfront; same gap
-1891,5L,unplaced,,mapsnap estimate tier 1,missing,"40.75107,-74.02358 +/-237 m",waterfront
-1891,5R,unplaced,,mapsnap estimate tier 1,missing,"40.74381,-74.03205 +/-243 m",estimate looks wrong (inland); check sheet content
-1891,6L,unplaced,,mapsnap estimate tier 1,missing,"40.74942,-74.02978 +/-248 m",estimate inland - check
-1891,6R,unplaced,,mapsnap estimate tier 3,missing,"40.75179,-74.02642 +/-524 m",waterfront
-1891,7L,unplaced,,mapsnap estimate tier 3,missing,"40.74591,-74.03236 +/-983 m",see SI-04 (south end of Washington St)
-1891,9R,unplaced,,mapsnap estimate tier 3,missing,"40.73817,-74.03790 +/-510 m",estimate far from sheet 9; check
-1891,21R,unplaced,,mapsnap estimate tier 3,missing,"40.74535,-74.03611 +/-510 m","interior - 2.7 ha 1891 gap centred 40.74609,-74.03575 (Clinton/Grand, 7th-8th)"
-1891,24R,unplaced,,mapsnap estimate tier 4,missing,"40.74580,-74.03316 +/-1552 m","north-west; 4.9 ha 1891 gap centred 40.75770,-74.03254"
-1891,28R,placed,0.06,helmert 2 GCPs,"misplaced: 0.94 km off, scale 0.110 m/px, rot 64 deg",,see SI-02
-1891,3L,placed,0.09,helmert 2 GCPs,rotation 97 deg vs 76-78 deg,,see SI-03
-1891,1R,placed,0.21,helmert 2 GCPs,low confidence; scale 0.194 m/px,,
-1891,26R,placed,0.27,polynomial 4 corner GCPs (key-map snap),low confidence; scale 0.188 m/px,,
-1891,2L,placed,0.28,helmert 2 GCPs,low confidence,,
-1891,2R,placed,0.29,helmert 2 GCPs,low confidence; scale 0.193 m/px,,
-1891,12R,placed,0.58,polynomial 4 corner GCPs (key-map snap),low confidence,,
-1891,27R,placed,0.65,polynomial 4 corner GCPs (key-map snap),low confidence,,
-1891,8R,placed,0.69,helmert 2 GCPs,7.2 m RMS error,,CORRECTED (SI-01)
-1891,18R,placed,0.74,polynomial 4 corner GCPs (key-map snap),low confidence,,
-1891,28L,placed,0.76,helmert 2 GCPs,low confidence,,
-1891,12L,placed,0.77,polynomial 5 GCPs,low confidence,,
-later,1,unplaced,,mapsnap estimate tier 1,missing,"40.73565,-74.02902 +/-256 m",
-later,3s,unplaced,,mapsnap estimate tier 1,missing,"40.74454,-74.03196 +/-124 m",skeleton page - no need to place
-later,4,unplaced,,mapsnap estimate tier 1,missing,"40.73897,-74.02781 +/-103 m",see SI-05
-later,4s,unplaced,,mapsnap estimate tier 1,missing,"40.73896,-74.02785 +/-104 m",skeleton page - no need to place
-later,5,unplaced,,mapsnap estimate tier 1,missing,"40.74202,-74.02712 +/-257 m",see SI-05
-later,7,unplaced,,mapsnap estimate tier 2,missing,"40.74587,-74.02658 +/-232 m",waterfront
-later,8,unplaced,,mapsnap estimate tier 2,missing,"40.74742,-74.02556 +/-100 m",waterfront
-later,9,unplaced,,mapsnap estimate tier 1,missing,"40.74897,-74.02590 +/-297 m",waterfront
-later,10,unplaced,,mapsnap estimate tier 1,missing,"40.74927,-74.02509 +/-124 m",waterfront
-later,11,unplaced,,mapsnap estimate tier 1,missing,"40.75179,-74.02427 +/-245 m",waterfront
-later,12,unplaced,,mapsnap estimate tier 1,missing,"40.74284,-74.02764 +/-235 m",
-later,13,unplaced,,mapsnap estimate tier 1,missing,"40.73845,-74.02873 +/-242 m",
-later,14,unplaced,,mapsnap estimate tier 4,missing,"40.74458,-74.03305 +/-1484 m",estimate unreliable
-later,50,unplaced,,mapsnap estimate tier 2,missing,"40.75644,-74.02664 +/-109 m","north waterfront; 7.8 ha later gap centred 40.75697,-74.02566"
-later,53 panel 1,unplaced,,mapsnap estimate tier 1,missing,"40.75255,-74.03620 +/-218 m",split sheet; panel 2 placed with conf 0.22
-later,53 panel 2,placed,0.22,helmert 2 GCPs,low confidence; scale 0.221 m/px,,
-later,6,placed,0.31,polynomial 5 GCPs,low confidence,,
-later,3,placed,0.38,helmert 2 GCPs,low confidence; scale 0.213 m/px,,
-later,33,placed,0.41,polynomial 5 GCPs,low confidence,,
-later,2,placed,0.61,helmert 2 GCPs,low confidence,,
-later,43,placed,0.76,helmert 2 GCPs,low confidence; small footprint (3.9 ha),,
-later,56,placed,0.78,helmert 2 GCPs,low confidence,,
-later,49,placed,0.89,helmert 2 GCPs,scale 0.250 m/px vs 0.20-0.21 for other later pages - check sheet scale bar,,
+atlas,page,prototype_status,mapsnap_confidence,fit,issue,location,note,status_2026_11_28
+1891,1L,unplaced,,mapsnap estimate tier 3,missing,"40.73806,-74.03074 +/-510 m",ferry slips at Hoboken Terminal; part of 12.7 ha south gap,added to public/maps/1891.json
+1891,3R,unplaced,,mapsnap estimate tier 3,missing,"40.75765,-74.02897 +/-510 m",waterfront,added to public/maps/1891.json
+1891,4L,unplaced,,mapsnap estimate tier 3,missing,"40.74714,-74.02370 +/-510 m","waterfront; part of 13.4 ha 1891 waterfront gap centred 40.74431,-74.02629",added to public/maps/1891.json
+1891,4R,unplaced,,mapsnap estimate tier 3,missing,"40.74714,-74.02370 +/-510 m",waterfront; same gap,added to public/maps/1891.json
+1891,5L,unplaced,,mapsnap estimate tier 1,missing,"40.75107,-74.02358 +/-237 m",waterfront,added to public/maps/1891.json
+1891,5R,unplaced,,mapsnap estimate tier 1,missing,"40.74381,-74.03205 +/-243 m",estimate looks wrong (inland); check sheet content,added to public/maps/1891.json
+1891,6L,unplaced,,mapsnap estimate tier 1,missing,"40.74942,-74.02978 +/-248 m",estimate inland - check,added to public/maps/1891.json
+1891,6R,unplaced,,mapsnap estimate tier 3,missing,"40.75179,-74.02642 +/-524 m",waterfront,added to public/maps/1891.json
+1891,7L,unplaced,,mapsnap estimate tier 3,missing,"40.74591,-74.03236 +/-983 m",see SI-04 (south end of Washington St),added to public/maps/1891.json
+1891,9R,unplaced,,mapsnap estimate tier 3,missing,"40.73817,-74.03790 +/-510 m",estimate far from sheet 9; check,"already placed in the repo before 2026-11-28 ('plate 9', 5 block anchors)"
+1891,21R,unplaced,,mapsnap estimate tier 3,missing,"40.74535,-74.03611 +/-510 m","interior - 2.7 ha 1891 gap centred 40.74609,-74.03575 (Clinton/Grand, 7th-8th)",added to public/maps/1891.json
+1891,24R,unplaced,,mapsnap estimate tier 4,missing,"40.74580,-74.03316 +/-1552 m","north-west; 4.9 ha 1891 gap centred 40.75770,-74.03254",added to public/maps/1891.json
+1891,28R,placed,0.06,helmert 2 GCPs,"misplaced: 0.94 km off, scale 0.110 m/px, rot 64 deg",,see SI-02,re-fitted in public/maps/1891.json
+1891,3L,placed,0.09,helmert 2 GCPs,rotation 97 deg vs 76-78 deg,,see SI-03,re-fitted in public/maps/1891.json
+1891,1R,placed,0.21,helmert 2 GCPs,low confidence; scale 0.194 m/px,,,re-fitted in public/maps/1891.json
+1891,26R,placed,0.27,polynomial 4 corner GCPs (key-map snap),low confidence; scale 0.188 m/px,,,unchanged
+1891,2L,placed,0.28,helmert 2 GCPs,low confidence,,,unchanged
+1891,2R,placed,0.29,helmert 2 GCPs,low confidence; scale 0.193 m/px,,,unchanged
+1891,12R,placed,0.58,polynomial 4 corner GCPs (key-map snap),low confidence,,,unchanged
+1891,27R,placed,0.65,polynomial 4 corner GCPs (key-map snap),low confidence,,,unchanged
+1891,8R,placed,0.69,helmert 2 GCPs,7.2 m RMS error,,CORRECTED (SI-01),re-fitted in public/maps/1891.json
+1891,18R,placed,0.74,polynomial 4 corner GCPs (key-map snap),low confidence,,,unchanged
+1891,28L,placed,0.76,helmert 2 GCPs,low confidence,,,unchanged
+1891,12L,placed,0.77,polynomial 5 GCPs,low confidence,,,unchanged
+later,1,unplaced,,mapsnap estimate tier 1,missing,"40.73565,-74.02902 +/-256 m",,still unplaced: pier/rail sheet with no surviving street crossing
+later,3s,unplaced,,mapsnap estimate tier 1,missing,"40.74454,-74.03196 +/-124 m",skeleton page - no need to place,skeleton page - not needed
+later,4,unplaced,,mapsnap estimate tier 1,missing,"40.73897,-74.02781 +/-103 m",see SI-05,added to public/maps/later.json
+later,4s,unplaced,,mapsnap estimate tier 1,missing,"40.73896,-74.02785 +/-104 m",skeleton page - no need to place,skeleton page - not needed
+later,5,unplaced,,mapsnap estimate tier 1,missing,"40.74202,-74.02712 +/-257 m",see SI-05,added to public/maps/later.json
+later,7,unplaced,,mapsnap estimate tier 2,missing,"40.74587,-74.02658 +/-232 m",waterfront,added to public/maps/later.json
+later,8,unplaced,,mapsnap estimate tier 2,missing,"40.74742,-74.02556 +/-100 m",waterfront,added to public/maps/later.json
+later,9,unplaced,,mapsnap estimate tier 1,missing,"40.74897,-74.02590 +/-297 m",waterfront,fitted but NOT added: conflicts with sheet 10 by ~70 m; needs a better control point
+later,10,unplaced,,mapsnap estimate tier 1,missing,"40.74927,-74.02509 +/-124 m",waterfront,added to public/maps/later.json
+later,11,unplaced,,mapsnap estimate tier 1,missing,"40.75179,-74.02427 +/-245 m",waterfront,added to public/maps/later.json
+later,12,unplaced,,mapsnap estimate tier 1,missing,"40.74284,-74.02764 +/-235 m",,added to public/maps/later.json
+later,13,unplaced,,mapsnap estimate tier 1,missing,"40.73845,-74.02873 +/-242 m",,still unplaced: pier/rail sheet with no surviving street crossing
+later,14,unplaced,,mapsnap estimate tier 4,missing,"40.74458,-74.03305 +/-1484 m",estimate unreliable,still unplaced: pier/rail sheet with no surviving street crossing
+later,50,unplaced,,mapsnap estimate tier 2,missing,"40.75644,-74.02664 +/-109 m","north waterfront; 7.8 ha later gap centred 40.75697,-74.02566",still unplaced: pier/rail sheet with no surviving street crossing
+later,53 panel 1,unplaced,,mapsnap estimate tier 1,missing,"40.75255,-74.03620 +/-218 m",split sheet; panel 2 placed with conf 0.22,added to public/maps/later.json
+later,53 panel 2,placed,0.22,helmert 2 GCPs,low confidence; scale 0.221 m/px,,,unchanged
+later,6,placed,0.31,polynomial 5 GCPs,low confidence,,,unchanged
+later,3,placed,0.38,helmert 2 GCPs,low confidence; scale 0.213 m/px,,,unchanged
+later,33,placed,0.41,polynomial 5 GCPs,low confidence,,,unchanged
+later,2,placed,0.61,helmert 2 GCPs,low confidence,,,unchanged
+later,43,placed,0.76,helmert 2 GCPs,low confidence; small footprint (3.9 ha),,,unchanged
+later,56,placed,0.78,helmert 2 GCPs,low confidence,,,unchanged
+later,49,placed,0.89,helmert 2 GCPs,"none - scale 0.250 m/px is correct: this sheet is drawn at 60 ft to the inch (printed on the sheet), not 50",,checked 2026-11-28,no change needed

@@ -1,0 +1,88 @@
+{
+  "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511189107:05511_07_1891-0028R/georef-local",
+  "type": "Annotation",
+  "@context": [
+    "http://iiif.io/api/extension/georef/1/context.json",
+    "http://iiif.io/api/presentation/3/context.json"
+  ],
+  "label": "Hudson Co., New-Jersey | 1891 | sanborn05511_007 p28R",
+  "metadata": [
+    {
+      "label": "confidence",
+      "value": "0.25"
+    },
+    {
+      "label": "confidence_model",
+      "value": "manual-gcps-leave-one-out"
+    },
+    {
+      "label": "placement",
+      "value": "2 street-centre intersections matched to OpenStreetMap; helmert"
+    },
+    {
+      "label": "error_m",
+      "value": "nan"
+    },
+    {
+      "label": "note",
+      "value": "10th-11th St at Monroe St (block 97) by the West Hoboken line. 10th St no longer meets Monroe St, so that point is where the two street lines would cross. Two control points, no independent check."
+    }
+  ],
+  "motivation": "georeferencing",
+  "target": {
+    "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511189107:05511_07_1891-0028R/selector-local",
+    "type": "SpecificResource",
+    "source": {
+      "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511189107:05511_07_1891-0028R",
+      "type": "ImageService3",
+      "width": 1393,
+      "height": 2038
+    },
+    "selector": {
+      "type": "SvgSelector",
+      "value": "<svg><polygon points=\"5,20 1388,20 1388,1430 5,1430\" /></svg>"
+    }
+  },
+  "body": {
+    "type": "FeatureCollection",
+    "transformation": {
+      "type": "helmert"
+    },
+    "features": [
+      {
+        "type": "Feature",
+        "properties": {
+          "resourceCoords": [
+            359,
+            1327
+          ],
+          "name": "10th St & Monroe St (lines extended)"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -74.036758,
+            40.750046
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "resourceCoords": [
+            1045,
+            1327
+          ],
+          "name": "11th St & Monroe St"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -74.036394,
+            40.751262
+          ]
+        }
+      }
+    ]
+  }
+}

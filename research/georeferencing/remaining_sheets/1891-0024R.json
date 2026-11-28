@@ -1,0 +1,88 @@
+{
+  "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511189107:05511_07_1891-0024R/georef-local",
+  "type": "Annotation",
+  "@context": [
+    "http://iiif.io/api/extension/georef/1/context.json",
+    "http://iiif.io/api/presentation/3/context.json"
+  ],
+  "label": "Hudson Co., New-Jersey | 1891 | sanborn05511_007 p24R",
+  "metadata": [
+    {
+      "label": "confidence",
+      "value": "0.25"
+    },
+    {
+      "label": "confidence_model",
+      "value": "manual-gcps-leave-one-out"
+    },
+    {
+      "label": "placement",
+      "value": "2 street-centre intersections matched to OpenStreetMap; helmert"
+    },
+    {
+      "label": "error_m",
+      "value": "nan"
+    },
+    {
+      "label": "note",
+      "value": "16th-18th St at Jefferson and Adams (blocks 136-137, 142-143). Today only 16th St still crosses these streets, so only two control points and no independent check; rotation and scale agree with the other 1891 sheets."
+    }
+  ],
+  "motivation": "georeferencing",
+  "target": {
+    "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511189107:05511_07_1891-0024R/selector-local",
+    "type": "SpecificResource",
+    "source": {
+      "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511189107:05511_07_1891-0024R",
+      "type": "ImageService3",
+      "width": 1405,
+      "height": 2038
+    },
+    "selector": {
+      "type": "SvgSelector",
+      "value": "<svg><polygon points=\"5,20 1400,20 1400,1880 5,1880\" /></svg>"
+    }
+  },
+  "body": {
+    "type": "FeatureCollection",
+    "transformation": {
+      "type": "helmert"
+    },
+    "features": [
+      {
+        "type": "Feature",
+        "properties": {
+          "resourceCoords": [
+            237,
+            1238
+          ],
+          "name": "16th St & Jefferson St"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -74.032701,
+            40.756945
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "resourceCoords": [
+            237,
+            1635
+          ],
+          "name": "16th St & Adams St"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -74.031761,
+            40.756781
+          ]
+        }
+      }
+    ]
+  }
+}

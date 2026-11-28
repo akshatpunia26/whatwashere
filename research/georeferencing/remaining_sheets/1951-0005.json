@@ -1,0 +1,105 @@
+{
+  "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0005/georef-local",
+  "type": "Annotation",
+  "@context": [
+    "http://iiif.io/api/extension/georef/1/context.json",
+    "http://iiif.io/api/presentation/3/context.json"
+  ],
+  "label": "Hudson Co., New-Jersey | 1951 | sanborn05511_034 p5",
+  "metadata": [
+    {
+      "label": "confidence",
+      "value": "0.83"
+    },
+    {
+      "label": "confidence_model",
+      "value": "manual-gcps-leave-one-out"
+    },
+    {
+      "label": "placement",
+      "value": "3 street-centre intersections matched to OpenStreetMap; helmert"
+    },
+    {
+      "label": "error_m",
+      "value": "3.4"
+    },
+    {
+      "label": "note",
+      "value": "River St (River Terrace today) from 4th to 6th St, Stevens Institute buildings on block 234, and the Holland-America piers. Three crossings on one line."
+    }
+  ],
+  "motivation": "georeferencing",
+  "target": {
+    "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0005/selector-local",
+    "type": "SpecificResource",
+    "source": {
+      "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0005",
+      "type": "ImageService3",
+      "width": 1427,
+      "height": 2038
+    },
+    "selector": {
+      "type": "SvgSelector",
+      "value": "<svg><polygon points=\"5,20 1420,20 1420,1990 5,1990\" /></svg>"
+    }
+  },
+  "body": {
+    "type": "FeatureCollection",
+    "transformation": {
+      "type": "helmert"
+    },
+    "features": [
+      {
+        "type": "Feature",
+        "properties": {
+          "resourceCoords": [
+            110,
+            87
+          ],
+          "name": "4th St & River St"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -74.027644,
+            40.740906
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "resourceCoords": [
+            629,
+            87
+          ],
+          "name": "5th St & River St (River Ter)"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -74.027378,
+            40.741852
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "resourceCoords": [
+            1337,
+            87
+          ],
+          "name": "6th St & River St (River Ter)"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -74.026996,
+            40.743104
+          ]
+        }
+      }
+    ]
+  }
+}

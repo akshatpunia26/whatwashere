@@ -1,0 +1,948 @@
+{
+ "1891-0007L": {
+  "size": [
+   1420,
+   2038
+  ],
+  "mask": [
+   [
+    25,
+    90
+   ],
+   [
+    1415,
+    90
+   ],
+   [
+    1415,
+    1978
+   ],
+   [
+    25,
+    1978
+   ]
+  ],
+  "note": "1891 Ferry St = today's Observer Highway (OSM). Rail yards west of Ferry St have no modern street to match.",
+  "points": [
+   [
+    "Ferry St (Observer Hwy) & Garden St",
+    953,
+    195,
+    -74.033216,
+    40.735906
+   ],
+   [
+    "Ferry St (Observer Hwy) & Bloomfield St",
+    953,
+    590,
+    -74.032268,
+    40.73574
+   ],
+   [
+    "Ferry St (Observer Hwy) & Washington St",
+    953,
+    942,
+    -74.031456,
+    40.735605
+   ],
+   [
+    "Hudson Pl & Hudson St",
+    1284,
+    1409,
+    -74.030171,
+    40.736038
+   ],
+   [
+    "Hudson Pl & River St",
+    1284,
+    1827,
+    -74.029185,
+    40.735903
+   ]
+  ]
+ },
+ "1891-0005R": {
+  "size": [
+   1418,
+   2038
+  ],
+  "mask": [
+   [
+    5,
+    20
+   ],
+   [
+    1405,
+    20
+   ],
+   [
+    1405,
+    1985
+   ],
+   [
+    5,
+    1985
+   ]
+  ],
+  "note": "14th St ferry pier and Fletcher iron works. Control points are the Hudson St crossings at 12th (read on the left half, 5L), 13th and 14th, so all three lie on one line; the pier positions depend on the rotation of that 240 m baseline.",
+  "points": [
+   [
+    "13th St & Hudson St",
+    346,
+    156,
+    -74.025256,
+    40.752165
+   ],
+   [
+    "14th St & Hudson St",
+    840,
+    156,
+    -74.02501,
+    40.753045
+   ],
+   [
+    "12th St & Hudson St (read on 5L at 1004,147; moved to 5R pixels with the 1365 px half-page offset)",
+    -361,
+    156,
+    -74.02564,
+    40.750913
+   ]
+  ]
+ },
+ "1891-0006L": {
+  "size": [
+   1420,
+   2038
+  ],
+  "mask": [
+   [
+    5,
+    20
+   ],
+   [
+    1410,
+    20
+   ],
+   [
+    1410,
+    1985
+   ],
+   [
+    5,
+    1985
+   ]
+  ],
+  "note": "Piers only, no streets. Placed from sheet 5R: the pier edge at 6L x=110 is 5R x=1297; offset averaged over three shared lines (dashed line, bulkhead, pier edge). Approximate.",
+  "chain": {
+   "from": "1891-0005R",
+   "dx": 1187,
+   "dy": 11
+  }
+ },
+ "1891-0006R": {
+  "size": [
+   1421,
+   2038
+  ],
+  "mask": [
+   [
+    5,
+    20
+   ],
+   [
+    1415,
+    20
+   ],
+   [
+    1415,
+    1985
+   ],
+   [
+    5,
+    1985
+   ]
+  ],
+  "note": "Piers only. Right half of sheet 6: placed from 6L using the left/right page offset measured on sheet 8 (1365 px) and the shared 'line of Hudson Street' and bulkhead lines. Approximate.",
+  "chain": {
+   "from": "1891-0006L",
+   "dx": 1365,
+   "dy": -5
+  }
+ },
+ "1891-0021R": {
+  "size": [
+   1410,
+   2038
+  ],
+  "mask": [
+   [
+    5,
+    20
+   ],
+   [
+    1405,
+    20
+   ],
+   [
+    1405,
+    1890
+   ],
+   [
+    5,
+    1890
+   ]
+  ],
+  "note": "7th-8th St, Monroe to Grand St (blocks 82-85). Mask stops above the scale bar.",
+  "points": [
+   [
+    "7th St & Monroe St",
+    389,
+    258,
+    -74.03788,
+    40.746373
+   ],
+   [
+    "8th St & Monroe St",
+    1113,
+    258,
+    -74.037506,
+    40.747647
+   ],
+   [
+    "7th St & Madison St",
+    389,
+    651,
+    -74.036946,
+    40.746206
+   ],
+   [
+    "8th St & Madison St",
+    1113,
+    651,
+    -74.036554,
+    40.747483
+   ],
+   [
+    "7th St & Jefferson St",
+    390,
+    1049,
+    -74.036007,
+    40.746038
+   ],
+   [
+    "8th St & Jefferson St",
+    1114,
+    1049,
+    -74.035626,
+    40.747314
+   ],
+   [
+    "7th St & Adams St",
+    390,
+    1446,
+    -74.035073,
+    40.745872
+   ],
+   [
+    "8th St & Adams St",
+    1114,
+    1446,
+    -74.034689,
+    40.74715
+   ],
+   [
+    "7th St & Grand St",
+    390,
+    1843,
+    -74.034153,
+    40.74572
+   ],
+   [
+    "8th St & Grand St",
+    1114,
+    1843,
+    -74.033768,
+    40.746986
+   ]
+  ]
+ },
+ "1891-0024R": {
+  "size": [
+   1405,
+   2038
+  ],
+  "mask": [
+   [
+    5,
+    20
+   ],
+   [
+    1400,
+    20
+   ],
+   [
+    1400,
+    1880
+   ],
+   [
+    5,
+    1880
+   ]
+  ],
+  "note": "16th-18th St at Jefferson and Adams (blocks 136-137, 142-143). Today only 16th St still crosses these streets, so only two control points and no independent check; rotation and scale agree with the other 1891 sheets.",
+  "points": [
+   [
+    "16th St & Jefferson St",
+    237,
+    1238,
+    -74.032701,
+    40.756945
+   ],
+   [
+    "16th St & Adams St",
+    237,
+    1635,
+    -74.031761,
+    40.756781
+   ]
+  ]
+ },
+ "1891-0028R": {
+  "size": [
+   1393,
+   2038
+  ],
+  "mask": [
+   [
+    5,
+    20
+   ],
+   [
+    1388,
+    20
+   ],
+   [
+    1388,
+    1430
+   ],
+   [
+    5,
+    1430
+   ]
+  ],
+  "replaces": "mapsnap fit p28R (confidence 0.06, placed ~0.94 km away at half scale)",
+  "note": "10th-11th St at Monroe St (block 97) by the West Hoboken line. 10th St no longer meets Monroe St, so that point is where the two street lines would cross. Two control points, no independent check.",
+  "points": [
+   [
+    "10th St & Monroe St (lines extended)",
+    359,
+    1327,
+    -74.036758,
+    40.750046
+   ],
+   [
+    "11th St & Monroe St",
+    1045,
+    1327,
+    -74.036394,
+    40.751262
+   ]
+  ]
+ },
+ "1891-0003L": {
+  "size": [
+   1420,
+   2038
+  ],
+  "mask": [
+   [
+    5,
+    20
+   ],
+   [
+    1415,
+    20
+   ],
+   [
+    1415,
+    1990
+   ],
+   [
+    5,
+    1990
+   ]
+  ],
+  "replaces": "mapsnap fit p3L (confidence 0.09, rotated ~20 degrees)",
+  "note": "River St (today River Terrace) at 5th and 6th St, with the piers below. Two control points; the piers are placed from the rotation of that 140 m baseline.",
+  "points": [
+   [
+    "5th St & River St (River Ter)",
+    243,
+    183,
+    -74.027378,
+    40.741852
+   ],
+   [
+    "6th St & River St (River Ter)",
+    955,
+    183,
+    -74.026996,
+    40.743104
+   ]
+  ]
+ },
+ "1891-0003R": {
+  "size": [
+   1418,
+   2038
+  ],
+  "mask": [
+   [
+    5,
+    20
+   ],
+   [
+    1413,
+    20
+   ],
+   [
+    1413,
+    1990
+   ],
+   [
+    5,
+    1990
+   ]
+  ],
+  "note": "Castle Point (Stevens estate, block 258) and the River Road. No surviving street crossings. Right half of sheet 3: placed from 3L using the left/right page offset measured on sheet 8. Approximate.",
+  "chain": {
+   "from": "1891-0003L",
+   "dx": 1365,
+   "dy": 0
+  }
+ },
+ "1891-0004L": {
+  "size": [
+   1420,
+   2038
+  ],
+  "mask": [
+   [
+    5,
+    20
+   ],
+   [
+    1415,
+    20
+   ],
+   [
+    1415,
+    1990
+   ],
+   [
+    5,
+    1990
+   ]
+  ],
+  "note": "Castle Point grounds and shoreline; no streets. Placed from 3R using shared features (hydrant, outbuilding, fence line): 3R = 4L + (774, 62) px. Approximate. Cross-check: placing 4R from the other side (sheet 5) agrees within about 6 m along the river.",
+  "chain": {
+   "from": "1891-0003R",
+   "dx": 774,
+   "dy": 62
+  }
+ },
+ "1891-0005L": {
+  "size": [
+   1420,
+   2038
+  ],
+  "mask": [
+   [
+    5,
+    20
+   ],
+   [
+    1415,
+    20
+   ],
+   [
+    1415,
+    1990
+   ],
+   [
+    5,
+    1990
+   ]
+  ],
+  "note": "Hudson St and waterfront between 10th and 13th St (blocks 240, 241, 261, 262). Left half of sheet 5, fitted together with 5R (its 12th & Hudson crossing is one of 5R's control points).",
+  "chain": {
+   "from": "1891-0005R",
+   "dx": -1365,
+   "dy": 9
+  }
+ },
+ "1891-0004R": {
+  "size": [
+   1421,
+   2038
+  ],
+  "mask": [
+   [
+    5,
+    20
+   ],
+   [
+    1415,
+    20
+   ],
+   [
+    1415,
+    1990
+   ],
+   [
+    5,
+    1990
+   ]
+  ],
+  "note": "Castle Point north shore (block 260); no streets. Right half of sheet 4, placed from 4L with the left/right page offset. Checked from the other side via sheet 5: agrees within about 6 m along the river. Approximate.",
+  "chain": {
+   "from": "1891-0004L",
+   "dx": 1365,
+   "dy": 0
+  }
+ },
+ "1891-0001R": {
+  "size": [
+   1407,
+   2038
+  ],
+  "mask": [
+   [
+    5,
+    20
+   ],
+   [
+    1400,
+    20
+   ],
+   [
+    1400,
+    1990
+   ],
+   [
+    5,
+    1990
+   ]
+  ],
+  "replaces": "mapsnap fit p1R (confidence 0.21)",
+  "note": "Hoboken ferry terminal and Hamburg-American piers. Three River St crossings (Hudson Pl, Newark St, 1st St), all on one line.",
+  "points": [
+   [
+    "Hudson Pl & River St",
+    272,
+    220,
+    -74.029185,
+    40.735903
+   ],
+   [
+    "Newark St & River St",
+    648,
+    220,
+    -74.028994,
+    40.736556
+   ],
+   [
+    "1st St & River St",
+    966,
+    220,
+    -74.028827,
+    40.737102
+   ]
+  ]
+ },
+ "1891-0001L": {
+  "size": [
+   1417,
+   2038
+  ],
+  "mask": [
+   [
+    5,
+    20
+   ],
+   [
+    1412,
+    20
+   ],
+   [
+    1412,
+    1990
+   ],
+   [
+    5,
+    1990
+   ]
+  ],
+  "note": "Erie / DL&W railroad piers and the Morris Canal basin; no streets. Left half of sheet 1, placed from 1R with the left/right page offset. Approximate.",
+  "chain": {
+   "from": "1891-0001R",
+   "dx": -1365,
+   "dy": 0
+  }
+ },
+ "1951-0005": {
+  "size": [
+   1427,
+   2038
+  ],
+  "mask": [
+   [
+    5,
+    20
+   ],
+   [
+    1420,
+    20
+   ],
+   [
+    1420,
+    1990
+   ],
+   [
+    5,
+    1990
+   ]
+  ],
+  "note": "River St (River Terrace today) from 4th to 6th St, Stevens Institute buildings on block 234, and the Holland-America piers. Three crossings on one line.",
+  "points": [
+   [
+    "4th St & River St",
+    110,
+    87,
+    -74.027644,
+    40.740906
+   ],
+   [
+    "5th St & River St (River Ter)",
+    629,
+    87,
+    -74.027378,
+    40.741852
+   ],
+   [
+    "6th St & River St (River Ter)",
+    1337,
+    87,
+    -74.026996,
+    40.743104
+   ]
+  ]
+ },
+ "1951-0004": {
+  "size": [
+   1418,
+   2038
+  ],
+  "mask": [
+   [
+    5,
+    20
+   ],
+   [
+    1413,
+    20
+   ],
+   [
+    1413,
+    1990
+   ],
+   [
+    5,
+    1990
+   ]
+  ],
+  "note": "River St between 3rd and 4th St and the US Shipping Board piers (former Hamburg-American line). Two crossings on River St, no independent check.",
+  "points": [
+   [
+    "3rd St & River St",
+    640,
+    118,
+    -74.028042,
+    40.739637
+   ],
+   [
+    "4th St & River St",
+    1333,
+    118,
+    -74.027644,
+    40.740906
+   ]
+  ]
+ },
+ "1951-0007": {
+  "size": [
+   1427,
+   2038
+  ],
+  "mask": [
+   [
+    5,
+    20
+   ],
+   [
+    1420,
+    20
+   ],
+   [
+    1420,
+    1990
+   ],
+   [
+    5,
+    1990
+   ]
+  ],
+  "note": "Castle Point Terrace from 8th to 9th St, Stevens Institute grounds and the Hoboken Shore Rd / rail line along the river. Two crossings, no independent check.",
+  "points": [
+   [
+    "8th St & Castle Point Ter",
+    500,
+    146,
+    -74.026189,
+    40.745592
+   ],
+   [
+    "9th St & Castle Point Ter",
+    1229,
+    146,
+    -74.025789,
+    40.746915
+   ]
+  ]
+ },
+ "1951-0008": {
+  "size": [
+   1418,
+   2038
+  ],
+  "mask": [
+   [
+    5,
+    20
+   ],
+   [
+    1413,
+    20
+   ],
+   [
+    1413,
+    1990
+   ],
+   [
+    5,
+    1990
+   ]
+  ],
+  "model": "fixed",
+  "rotation": 76.94,
+  "note": "Castle Point Terrace at 9th St, Stevens campus edge, Pennsylvania RR yard and piers. One street crossing; scale and rotation held at the atlas values (0.206 m/px, -13.06 deg + 90 for this quarter-turned waterfront sheet).",
+  "points": [
+   [
+    "9th St & Castle Point Ter",
+    477,
+    146,
+    -74.025789,
+    40.746915
+   ]
+  ]
+ },
+ "1951-0011": {
+  "size": [
+   1428,
+   2038
+  ],
+  "mask": [
+   [
+    5,
+    20
+   ],
+   [
+    1420,
+    20
+   ],
+   [
+    1420,
+    1990
+   ],
+   [
+    5,
+    1990
+   ]
+  ],
+  "model": "fixed",
+  "rotation": 76.94,
+  "note": "Bethlehem Steel shipyard (former W. & A. Fletcher works), Hudson St from 12th to 14th St. 14th & Hudson read directly; 13th St is not drawn, so its centre comes from the lot numbering. Scale and rotation held at the atlas values.",
+  "points": [
+   [
+    "14th St & Hudson St",
+    1322,
+    80,
+    -74.02501,
+    40.753045
+   ],
+   [
+    "13th St & Hudson St (13th St not drawn; centre from the 25 ft lot numbers 1301-1321 on Hudson St)",
+    840,
+    80,
+    -74.025256,
+    40.752165
+   ]
+  ]
+ },
+ "1951-0012": {
+  "size": [
+   1410,
+   2038
+  ],
+  "mask": [
+   [
+    5,
+    20
+   ],
+   [
+    1405,
+    20
+   ],
+   [
+    1405,
+    1990
+   ],
+   [
+    5,
+    1990
+   ]
+  ],
+  "model": "fixed",
+  "rotation": 76.94,
+  "note": "DL&W 14th St ferry approach and piers ('not corrected since Apr 1942'). One crossing, 14th & Hudson: 14th St read directly, Hudson St centre taken from its south edge (block line) and its 80 ft width as on sheet 11. Scale and rotation held at the atlas values.",
+  "points": [
+   [
+    "14th St & Hudson St",
+    771,
+    87,
+    -74.02501,
+    40.753045
+   ]
+  ]
+ },
+ "1951-0053": {
+  "size": [
+   1413,
+   2038
+  ],
+  "mask": [
+   [
+    5,
+    20
+   ],
+   [
+    574,
+    20
+   ],
+   [
+    574,
+    1990
+   ],
+   [
+    5,
+    1990
+   ]
+  ],
+  "model": "fixed",
+  "rotation": -13.06,
+  "panel": "1",
+  "note": "Left panel of split sheet 53 (Monroe St at 11th-13th St by the West Hoboken line). Panel 2 is already in the app. Two crossings on Monroe St (12th St and Monroe were 'not opened' in 1951); scale and rotation held at the atlas values.",
+  "points": [
+   [
+    "12th St & Monroe St",
+    377,
+    1058,
+    -74.036029,
+    40.75246
+   ],
+   [
+    "11th St & Monroe St",
+    369,
+    1712,
+    -74.036394,
+    40.751262
+   ]
+  ]
+ },
+ "1951-0010": {
+  "size": [
+   1420,
+   2038
+  ],
+  "mask": [
+   [
+    5,
+    20
+   ],
+   [
+    1415,
+    20
+   ],
+   [
+    1415,
+    1990
+   ],
+   [
+    5,
+    1990
+   ]
+  ],
+  "note": "Hudson St 11th-12th St: American Can Co. and General Foods (Maxwell House) plant, piers. No labelled street crossing; placed from sheet 11 by the buildings both sheets show (same-size pink building, property line, small building): 11 = 10 + (-984, -70) px. Approximate. Independent check: the sheet's own Hudson St line falls within 0.5-0.7 m of today's Hudson St along its whole length.",
+  "chain": {
+   "from": "1951-0011",
+   "dx": -984,
+   "dy": -70
+  }
+ },
+ "1951-0009": {
+  "size": [
+   1427,
+   2038
+  ],
+  "mask": [
+   [
+    5,
+    20
+   ],
+   [
+    1420,
+    20
+   ],
+   [
+    1420,
+    1990
+   ],
+   [
+    5,
+    1990
+   ]
+  ],
+  "model": "fixed",
+  "rotation": 76.94,
+  "note": "Elysian Park, Hoboken Shore RR and piers. One control point: the north end of Castle Point Terrace at the park (matched to the end of the street in OpenStreetMap, so about +/-10 m along the street). Scale and rotation held at the atlas values. Approximate.",
+  "points": [
+   [
+    "Castle Point Ter north end (at Elysian Park)",
+    391,
+    202,
+    -74.025431,
+    40.748094
+   ]
+  ]
+ }
+}

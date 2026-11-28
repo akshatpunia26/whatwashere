@@ -1,0 +1,88 @@
+{
+  "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0004/georef-local",
+  "type": "Annotation",
+  "@context": [
+    "http://iiif.io/api/extension/georef/1/context.json",
+    "http://iiif.io/api/presentation/3/context.json"
+  ],
+  "label": "Hudson Co., New-Jersey | 1951 | sanborn05511_034 p4",
+  "metadata": [
+    {
+      "label": "confidence",
+      "value": "0.25"
+    },
+    {
+      "label": "confidence_model",
+      "value": "manual-gcps-leave-one-out"
+    },
+    {
+      "label": "placement",
+      "value": "2 street-centre intersections matched to OpenStreetMap; helmert"
+    },
+    {
+      "label": "error_m",
+      "value": "nan"
+    },
+    {
+      "label": "note",
+      "value": "River St between 3rd and 4th St and the US Shipping Board piers (former Hamburg-American line). Two crossings on River St, no independent check."
+    }
+  ],
+  "motivation": "georeferencing",
+  "target": {
+    "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0004/selector-local",
+    "type": "SpecificResource",
+    "source": {
+      "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0004",
+      "type": "ImageService3",
+      "width": 1418,
+      "height": 2038
+    },
+    "selector": {
+      "type": "SvgSelector",
+      "value": "<svg><polygon points=\"5,20 1413,20 1413,1990 5,1990\" /></svg>"
+    }
+  },
+  "body": {
+    "type": "FeatureCollection",
+    "transformation": {
+      "type": "helmert"
+    },
+    "features": [
+      {
+        "type": "Feature",
+        "properties": {
+          "resourceCoords": [
+            640,
+            118
+          ],
+          "name": "3rd St & River St"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -74.028042,
+            40.739637
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "resourceCoords": [
+            1333,
+            118
+          ],
+          "name": "4th St & River St"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -74.027644,
+            40.740906
+          ]
+        }
+      }
+    ]
+  }
+}
