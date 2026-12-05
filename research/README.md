@@ -162,7 +162,7 @@ No large map images are included; the scans are referenced by IIIF URL. The scre
 ### Suggested next steps
 
 1. Re-fit 7L (south end of Washington St) and 28R the same way.
-2. Open the four `unverified` records on a walk down Washington and Bloomfield.
+2. Visit the one remaining `unverified` record, HB-1891-106 (316 Washington St, the photographer's studio). The Baptist church (HB-1891-109) and School No. 1 (HB-1891-110) were settled from published sources on 5 Dec 2026.
 3. Extend the log to Block 203 (4th–5th St). Block 203 is already covered by the corrected sheet, and its parcel data has been pulled.
 4. Log two sites that were already read but are not in the CSV yet:
    - the St. Peter & Paul German Catholic Church at 402 Hudson St on the 1891 sheet (the present church at 404 Hudson was dedicated in 1929);
@@ -223,3 +223,5 @@ python scripts/merge_remaining_sheets.py   # writes public/maps/*.json (safe to 
 - Prototype annotations: https://what-was-here-beta.vercel.app/maps/1891.json and `/maps/later.json` (mapsnap)
 - Saints Peter and Paul parish history (present church dedicated 1929): https://www.spphoboken.com/history
 - First Baptist Church (Hoboken), 901–907 Bloomfield St, built 1890: https://www.wikiwand.com/en/First_Baptist_Church_(Hoboken,_New_Jersey)
+- NRHP nomination, First Baptist Church (Hoboken), NRIS 05001570 (earlier church at 3rd & Bloomfield, 1852–1891): https://npgallery.nps.gov/GetAsset/12be0f77-bc58-4611-820d-be2f4d052a22
+- Hoboken Public Library photo, site of new School No. 1 at 3rd & Garden, ca. 1912: https://rucore.libraries.rutgers.edu/rutgers-lib/13500/
