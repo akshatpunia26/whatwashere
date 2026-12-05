@@ -29,7 +29,7 @@ The pilot area runs 10–20 blocks along Washington Street, starting with **Bloc
 research/
 ├── sheet_inventory.csv              Task 1 – 5 problem sheets with sources, evidence, priority
 ├── remaining_alignment_issues.csv   every other unplaced / low-confidence page (47 rows)
-├── historical_buildings.csv         Task 3 – 15 verified observations (1891 + ~1951)
+├── historical_buildings.csv         Task 3 – 27 observations (1891 + ~1951): Blocks 202 and 203, St. Peter & Paul, Hudson Square
 ├── georeferencing/
 │   ├── corrected_sheet.json             Task 2 – Allmaps Georeference Annotation (LOC IIIF image)
 │   ├── corrected_sheet_chronoscope.json same fit, targeting the image copy the prototype already uses
@@ -104,6 +104,8 @@ I loaded the annotation in viewer.allmaps.org to confirm it renders correctly (s
 
 There are 15 observations around Washington, Bloomfield and 3rd–4th Streets: 12 from 1891 and 3 from the later atlas (sheet 17, LOC image 26). They were read at full resolution on the LOC scans.
 
+**Update 5 Dec 2026:** 12 more records were added (9 from 1891, 3 from the later atlas), so the log now has 27: 21 from 1891 and 6 from the later atlas. They cover Block 203 (4th–5th St, Bloomfield to Washington), St. Peter & Paul Church on Hudson St, and Hudson Square. Block 203 was read on 1891 sheet 8R and later sheet 17. On this block the old house numbers sit 236 below the new ones on Bloomfield and 240 below on Washington (for example old 173 = 409 Bloomfield).
+
 Each record is cross-checked against today's parcel record. That gives a parcel number, the assessor's description and coordinates for every row.
 
 The first 14 columns match `historical_places_sample.csv`, so the rows can be appended to the shared log. The extra columns are:
@@ -120,6 +122,9 @@ Highlights for the app:
 - **Lost:** the Belvedere Hotel (River & 4th) is now a 25-story tower. The corner house at 301 Bloomfield is gone: the later atlas shows an empty lot, and a school was built there in 2002.
 - **Converted:** the Park Hotel (Hudson & 4th) is now apartments; the assessor gives 1870 for the building. The 5-story brick rows at 318–322 Washington got shops on the ground floor by ~1951.
 - **Survived:** the four 3-story frame houses at 303–309 Bloomfield appear on all three layers. So do the 4-story brick row at 330–334 Washington and the frame house at 315 Bloomfield.
+- **Block 203, survived:** the 4-story brick building at 408 Washington, the 4-story frame apartment building at 409 Bloomfield, the 3-story frame building at 406 Washington and the 3-story brick corner building at 423 Bloomfield all keep their story count and material in all three eras.
+- **Block 203, changed:** the 3-story brick building at 410 Washington was replaced by a 5-story one before 1951. The 3-story brick house at 407 Bloomfield became an electrical-fittings factory by 1951 and is residential again today. The Odd Fellows Hall (412 Washington) is condos today, but whether the 1891 building survives is unverified.
+- **Hudson St:** the small 1891 St. Peter & Paul church at 402 Hudson was replaced by the large church dedicated in 1929. Hudson Square, an empty labelled square in 1891, is still open space as Stevens Park.
 
 Two findings matter for the data pipeline:
 - **Assessor year built is often a placeholder.** Most Block 202 parcels say 1900, 1901 or 1910, but the 1891 map already shows those buildings. Use `YR_CONSTR` only as a hint, as the data exploration doc planned.
@@ -138,7 +143,7 @@ These follow the LOC Sanborn collection notes and the key printed on the 1934 in
 ### Suggested schema changes
 
 - Add `unverified` to the `status_today` list. It is used where the map and today's parcel disagree and a site visit is needed.
-- Add `open space` to the land-use list, for Hudson Square (now Stevens Park).
+- Add `open space` to the land-use list, for Hudson Square (now Stevens Park). Until then HB-1891-121 uses `civic`.
 
 ## Task 4: organise and share results
 
@@ -156,17 +161,16 @@ No large map images are included; the scans are referenced by IIIF URL. The scre
 ## End-of-week target
 
 - One corrected historical sheet: **done** (1891 sheet 8R).
-- 10–15 verified historical observations: **done** (15).
+- 10–15 verified historical observations: **done** (27 by 5 Dec 2026).
 - A documented list of remaining map-alignment issues: **done**.
 
 ### Suggested next steps
 
 1. Re-fit 7L (south end of Washington St) and 28R the same way.
-2. Visit the one remaining `unverified` record, HB-1891-106 (316 Washington St, the photographer's studio). The Baptist church (HB-1891-109) and School No. 1 (HB-1891-110) were settled from published sources on 5 Dec 2026.
-3. Extend the log to Block 203 (4th–5th St). Block 203 is already covered by the corrected sheet, and its parcel data has been pulled.
-4. Log two sites that were already read but are not in the CSV yet:
-   - the St. Peter & Paul German Catholic Church at 402 Hudson St on the 1891 sheet (the present church at 404 Hudson was dedicated in 1929);
-   - Hudson Square, which is today's Stevens Park (parcel 232-1).
+2. Visit the two remaining `unverified` records: HB-1891-106 (316 Washington St, the photographer's studio) and HB-1891-113 (the Odd Fellows Hall at 412 Washington St). The Baptist church (HB-1891-109) and School No. 1 (HB-1891-110) were settled from published sources on 5 Dec 2026.
+3. ~~Extend the log to Block 203~~ **done 5 Dec 2026** (HB-1891-113 to 119, HB-1951-104 and 105). Still to do: the 5th St and 4th St frontage lots and the small rear buildings on Block 203.
+4. ~~Log St. Peter & Paul and Hudson Square~~ **done 5 Dec 2026** (HB-1891-120, HB-1891-121, HB-1951-106). The church parcel is not in `data/hoboken_parcels.csv`, so its position comes from the corrected 8R fit.
+5. Extend the log to the next blocks along Washington St.
 
 ## Update 28 Nov 2026: the remaining sheets
 
