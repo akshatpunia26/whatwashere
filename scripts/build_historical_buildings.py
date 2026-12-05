@@ -52,7 +52,7 @@ rows = [
   "unverified","commercial / mixed use",40.740704,-74.030268,"sanborn05511_007","8R",S91R,
   "316 Washington St (old no. 140)","202",D91,"PHOTOGRAPHER / 3 1/2 / skylight","202-11.02",
   "2B-1BX-1C-H-1C","","NJ parcel centroid","medium",
-  "Labelled PHOTOGRAPHER with a skylight. Later sheet: 2-story frame store with brick first storey ('BK 1ST'). Today assessed as 2-story brick with commercial use - height and material changed each era, so either heavily altered or rebuilt; check on site."],
+  "Labelled PHOTOGRAPHER with a skylight. Later sheet: 2-story frame store with brick first storey ('BK 1ST'). Today assessed as 2-story brick with commercial use - height and material changed each era, so either heavily altered or rebuilt; check on site. The Hoboken Historical Museum places the photographer Charles F. May at 140 Washington (now 316) in the 1860s-70s and the Hoboken Camera Club there in 1889-1892, so the studio use is well documented. No source found for the present building (age, height, material), so it stays unverified until someone looks at the facade."],
  ["HB-1891-107","1891","Five-story brick row","320 Washington St","residential","brick","5",
   "survived","mixed use (apartments over shops)",40.740814,-74.030145,"sanborn05511_007","8R",S91R,
   "318-322 Washington St (old nos. 142-146)","202",D91,"5 (no use letter)","202-27 / 202-26 / 202-25",
@@ -104,11 +104,11 @@ rows = [
  # 1891 rows read on sheet 8R; the 1951 evidence is on later sheet 17. Old and new house numbers
  # differ by 236 on Bloomfield and 240 on Washington here (e.g. old 173 = 409 Bloomfield).
  ["HB-1891-113","1891","Odd Fellows Hall","412 Washington St","civic","brick (Washington end), frame (Bloomfield end)","3",
-  "unverified","residential (condo units)",40.741878,-74.029983,"sanborn05511_007","8R",S91R,
+  "demolished","residential condos (5-floor elevator building)",40.741878,-74.029983,"sanborn05511_007","8R",S91R,
   "172-174 Washington St (new 412-414) through to 177-179 Bloomfield St (new 413-415)","203",D91,
   "ODD FELLOWS HALL / 3 (brick hall) / STAIRWAY 3 / 3 (frame rear)","203-8",
-  "1BR; 2BR; 3BR units (class 15F / 2 / 4A)","1910","NJ parcel centroid (lot 203-8)","low",
-  "Large through-block lodge hall: brick at the Washington St end, frame toward Bloomfield St. The later sheet (17) shows a large brick building with stores ('S', 3B) at 412-414 Washington and an automatic-fire-alarm label (A.F.A.). Today the lot is condos. The assessor year of 1910 may mean the hall was rebuilt after 1891, or it may be a placeholder - check the facade on site before calling it survived or demolished."],
+  "1BR; 2BR; 3BR units (class 15F / 2 / 4A)","1910","NJ parcel centroid (lot 203-8)","medium",
+  "Large through-block lodge hall: brick at the Washington St end, frame toward Bloomfield St. The Hoboken Historical Museum says the I.O.O.F. built its Hoboken lodge in 1852 at 414 Washington, so this is a building that was already nearly 40 years old in 1891. Replaced by a taller building: a paste-over correction slip on the later sheet (17) shows 5 stories with a store and a height of 58 ft at 414 Washington (see HB-1951-107), and today's condo building has units on a fifth floor, an elevator, and a public-record build year of 1910. No source found that says the hall was demolished, so this is an inference from the story count and the 1910 year - confirm on site."],
  ["HB-1891-114","1891","Four-story brick store building","408 Washington St","commercial","brick","4",
   "survived","commercial / apartments (4 floors)",40.741704,-74.029969,"sanborn05511_007","8R",S91R,
   "168 Washington St (new 408)","203",D91,"4 / brick (pink)","203-18",
@@ -123,7 +123,7 @@ rows = [
   "survived","residential / commercial (3 floors)",40.74163,-74.029946,"sanborn05511_007","8R",S91R,
   "166 Washington St (new 406)","203",D91,"3 / frame (yellow)","203-19",
   "3B-2U-1C (class 4A)","","NJ parcel centroid (lot 203-19)","medium",
-  "One of the few frame buildings on the Washington St frontage of this block. Still drawn in yellow (frame), 3 stories, with a store on the later sheet. The assessor still gives 3 stories; whether the frame has been re-clad is not known."],
+  "One of the few frame buildings on the Washington St frontage of this block. Still drawn in yellow (frame), 3 stories, with a store on the later sheet. The assessor still gives 3 stories; whether the frame has been re-clad is not known. A Hoboken Historical Museum caption places Theodore Dimmers's photo studio at 406 Washington around 1891; the caption does not say whether that is the old or new number, and the Sanborn sheet has no use label here."],
  ["HB-1891-117","1891","Frame four-story building","409 Bloomfield St","residential","frame","4",
   "survived","residential apartments (8 units)",40.741751,-74.030233,"sanborn05511_007","8R",S91R,
   "173 Bloomfield St (new 409)","203",D91,"4 / frame (yellow)","203-6",
@@ -165,6 +165,11 @@ rows = [
   "404 Hudson St (Parochial Residence next to it, 3B)","215",D51,"ST. PAUL R.C. CHURCH / LIGHTS: ELEC. / HEAT: STEAM / TOWER 68' / Parochial Residence 3B","not found in the parcel extract",
   "","","map position from the corrected 8R fit (the church parcel is not in data/hoboken_parcels.csv)","medium",
   "The large church that replaced the small 1891 building (HB-1891-120). The label reads 'St. Paul R.C. Church'. The parish history says the present church was dedicated in 1929 (https://www.spphoboken.com/history). The parish website describes it as the present church."],
+ ["HB-1951-107","1951","Five-story store building","412 Washington St","commercial","brick","5",
+  "converted","residential condos (5-floor elevator building)",40.741878,-74.029983,"sanborn05511_034","17",S51,
+  "414 Washington St (the old Odd Fellows Hall site)","203",D51,"5 / S (store) / 58' high / IR COL'S (iron columns) / A.F.A. (automatic fire alarm)","203-8",
+  "1BR; 2BR; 3BR units (class 15F / 2 / 4A)","1910","NJ parcel centroid (lot 203-8)","medium",
+  "A paste-over correction slip shows a 5-story building with a store, 58 ft high, where the 3-story Odd Fellows Hall stood in 1891 (HB-1891-113). The public-record build year of 1910 fits. Today the building is condos, so the store use has converted to residential."],
 ]
 df = pd.DataFrame(rows, columns=COLS)
 df.to_csv(R / "historical_buildings.csv", index=False)

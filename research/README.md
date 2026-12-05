@@ -29,7 +29,7 @@ The pilot area runs 10–20 blocks along Washington Street, starting with **Bloc
 research/
 ├── sheet_inventory.csv              Task 1 – 5 problem sheets with sources, evidence, priority
 ├── remaining_alignment_issues.csv   every other unplaced / low-confidence page (47 rows)
-├── historical_buildings.csv         Task 3 – 27 observations (1891 + ~1951): Blocks 202 and 203, St. Peter & Paul, Hudson Square
+├── historical_buildings.csv         Task 3 – 28 observations (1891 + ~1951): Blocks 202 and 203, St. Peter & Paul, Hudson Square
 ├── georeferencing/
 │   ├── corrected_sheet.json             Task 2 – Allmaps Georeference Annotation (LOC IIIF image)
 │   ├── corrected_sheet_chronoscope.json same fit, targeting the image copy the prototype already uses
@@ -104,7 +104,7 @@ I loaded the annotation in viewer.allmaps.org to confirm it renders correctly (s
 
 There are 15 observations around Washington, Bloomfield and 3rd–4th Streets: 12 from 1891 and 3 from the later atlas (sheet 17, LOC image 26). They were read at full resolution on the LOC scans.
 
-**Update 5 Dec 2026:** 12 more records were added (9 from 1891, 3 from the later atlas), so the log now has 27: 21 from 1891 and 6 from the later atlas. They cover Block 203 (4th–5th St, Bloomfield to Washington), St. Peter & Paul Church on Hudson St, and Hudson Square. Block 203 was read on 1891 sheet 8R and later sheet 17. On this block the old house numbers sit 236 below the new ones on Bloomfield and 240 below on Washington (for example old 173 = 409 Bloomfield).
+**Update 5 Dec 2026:** 12 more records were added (9 from 1891, 3 from the later atlas), so the log had 27. A 28th record (HB-1951-107, the 5-story building on the Odd Fellows Hall site) was added later the same day. The log now has 21 records from 1891 and 7 from the later atlas. They cover Block 203 (4th–5th St, Bloomfield to Washington), St. Peter & Paul Church on Hudson St, and Hudson Square. Block 203 was read on 1891 sheet 8R and later sheet 17. On this block the old house numbers sit 236 below the new ones on Bloomfield and 240 below on Washington (for example old 173 = 409 Bloomfield).
 
 Each record is cross-checked against today's parcel record. That gives a parcel number, the assessor's description and coordinates for every row.
 
@@ -123,7 +123,7 @@ Highlights for the app:
 - **Converted:** the Park Hotel (Hudson & 4th) is now apartments; the assessor gives 1870 for the building. The 5-story brick rows at 318–322 Washington got shops on the ground floor by ~1951.
 - **Survived:** the four 3-story frame houses at 303–309 Bloomfield appear on all three layers. So do the 4-story brick row at 330–334 Washington and the frame house at 315 Bloomfield.
 - **Block 203, survived:** the 4-story brick building at 408 Washington, the 4-story frame apartment building at 409 Bloomfield, the 3-story frame building at 406 Washington and the 3-story brick corner building at 423 Bloomfield all keep their story count and material in all three eras.
-- **Block 203, changed:** the 3-story brick building at 410 Washington was replaced by a 5-story one before 1951. The 3-story brick house at 407 Bloomfield became an electrical-fittings factory by 1951 and is residential again today. The Odd Fellows Hall (412 Washington) is condos today, but whether the 1891 building survives is unverified.
+- **Block 203, changed:** the 3-story brick building at 410 Washington was replaced by a 5-story one before 1951. The 3-story brick house at 407 Bloomfield became an electrical-fittings factory by 1951 and is residential again today. The Odd Fellows Hall (412 Washington, built 1852) was replaced by a 5-story building with a store by 1951; the site is condos today.
 - **Hudson St:** the small 1891 St. Peter & Paul church at 402 Hudson was replaced by the large church dedicated in 1929. Hudson Square, an empty labelled square in 1891, is still open space as Stevens Park.
 
 Two findings matter for the data pipeline:
@@ -161,13 +161,13 @@ No large map images are included; the scans are referenced by IIIF URL. The scre
 ## End-of-week target
 
 - One corrected historical sheet: **done** (1891 sheet 8R).
-- 10–15 verified historical observations: **done** (27 by 5 Dec 2026).
+- 10–15 verified historical observations: **done** (28 by 5 Dec 2026).
 - A documented list of remaining map-alignment issues: **done**.
 
 ### Suggested next steps
 
 1. Re-fit 7L (south end of Washington St) and 28R the same way.
-2. Visit the two remaining `unverified` records: HB-1891-106 (316 Washington St, the photographer's studio) and HB-1891-113 (the Odd Fellows Hall at 412 Washington St). The Baptist church (HB-1891-109) and School No. 1 (HB-1891-110) were settled from published sources on 5 Dec 2026.
+2. Visit the one remaining `unverified` record, HB-1891-106 (316 Washington St, the photographer's studio). The museum confirms the photography use since the 1860s, but nothing found describes today's building. The Odd Fellows Hall (HB-1891-113) was settled on 5 Dec from the 1951 sheet and listing records, though no source states the demolition outright. The Baptist church (HB-1891-109) and School No. 1 (HB-1891-110) were settled from published sources on 5 Dec 2026.
 3. ~~Extend the log to Block 203~~ **done 5 Dec 2026** (HB-1891-113 to 119, HB-1951-104 and 105). Still to do: the 5th St and 4th St frontage lots and the small rear buildings on Block 203.
 4. ~~Log St. Peter & Paul and Hudson Square~~ **done 5 Dec 2026** (HB-1891-120, HB-1891-121, HB-1951-106). The church parcel is not in `data/hoboken_parcels.csv`, so its position comes from the corrected 8R fit.
 5. Extend the log to the next blocks along Washington St.
@@ -229,3 +229,6 @@ python scripts/merge_remaining_sheets.py   # writes public/maps/*.json (safe to 
 - First Baptist Church (Hoboken), 901–907 Bloomfield St, built 1890: https://www.wikiwand.com/en/First_Baptist_Church_(Hoboken,_New_Jersey)
 - NRHP nomination, First Baptist Church (Hoboken), NRIS 05001570 (earlier church at 3rd & Bloomfield, 1852–1891): https://npgallery.nps.gov/GetAsset/12be0f77-bc58-4611-820d-be2f4d052a22
 - Hoboken Public Library photo, site of new School No. 1 at 3rd & Garden, ca. 1912: https://rucore.libraries.rutgers.edu/rutgers-lib/13500/
+- Hoboken Historical Museum, *The Avenue*, Social Clubs & Fraternal Organizations (Odd Fellows lodge, 1852, 414 Washington): https://theavenue.hobokenmuseum.org/story/social-clubs-fraternal-organizations
+- Hoboken Historical Museum, *The Avenue*, The Camera Comes to Hoboken (photographers at 140 Washington, now 316): https://theavenue.hobokenmuseum.org/story/the-camera-comes-to-hoboken
+- Redfin listings for 412 Washington St (condo units up to the 5th floor, year built 1910): https://www.redfin.com/NJ/Hoboken/412-Washington-St-07030/unit-5C/home/36650779
