@@ -26,11 +26,11 @@
     },
     {
       "label": "placed",
-      "value": "44"
+      "value": "51"
     },
     {
       "label": "unplaced",
-      "value": "41"
+      "value": "34"
     },
     {
       "label": "fit sources",
@@ -46,7 +46,11 @@
     },
     {
       "label": "unplaced pages",
-      "value": "p1 (tier 1, 40.73565,-74.02902 +/-256m); p10 (tier 1, 40.74927,-74.02509 +/-124m); p11 (tier 1, 40.75179,-74.02427 +/-245m); p12 (tier 1, 40.74284,-74.02764 +/-235m); p13 (tier 1, 40.73845,-74.02873 +/-242m); p14 (tier 4, 40.74458,-74.03305 +/-1484m); p3s (tier 1, 40.74454,-74.03196 +/-124m); p4 (tier 1, 40.73897,-74.02781 +/-103m); p4s (tier 1, 40.73896,-74.02785 +/-104m); p5 (tier 1, 40.74202,-74.02712 +/-257m); p50 (tier 2, 40.75644,-74.02664 +/-109m); p53__1 (tier 1, 40.75255,-74.03620 +/-218m); p7 (tier 2, 40.74587,-74.02658 +/-232m); p8 (tier 2, 40.74742,-74.02556 +/-100m); p9 (tier 1, 40.74897,-74.02590 +/-297m)"
+      "value": "p1 (tier 1, 40.73565,-74.02902 +/-256m); p13 (tier 1, 40.73845,-74.02873 +/-242m); p14 (tier 4, 40.74458,-74.03305 +/-1484m); p3s (tier 1, 40.74454,-74.03196 +/-124m); p4s (tier 1, 40.73896,-74.02785 +/-104m); p50 (tier 2, 40.75644,-74.02664 +/-109m); p9 (tier 1, 40.74897,-74.02590 +/-297m)"
+    },
+    {
+      "label": "manual additions",
+      "value": "2026-11-28, What Was Here research (scripts/fit_remaining_sheets.py): 0004, 0005, 0007, 0008, 0010, 0011, 0012, 0053. Replaced mapsnap fits: none."
     }
   ],
   "items": [
@@ -225,6 +229,199 @@
       }
     },
     {
+      "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0004/georef-local",
+      "type": "Annotation",
+      "@context": [
+        "http://iiif.io/api/extension/georef/1/context.json",
+        "http://iiif.io/api/presentation/3/context.json"
+      ],
+      "label": "Hudson Co., New-Jersey | 1951 | sanborn05511_034 p4",
+      "metadata": [
+        {
+          "label": "confidence",
+          "value": "0.25"
+        },
+        {
+          "label": "confidence_model",
+          "value": "manual-gcps-leave-one-out"
+        },
+        {
+          "label": "placement",
+          "value": "2 street-centre intersections matched to OpenStreetMap; helmert"
+        },
+        {
+          "label": "error_m",
+          "value": "nan"
+        },
+        {
+          "label": "note",
+          "value": "River St between 3rd and 4th St and the US Shipping Board piers (former Hamburg-American line). Two crossings on River St, no independent check."
+        }
+      ],
+      "motivation": "georeferencing",
+      "target": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0004/selector-local",
+        "type": "SpecificResource",
+        "source": {
+          "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0004",
+          "type": "ImageService3",
+          "width": 1418,
+          "height": 2038
+        },
+        "selector": {
+          "type": "SvgSelector",
+          "value": "<svg><polygon points=\"5,20 1413,20 1413,1990 5,1990\" /></svg>"
+        }
+      },
+      "body": {
+        "type": "FeatureCollection",
+        "transformation": {
+          "type": "helmert"
+        },
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                640,
+                118
+              ],
+              "name": "3rd St & River St"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.028042,
+                40.739637
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                1333,
+                118
+              ],
+              "name": "4th St & River St"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.027644,
+                40.740906
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0005/georef-local",
+      "type": "Annotation",
+      "@context": [
+        "http://iiif.io/api/extension/georef/1/context.json",
+        "http://iiif.io/api/presentation/3/context.json"
+      ],
+      "label": "Hudson Co., New-Jersey | 1951 | sanborn05511_034 p5",
+      "metadata": [
+        {
+          "label": "confidence",
+          "value": "0.83"
+        },
+        {
+          "label": "confidence_model",
+          "value": "manual-gcps-leave-one-out"
+        },
+        {
+          "label": "placement",
+          "value": "3 street-centre intersections matched to OpenStreetMap; helmert"
+        },
+        {
+          "label": "error_m",
+          "value": "3.4"
+        },
+        {
+          "label": "note",
+          "value": "River St (River Terrace today) from 4th to 6th St, Stevens Institute buildings on block 234, and the Holland-America piers. Three crossings on one line."
+        }
+      ],
+      "motivation": "georeferencing",
+      "target": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0005/selector-local",
+        "type": "SpecificResource",
+        "source": {
+          "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0005",
+          "type": "ImageService3",
+          "width": 1427,
+          "height": 2038
+        },
+        "selector": {
+          "type": "SvgSelector",
+          "value": "<svg><polygon points=\"5,20 1420,20 1420,1990 5,1990\" /></svg>"
+        }
+      },
+      "body": {
+        "type": "FeatureCollection",
+        "transformation": {
+          "type": "helmert"
+        },
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                110,
+                87
+              ],
+              "name": "4th St & River St"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.027644,
+                40.740906
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                629,
+                87
+              ],
+              "name": "5th St & River St (River Ter)"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.027378,
+                40.741852
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                1337,
+                87
+              ],
+              "name": "6th St & River St (River Ter)"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.026996,
+                40.743104
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
       "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0006/georef",
       "type": "Annotation",
       "@context": [
@@ -359,6 +556,606 @@
               "coordinates": [
                 -74.0269962,
                 40.7431038
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0007/georef-local",
+      "type": "Annotation",
+      "@context": [
+        "http://iiif.io/api/extension/georef/1/context.json",
+        "http://iiif.io/api/presentation/3/context.json"
+      ],
+      "label": "Hudson Co., New-Jersey | 1951 | sanborn05511_034 p7",
+      "metadata": [
+        {
+          "label": "confidence",
+          "value": "0.25"
+        },
+        {
+          "label": "confidence_model",
+          "value": "manual-gcps-leave-one-out"
+        },
+        {
+          "label": "placement",
+          "value": "2 street-centre intersections matched to OpenStreetMap; helmert"
+        },
+        {
+          "label": "error_m",
+          "value": "nan"
+        },
+        {
+          "label": "note",
+          "value": "Castle Point Terrace from 8th to 9th St, Stevens Institute grounds and the Hoboken Shore Rd / rail line along the river. Two crossings, no independent check."
+        }
+      ],
+      "motivation": "georeferencing",
+      "target": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0007/selector-local",
+        "type": "SpecificResource",
+        "source": {
+          "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0007",
+          "type": "ImageService3",
+          "width": 1427,
+          "height": 2038
+        },
+        "selector": {
+          "type": "SvgSelector",
+          "value": "<svg><polygon points=\"5,20 1420,20 1420,1990 5,1990\" /></svg>"
+        }
+      },
+      "body": {
+        "type": "FeatureCollection",
+        "transformation": {
+          "type": "helmert"
+        },
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                500,
+                146
+              ],
+              "name": "8th St & Castle Point Ter"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.026189,
+                40.745592
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                1229,
+                146
+              ],
+              "name": "9th St & Castle Point Ter"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.025789,
+                40.746915
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0008/georef-local",
+      "type": "Annotation",
+      "@context": [
+        "http://iiif.io/api/extension/georef/1/context.json",
+        "http://iiif.io/api/presentation/3/context.json"
+      ],
+      "label": "Hudson Co., New-Jersey | 1951 | sanborn05511_034 p8",
+      "metadata": [
+        {
+          "label": "confidence",
+          "value": "0.25"
+        },
+        {
+          "label": "confidence_model",
+          "value": "manual-gcps-leave-one-out"
+        },
+        {
+          "label": "placement",
+          "value": "1 street-centre intersections matched to OpenStreetMap; fixed"
+        },
+        {
+          "label": "error_m",
+          "value": "nan"
+        },
+        {
+          "label": "measured_crossings",
+          "value": "9th St & Castle Point Ter"
+        },
+        {
+          "label": "fixed_scale_rotation",
+          "value": "0.2060 m/px, 76.94 deg (atlas median)"
+        },
+        {
+          "label": "note",
+          "value": "Castle Point Terrace at 9th St, Stevens campus edge, Pennsylvania RR yard and piers. One street crossing; scale and rotation held at the atlas values (0.206 m/px, -13.06 deg + 90 for this quarter-turned waterfront sheet)."
+        }
+      ],
+      "motivation": "georeferencing",
+      "target": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0008/selector-local",
+        "type": "SpecificResource",
+        "source": {
+          "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0008",
+          "type": "ImageService3",
+          "width": 1418,
+          "height": 2038
+        },
+        "selector": {
+          "type": "SvgSelector",
+          "value": "<svg><polygon points=\"5,20 1413,20 1413,1990 5,1990\" /></svg>"
+        }
+      },
+      "body": {
+        "type": "FeatureCollection",
+        "transformation": {
+          "type": "helmert"
+        },
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                5.0,
+                20.0
+              ],
+              "name": "mask corner 1 (fitted)"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0263493,
+                40.7461112
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                1413.0,
+                20.0
+              ],
+              "name": "mask corner 2 (fitted)"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0255722,
+                40.7486673
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                1413.0,
+                1990.0
+              ],
+              "name": "mask corner 3 (fitted)"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0208848,
+                40.7478377
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                5.0,
+                1990.0
+              ],
+              "name": "mask corner 4 (fitted)"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.021662,
+                40.7452816
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0010/georef-local",
+      "type": "Annotation",
+      "@context": [
+        "http://iiif.io/api/extension/georef/1/context.json",
+        "http://iiif.io/api/presentation/3/context.json"
+      ],
+      "label": "Hudson Co., New-Jersey | 1951 | sanborn05511_034 p10",
+      "metadata": [
+        {
+          "label": "confidence",
+          "value": "0.20"
+        },
+        {
+          "label": "confidence_model",
+          "value": "manual-gcps-leave-one-out"
+        },
+        {
+          "label": "placement",
+          "value": "chained to 1951-0011 (no streets on this sheet); offset measured on a shared feature"
+        },
+        {
+          "label": "error_m",
+          "value": "nan"
+        },
+        {
+          "label": "note",
+          "value": "Hudson St 11th-12th St: American Can Co. and General Foods (Maxwell House) plant, piers. No labelled street crossing; placed from sheet 11 by the buildings both sheets show (same-size pink building, property line, small building): 11 = 10 + (-984, -70) px. Approximate. Independent check: the sheet's own Hudson St line falls within 0.5-0.7 m of today's Hudson St along its whole length."
+        }
+      ],
+      "motivation": "georeferencing",
+      "target": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0010/selector-local",
+        "type": "SpecificResource",
+        "source": {
+          "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0010",
+          "type": "ImageService3",
+          "width": 1420,
+          "height": 2038
+        },
+        "selector": {
+          "type": "SvgSelector",
+          "value": "<svg><polygon points=\"5,20 1415,20 1415,1990 5,1990\" /></svg>"
+        }
+      },
+      "body": {
+        "type": "FeatureCollection",
+        "transformation": {
+          "type": "helmert"
+        },
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                5,
+                20
+              ],
+              "name": "mask corner 1 (via 1951-0011)"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0265793,
+                40.7489201
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                1415,
+                20
+              ],
+              "name": "mask corner 2 (via 1951-0011)"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0258011,
+                40.7514798
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                1415,
+                1990
+              ],
+              "name": "mask corner 3 (via 1951-0011)"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0211137,
+                40.7506502
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                5,
+                1990
+              ],
+              "name": "mask corner 4 (via 1951-0011)"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.021892,
+                40.7480905
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0011/georef-local",
+      "type": "Annotation",
+      "@context": [
+        "http://iiif.io/api/extension/georef/1/context.json",
+        "http://iiif.io/api/presentation/3/context.json"
+      ],
+      "label": "Hudson Co., New-Jersey | 1951 | sanborn05511_034 p11",
+      "metadata": [
+        {
+          "label": "confidence",
+          "value": "0.91"
+        },
+        {
+          "label": "confidence_model",
+          "value": "manual-gcps-leave-one-out"
+        },
+        {
+          "label": "placement",
+          "value": "2 street-centre intersections matched to OpenStreetMap; fixed"
+        },
+        {
+          "label": "error_m",
+          "value": "1.8"
+        },
+        {
+          "label": "measured_crossings",
+          "value": "14th St & Hudson St; 13th St & Hudson St (13th St not drawn; centre from the 25 ft lot numbers 1301-1321 on Hudson St)"
+        },
+        {
+          "label": "fixed_scale_rotation",
+          "value": "0.2060 m/px, 76.94 deg (atlas median)"
+        },
+        {
+          "label": "note",
+          "value": "Bethlehem Steel shipyard (former W. & A. Fletcher works), Hudson St from 12th to 14th St. 14th & Hudson read directly; 13th St is not drawn, so its centre comes from the lot numbering. Scale and rotation held at the atlas values."
+        }
+      ],
+      "motivation": "georeferencing",
+      "target": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0011/selector-local",
+        "type": "SpecificResource",
+        "source": {
+          "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0011",
+          "type": "ImageService3",
+          "width": 1428,
+          "height": 2038
+        },
+        "selector": {
+          "type": "SvgSelector",
+          "value": "<svg><polygon points=\"5,20 1420,20 1420,1990 5,1990\" /></svg>"
+        }
+      },
+      "body": {
+        "type": "FeatureCollection",
+        "transformation": {
+          "type": "helmert"
+        },
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                5.0,
+                20.0
+              ],
+              "name": "mask corner 1 (fitted)"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0258697,
+                40.7506769
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                1420.0,
+                20.0
+              ],
+              "name": "mask corner 2 (fitted)"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0250887,
+                40.7532457
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                1420.0,
+                1990.0
+              ],
+              "name": "mask corner 3 (fitted)"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0204013,
+                40.7524161
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                5.0,
+                1990.0
+              ],
+              "name": "mask corner 4 (fitted)"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0211823,
+                40.7498473
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0012/georef-local",
+      "type": "Annotation",
+      "@context": [
+        "http://iiif.io/api/extension/georef/1/context.json",
+        "http://iiif.io/api/presentation/3/context.json"
+      ],
+      "label": "Hudson Co., New-Jersey | 1951 | sanborn05511_034 p12",
+      "metadata": [
+        {
+          "label": "confidence",
+          "value": "0.25"
+        },
+        {
+          "label": "confidence_model",
+          "value": "manual-gcps-leave-one-out"
+        },
+        {
+          "label": "placement",
+          "value": "1 street-centre intersections matched to OpenStreetMap; fixed"
+        },
+        {
+          "label": "error_m",
+          "value": "nan"
+        },
+        {
+          "label": "measured_crossings",
+          "value": "14th St & Hudson St"
+        },
+        {
+          "label": "fixed_scale_rotation",
+          "value": "0.2060 m/px, 76.94 deg (atlas median)"
+        },
+        {
+          "label": "note",
+          "value": "DL&W 14th St ferry approach and piers ('not corrected since Apr 1942'). One crossing, 14th & Hudson: 14th St read directly, Hudson St centre taken from its south edge (block line) and its 80 ft width as on sheet 11. Scale and rotation held at the atlas values."
+        }
+      ],
+      "motivation": "georeferencing",
+      "target": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0012/selector-local",
+        "type": "SpecificResource",
+        "source": {
+          "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0012",
+          "type": "ImageService3",
+          "width": 1410,
+          "height": 2038
+        },
+        "selector": {
+          "type": "SvgSelector",
+          "value": "<svg><polygon points=\"5,20 1405,20 1405,1990 5,1990\" /></svg>"
+        }
+      },
+      "body": {
+        "type": "FeatureCollection",
+        "transformation": {
+          "type": "helmert"
+        },
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                5.0,
+                20.0
+              ],
+              "name": "mask corner 1 (fitted)"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0255922,
+                40.7516826
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                1405.0,
+                20.0
+              ],
+              "name": "mask corner 2 (fitted)"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0248195,
+                40.7542242
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                1405.0,
+                1990.0
+              ],
+              "name": "mask corner 3 (fitted)"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0201321,
+                40.7533946
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                5.0,
+                1990.0
+              ],
+              "name": "mask corner 4 (fitted)"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0209049,
+                40.750853
               ]
             }
           }
@@ -3632,6 +4429,136 @@
               "coordinates": [
                 -74.02845400727811,
                 40.7549035430484
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0053/georef-local-panel1",
+      "type": "Annotation",
+      "@context": [
+        "http://iiif.io/api/extension/georef/1/context.json",
+        "http://iiif.io/api/presentation/3/context.json"
+      ],
+      "label": "Hudson Co., New-Jersey | 1951 | sanborn05511_034 p53 [1]",
+      "metadata": [
+        {
+          "label": "confidence",
+          "value": "0.90"
+        },
+        {
+          "label": "confidence_model",
+          "value": "manual-gcps-leave-one-out"
+        },
+        {
+          "label": "placement",
+          "value": "2 street-centre intersections matched to OpenStreetMap; fixed"
+        },
+        {
+          "label": "error_m",
+          "value": "2.0"
+        },
+        {
+          "label": "measured_crossings",
+          "value": "12th St & Monroe St; 11th St & Monroe St"
+        },
+        {
+          "label": "fixed_scale_rotation",
+          "value": "0.2060 m/px, -13.06 deg (atlas median)"
+        },
+        {
+          "label": "note",
+          "value": "Left panel of split sheet 53 (Monroe St at 11th-13th St by the West Hoboken line). Panel 2 is already in the app. Two crossings on Monroe St (12th St and Monroe were 'not opened' in 1951); scale and rotation held at the atlas values."
+        }
+      ],
+      "motivation": "georeferencing",
+      "target": {
+        "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0053/selector-local-panel1",
+        "type": "SpecificResource",
+        "source": {
+          "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511195107:05511_07_1951-0053",
+          "type": "ImageService3",
+          "width": 1413,
+          "height": 2038
+        },
+        "selector": {
+          "type": "SvgSelector",
+          "value": "<svg><polygon points=\"5,20 574,20 574,1990 5,1990\" /></svg>"
+        }
+      },
+      "body": {
+        "type": "FeatureCollection",
+        "transformation": {
+          "type": "helmert"
+        },
+        "features": [
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                5.0,
+                20.0
+              ],
+              "name": "mask corner 1 (fitted)"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0363337,
+                40.754494
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                574.0,
+                20.0
+              ],
+              "name": "mask corner 2 (fitted)"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0349798,
+                40.7542543
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                574.0,
+                1990.0
+              ],
+              "name": "mask corner 3 (fitted)"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.0360672,
+                40.7506781
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "resourceCoords": [
+                5.0,
+                1990.0
+              ],
+              "name": "mask corner 4 (fitted)"
+            },
+            "geometry": {
+              "type": "Point",
+              "coordinates": [
+                -74.037421,
+                40.7509177
               ]
             }
           }

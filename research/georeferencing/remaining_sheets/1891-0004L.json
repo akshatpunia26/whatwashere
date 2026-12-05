@@ -1,0 +1,122 @@
+{
+  "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511189107:05511_07_1891-0004L/georef-local",
+  "type": "Annotation",
+  "@context": [
+    "http://iiif.io/api/extension/georef/1/context.json",
+    "http://iiif.io/api/presentation/3/context.json"
+  ],
+  "label": "Hudson Co., New-Jersey | 1891 | sanborn05511_007 p4L",
+  "metadata": [
+    {
+      "label": "confidence",
+      "value": "0.20"
+    },
+    {
+      "label": "confidence_model",
+      "value": "manual-gcps-leave-one-out"
+    },
+    {
+      "label": "placement",
+      "value": "chained to 1891-0003R (no streets on this sheet); offset measured on a shared feature"
+    },
+    {
+      "label": "error_m",
+      "value": "nan"
+    },
+    {
+      "label": "note",
+      "value": "Castle Point grounds and shoreline; no streets. Placed from 3R using shared features (hydrant, outbuilding, fence line): 3R = 4L + (774, 62) px. Approximate. Cross-check: placing 4R from the other side (sheet 5) agrees within about 6 m along the river."
+    }
+  ],
+  "motivation": "georeferencing",
+  "target": {
+    "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511189107:05511_07_1891-0004L/selector-local",
+    "type": "SpecificResource",
+    "source": {
+      "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511189107:05511_07_1891-0004L",
+      "type": "ImageService3",
+      "width": 1420,
+      "height": 2038
+    },
+    "selector": {
+      "type": "SvgSelector",
+      "value": "<svg><polygon points=\"5,20 1415,20 1415,1990 5,1990\" /></svg>"
+    }
+  },
+  "body": {
+    "type": "FeatureCollection",
+    "transformation": {
+      "type": "helmert"
+    },
+    "features": [
+      {
+        "type": "Feature",
+        "properties": {
+          "resourceCoords": [
+            5,
+            20
+          ],
+          "name": "mask corner 1 (via 1891-0003R)"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -74.0265908,
+            40.7452361
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "resourceCoords": [
+            1415,
+            20
+          ],
+          "name": "mask corner 2 (via 1891-0003R)"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -74.0258344,
+            40.7477155
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "resourceCoords": [
+            1415,
+            1990
+          ],
+          "name": "mask corner 3 (via 1891-0003R)"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -74.0212941,
+            40.7469091
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "resourceCoords": [
+            5,
+            1990
+          ],
+          "name": "mask corner 4 (via 1891-0003R)"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -74.0220506,
+            40.7444297
+          ]
+        }
+      }
+    ]
+  }
+}

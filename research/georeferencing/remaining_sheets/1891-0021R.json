@@ -1,0 +1,227 @@
+{
+  "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511189107:05511_07_1891-0021R/georef-local",
+  "type": "Annotation",
+  "@context": [
+    "http://iiif.io/api/extension/georef/1/context.json",
+    "http://iiif.io/api/presentation/3/context.json"
+  ],
+  "label": "Hudson Co., New-Jersey | 1891 | sanborn05511_007 p21R",
+  "metadata": [
+    {
+      "label": "confidence",
+      "value": "0.94"
+    },
+    {
+      "label": "confidence_model",
+      "value": "manual-gcps-leave-one-out"
+    },
+    {
+      "label": "placement",
+      "value": "10 street-centre intersections matched to OpenStreetMap; affine"
+    },
+    {
+      "label": "error_m",
+      "value": "1.2"
+    },
+    {
+      "label": "note",
+      "value": "7th-8th St, Monroe to Grand St (blocks 82-85). Mask stops above the scale bar."
+    }
+  ],
+  "motivation": "georeferencing",
+  "target": {
+    "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511189107:05511_07_1891-0021R/selector-local",
+    "type": "SpecificResource",
+    "source": {
+      "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511189107:05511_07_1891-0021R",
+      "type": "ImageService3",
+      "width": 1410,
+      "height": 2038
+    },
+    "selector": {
+      "type": "SvgSelector",
+      "value": "<svg><polygon points=\"5,20 1405,20 1405,1890 5,1890\" /></svg>"
+    }
+  },
+  "body": {
+    "type": "FeatureCollection",
+    "transformation": {
+      "type": "polynomial",
+      "options": {
+        "order": 1
+      }
+    },
+    "features": [
+      {
+        "type": "Feature",
+        "properties": {
+          "resourceCoords": [
+            389,
+            258
+          ],
+          "name": "7th St & Monroe St"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -74.03788,
+            40.746373
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "resourceCoords": [
+            1113,
+            258
+          ],
+          "name": "8th St & Monroe St"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -74.037506,
+            40.747647
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "resourceCoords": [
+            389,
+            651
+          ],
+          "name": "7th St & Madison St"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -74.036946,
+            40.746206
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "resourceCoords": [
+            1113,
+            651
+          ],
+          "name": "8th St & Madison St"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -74.036554,
+            40.747483
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "resourceCoords": [
+            390,
+            1049
+          ],
+          "name": "7th St & Jefferson St"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -74.036007,
+            40.746038
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "resourceCoords": [
+            1114,
+            1049
+          ],
+          "name": "8th St & Jefferson St"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -74.035626,
+            40.747314
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "resourceCoords": [
+            390,
+            1446
+          ],
+          "name": "7th St & Adams St"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -74.035073,
+            40.745872
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "resourceCoords": [
+            1114,
+            1446
+          ],
+          "name": "8th St & Adams St"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -74.034689,
+            40.74715
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "resourceCoords": [
+            390,
+            1843
+          ],
+          "name": "7th St & Grand St"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -74.034153,
+            40.74572
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "resourceCoords": [
+            1114,
+            1843
+          ],
+          "name": "8th St & Grand St"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -74.033768,
+            40.746986
+          ]
+        }
+      }
+    ]
+  }
+}

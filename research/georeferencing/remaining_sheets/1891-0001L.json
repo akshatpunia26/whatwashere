@@ -1,0 +1,122 @@
+{
+  "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511189107:05511_07_1891-0001L/georef-local",
+  "type": "Annotation",
+  "@context": [
+    "http://iiif.io/api/extension/georef/1/context.json",
+    "http://iiif.io/api/presentation/3/context.json"
+  ],
+  "label": "Hudson Co., New-Jersey | 1891 | sanborn05511_007 p1L",
+  "metadata": [
+    {
+      "label": "confidence",
+      "value": "0.20"
+    },
+    {
+      "label": "confidence_model",
+      "value": "manual-gcps-leave-one-out"
+    },
+    {
+      "label": "placement",
+      "value": "chained to 1891-0001R (no streets on this sheet); offset measured on a shared feature"
+    },
+    {
+      "label": "error_m",
+      "value": "nan"
+    },
+    {
+      "label": "note",
+      "value": "Erie / DL&W railroad piers and the Morris Canal basin; no streets. Left half of sheet 1, placed from 1R with the left/right page offset. Approximate."
+    }
+  ],
+  "motivation": "georeferencing",
+  "target": {
+    "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511189107:05511_07_1891-0001L/selector-local",
+    "type": "SpecificResource",
+    "source": {
+      "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511189107:05511_07_1891-0001L",
+      "type": "ImageService3",
+      "width": 1417,
+      "height": 2038
+    },
+    "selector": {
+      "type": "SvgSelector",
+      "value": "<svg><polygon points=\"5,20 1412,20 1412,1990 5,1990\" /></svg>"
+    }
+  },
+  "body": {
+    "type": "FeatureCollection",
+    "transformation": {
+      "type": "helmert"
+    },
+    "features": [
+      {
+        "type": "Feature",
+        "properties": {
+          "resourceCoords": [
+            5,
+            20
+          ],
+          "name": "mask corner 1 (via 1891-0001R)"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -74.0304803,
+            40.7331627
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "resourceCoords": [
+            1412,
+            20
+          ],
+          "name": "mask corner 2 (via 1891-0001R)"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -74.0297549,
+            40.7355939
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "resourceCoords": [
+            1412,
+            1990
+          ],
+          "name": "mask corner 3 (via 1891-0001R)"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -74.0252933,
+            40.7348189
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "resourceCoords": [
+            5,
+            1990
+          ],
+          "name": "mask corner 4 (via 1891-0001R)"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -74.0260188,
+            40.7323877
+          ]
+        }
+      }
+    ]
+  }
+}

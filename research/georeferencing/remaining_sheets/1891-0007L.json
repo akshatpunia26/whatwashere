@@ -1,0 +1,139 @@
+{
+  "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511189107:05511_07_1891-0007L/georef-local",
+  "type": "Annotation",
+  "@context": [
+    "http://iiif.io/api/extension/georef/1/context.json",
+    "http://iiif.io/api/presentation/3/context.json"
+  ],
+  "label": "Hudson Co., New-Jersey | 1891 | sanborn05511_007 p7L",
+  "metadata": [
+    {
+      "label": "confidence",
+      "value": "0.87"
+    },
+    {
+      "label": "confidence_model",
+      "value": "manual-gcps-leave-one-out"
+    },
+    {
+      "label": "placement",
+      "value": "5 street-centre intersections matched to OpenStreetMap; helmert"
+    },
+    {
+      "label": "error_m",
+      "value": "2.6"
+    },
+    {
+      "label": "note",
+      "value": "1891 Ferry St = today's Observer Highway (OSM). Rail yards west of Ferry St have no modern street to match."
+    }
+  ],
+  "motivation": "georeferencing",
+  "target": {
+    "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511189107:05511_07_1891-0007L/selector-local",
+    "type": "SpecificResource",
+    "source": {
+      "id": "https://cdn.chronoscope.io/mapsnap/service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511189107:05511_07_1891-0007L",
+      "type": "ImageService3",
+      "width": 1420,
+      "height": 2038
+    },
+    "selector": {
+      "type": "SvgSelector",
+      "value": "<svg><polygon points=\"25,90 1415,90 1415,1978 25,1978\" /></svg>"
+    }
+  },
+  "body": {
+    "type": "FeatureCollection",
+    "transformation": {
+      "type": "helmert"
+    },
+    "features": [
+      {
+        "type": "Feature",
+        "properties": {
+          "resourceCoords": [
+            953,
+            195
+          ],
+          "name": "Ferry St (Observer Hwy) & Garden St"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -74.033216,
+            40.735906
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "resourceCoords": [
+            953,
+            590
+          ],
+          "name": "Ferry St (Observer Hwy) & Bloomfield St"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -74.032268,
+            40.73574
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "resourceCoords": [
+            953,
+            942
+          ],
+          "name": "Ferry St (Observer Hwy) & Washington St"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -74.031456,
+            40.735605
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "resourceCoords": [
+            1284,
+            1409
+          ],
+          "name": "Hudson Pl & Hudson St"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -74.030171,
+            40.736038
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "resourceCoords": [
+            1284,
+            1827
+          ],
+          "name": "Hudson Pl & River St"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -74.029185,
+            40.735903
+          ]
+        }
+      }
+    ]
+  }
+}
