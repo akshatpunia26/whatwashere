@@ -1,25 +1,28 @@
 # What Was Here
-This is our Python project for looking at Hoboken parcel data with maps from 1891 and 1951. The parcel CSV is from the New Jersey Office of GIS. We only have two historical block records so far and will add more as we read more map sheets.
+
+The idea of this project is to look up a place in Hoboken and see what we can find about it on the old maps. We have the 1891 Sanborn atlas, another atlas updated through April 1951, and property records for Hoboken today. [The data README](data/README.md) explains what’s in each file.
 
 ## Python dashboard
-Run the Python app with these commands:
+You'll need Python 3.12 or later. From the project folder, run:
 ```bash
-python3 -m venv .venv
+python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 python app.py
 ```
 Then open http://127.0.0.1:8050 in a browser.
 
+You can start by picking Block 190 and searching for Bloomfield Street. You'll see the current parcel records and the two map summaries we have for that block.
+
 ## Tests
-There are 14 tests. Five check the parcel CSV, filters, and coordinates (`tests/test_dashboard.py`). Nine check the research data and the map files (`tests/test_research.py`). Run them with:
+We have 14 tests that check the parcel data, filters, coordinates and historical map files. To run them:
 ```bash
 source .venv/bin/activate
 python -m pytest
 ```
 
 ## Map viewer (Next.js)
-This shows the Sanborn sheets on top of today's map. Run it in another terminal with:
+The website lets you switch between the old sheets and today's map. You can run it in a second terminal:
 ```bash
 npm install
 npm run dev
@@ -32,7 +35,7 @@ The sheets are placed by two files in `public/maps/`: `1891.json` (all 56 pages 
 | Folder | What is in it |
 | --- | --- |
 | `dashboard/`, `app.py` | The Dash app. |
-| `data/` | The parcel CSV and the historical block records. |
+| `data/` | Parcel records, block summaries, stories, and lot-level evidence. |
 | `public/maps/` | The georeferenced map files the viewer loads. |
 | `research/` | Sheet inventory, list of alignment problems, the building log (`historical_buildings.csv`), georeferencing inputs and results, and screenshots. `research/README.md` explains each file. |
 | `scripts/` | The scripts that build the research files and the map files (below). |

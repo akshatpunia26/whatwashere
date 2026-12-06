@@ -1,10 +1,10 @@
 """Build research/historical_buildings.csv (Task 3).
 
-Every row was read by eye from the Library of Congress full-resolution IIIF scans
+The observations are based on the Library of Congress IIIF scans
 (1891: Sanborn-Perris vol. 7 sheet 8, left page = image 17, right page = image 18;
- later atlas: vol. 7 1906-Apr 1951, sheet 17 = image 26) and cross-checked against the
-NJ MOD-IV / parcels composite (NJOGIS Parcels_Composite_NJ_WM, queried 15 Nov 2026;
-owner names deliberately not downloaded). lat/lon = centroid of today's parcel.
+ later atlas: vol. 7 1906-Apr 1951, sheet 17 = image 26). Some of the newer readings
+were found with AI and checked against the scans. The modern parcel information
+comes from the NJ MOD-IV CSV. See location_basis for how each map point was picked.
 The first 14 columns match historical_places_sample.csv so the rows can be appended.
 """
 from pathlib import Path
@@ -14,6 +14,8 @@ R = Path(__file__).resolve().parents[1] / "research"
 S91L = "https://www.loc.gov/resource/g3814hm.g3814hm_g05511189107/?sp=17"
 S91R = "https://www.loc.gov/resource/g3814hm.g3814hm_g05511189107/?sp=18"
 S51 = "https://www.loc.gov/resource/g3814hm.g3814hm_g05511195107/?sp=26"
+S91_9L = "https://www.loc.gov/resource/g3814hm.g3814hm_g05511189107/?sp=19"
+S51_18 = "https://www.loc.gov/resource/g3814hm.g3814hm_g05511195107/?sp=27"
 D91 = "1891 (Sanborn-Perris Map Co. Ltd, copyright 1891)"
 D51 = "1906 base sheet with paste-over corrections to Apr 1951; sheet-level revision date not printed"
 
@@ -170,6 +172,92 @@ rows = [
   "414 Washington St (the old Odd Fellows Hall site)","203",D51,"5 / S (store) / 58' high / IR COL'S (iron columns) / A.F.A. (automatic fire alarm)","203-8",
   "1BR; 2BR; 3BR units (class 15F / 2 / 4A)","1910","NJ parcel centroid (lot 203-8)","medium",
   "A paste-over correction slip shows a 5-story building with a store, 58 ft high, where the 3-story Odd Fellows Hall stood in 1891 (HB-1891-113). The public-record build year of 1910 fits. Today the building is condos, so the store use has converted to residential."],
+ ["HB-1891-122","1891","German Club","600 Hudson St","civic","brick","2 (both marked sections)",
+  "converted","residential condos",40.743513,-74.028391,"sanborn05511_007","9L",S91_9L,
+  "600-602 Hudson St (old nos. 214-218), at Sixth St","",D91,"GERMAN CLUB / 2 / 2","217.01-30",
+  "Residential condo unit records","","NJ parcel point","high",
+  "The 1891 map names the German Club. The later atlas names the Union Club at the same corner (HB-1951-108)."],
+ ["HB-1891-123","1891","Bakery","336 Bloomfield St","commercial","brick","4",
+  "unverified","residential condos",40.741328,-74.030978,"sanborn05511_007","8R",S91R,
+  "336 Bloomfield St (old no. 158)","190",D91,"BAKERY / 4","190-14",
+  "2BR (condo records)","1901","NJ parcel point","high",
+  "The bakery label is inside the four-story brick footprint. The continuity of the present structure is unverified."],
+ ["HB-1951-108","1951","Union Club","600 Hudson St","civic","brick","2 plus basement at Hudson St frontage",
+  "converted","residential condos",40.743513,-74.028391,"sanborn05511_034","18",S51_18,
+  "600-602 Hudson St, at Sixth St","217",D51,"UNION CLUB / BOWLING IN BST / AIR COND. / KITCHEN 2ND / FAN RM IN BST / A.S. THRU-OUT","217.01-30",
+  "Residential condo unit records","","NJ parcel point","high",
+  "The later atlas marks bowling in the basement, a second-floor kitchen, air conditioning and automatic sprinklers throughout."],
+ ["HB-1951-109","1951","Corner building with stores","300 Washington St","commercial","brick","5 at Washington St corner",
+  "unverified","mixed use",40.740162,-74.030411,"sanborn05511_034","17",S51,
+  "300 Washington St / 100 Third St","202",D51,"5 / S / S","202-35",
+  "5S-8U-COM","2016","NJ parcel point","high",
+  "The later map marks stores at this corner. The modern assessor date is recorded separately from the map observation."],
+ ["HB-1951-110","1951","Frame dwelling","315 Bloomfield St","residential","frame","2.5",
+  "unverified","residential (2 units)",40.740606,-74.030556,"sanborn05511_034","17",S51,
+  "315 Bloomfield St","202",D51,"2 1/2 / D","202-8",
+  "2.5F-2U-X-H-BA","1901","NJ parcel point","high",
+  "The later scan marks a two-and-a-half-story dwelling. The 1891 scan marks three stories at the same address (HB-1891-103)."],
+ ["HB-1951-111","1951","Store with brick first story","316 Washington St","commercial","frame with brick first story","2",
+  "unverified","commercial / mixed use",40.740697,-74.030258,"sanborn05511_034","17",S51,
+  "316 Washington St","202",D51,"2 / S / BK. 1ST","202-11.02",
+  "2B-1BX-1C-H-1C","","NJ parcel point","high",
+  "The later scan labels this frontage as a store. The 1891 scan labels it PHOTOGRAPHER. Building continuity is unverified."],
+ ["HB-1951-112","1951","Undertaker","323 Washington St","commercial","brick","3",
+  "unverified","medical offices",40.740714,-74.029530,"sanborn05511_034","17",S51,
+  "323 Washington St","",D51,"Undertaker / 3","214-10",
+  "4B-MED OFFICES","","NJ parcel point","high",
+  "The word Undertaker is printed inside the footprint on the east side of Washington Street."],
+ ["HB-1951-113","1951","Bakery with flats above","405 Washington St","commercial","brick","4",
+  "unverified","mixed use",40.741447,-74.029307,"sanborn05511_034","17",S51,
+  "405 Washington St","",D51,"Bakery / Flats abv / 4","215-3",
+  "4B-3U-1C/3B-1U","1901","NJ parcel point","high",
+  "The later atlas identifies a bakery downstairs and flats above on the Washington Street frontage."],
+ ["HB-1951-114","1951","Row of stores","330-334 Washington St","commercial","brick","4",
+  "unverified","mixed use",40.741183,-74.030091,"sanborn05511_034","17",S51,
+  "330, 332 and 334 Washington St","202",D51,"S / 4 at the three frontages","202-22 / 202-21 / 202-19",
+  "Four-story buildings with residential and commercial units","","NJ parcel point (332)","high",
+  "All three frontages are marked as stores on the later atlas. This is one group observation for three lots."],
+ ["HB-1951-115","1951","Rear photography space","306 Washington St","commercial","brick first story; upper section marked iron-clad","2",
+  "unverified","mixed use",40.740360,-74.030342,"sanborn05511_034","17",S51,
+  "Rear of 306 Washington St (probable)","202",D51,"PHOTO / BR. 1ST / IR. CL. 2D","202-32",
+  "3B-2U-1C-H-BA","","NJ parcel point (probable lot)","medium",
+  "PHOTO is printed on a rear section beside the 306 frontage. The parcel assignment is approximate. This is separate from the 1891 photographer at 316 Washington."],
+ ["HB-1891-124","1891","Hoboken City Hall","94 Washington St","civic","brick","3 (map notation)",
+  "survived","city hall",40.737274,-74.031411,"sanborn05511_007","7R",
+  "https://www.loc.gov/resource/g3814hm.g3814hm_g05511189107/?sp=16",
+  "Washington St between Newark and First streets","199",D91,"CITY HALL / 3","199-1",
+  "4B CITY HALL","","NJ parcel point","high",
+  "The map shows City Hall with a recessed courtyard. The City identifies 94 Washington St as Hoboken City Hall."],
+ ["HB-1891-125","1891","St. Mary's Hospital","300 Willow Ave","civic","brick","4 on the principal frontage; 2 on the rear projections",
+  "unverified","hospital (assessor description)",40.741107,-74.034078,"sanborn05511_007","14R",
+  "https://www.loc.gov/resource/g3814hm.g3814hm_g05511189107/?sp=30",
+  "Willow Ave and Third St","53",D91,"ST. MARYS HOSPITAL / 4 / 2","53-1",
+  "6B-HOSPITAL","","NJ parcel point for the hospital site","high",
+  "The map labels a multi-wing hospital. The match is to the site, since the map and assessor describe different building configurations."],
+ ["HB-1891-126","1891","W. & A. Fletcher Company Iron Works","Shipyard waterfront","industrial","brick buildings shown","multiple buildings",
+  "unverified","","40.752092","-74.024366","sanborn05511_007","5R",
+  "https://www.loc.gov/resource/g3814hm.g3814hm_g05511189107/?sp=12",
+  "Hudson River waterfront, block 242","242",D91,"W & A. FLETCHER CO., IRON WORKS. / MACHINE SHOP / BOILER SHOP","",
+  "","","Approximate map-label location from sheet 5R","medium",
+  "The label covers a waterfront complex. The machine shop and boiler shop are marked separately."],
+ ["HB-1891-127","1891","Public School No. 6","1100 Willow Ave","education","brick","3",
+  "unverified","school (Wallace School)",40.751037,-74.031054,"sanborn05511_007","17L",
+  "https://www.loc.gov/resource/g3814hm.g3814hm_g05511189107/?sp=35",
+  "1100-1110 Willow Ave at Eleventh St","163",D91,"PUBLIC SCHOOL Nº 6. / 3","163-1",
+  "WALLACE SCHOOL","","NJ parcel point for the school site","high",
+  "The atlas marks a three-story school. The museum identifies Wallace School as Public School No. 6 at Eleventh and Willow."],
+ ["HB-1891-128","1891","American Lead Pencil Works","501-523 Clinton St","industrial","brick principal buildings","multiple sections, including 4 at Clinton St",
+  "unverified","residential (assessor description)",40.743377,-74.033387,"sanborn05511_007","15L",
+  "https://www.loc.gov/resource/g3814hm.g3814hm_g05511189107/?sp=31",
+  "Clinton St near Sixth St","157",D91,"AMERICAN LEAD PENCIL WORKS / Automatic sprinklers throughout buildings / ENGINE ROOM / KILNS","157-1",
+  "10CB-134U-PS","","NJ parcel point within the former works block","medium",
+  "The pencil works occupied several structures. The historic label describes the complex, while the modern parcel is a reference point."],
+ ["HB-1891-129","1891","Public School No. 5","122 Clinton St","education","brick","2",
+  "unverified","medical use (assessor description)",40.739282,-74.035430,"sanborn05511_007","13R",
+  "https://www.loc.gov/resource/g3814hm.g3814hm_g05511189107/?sp=28",
+  "Clinton and Second streets","32",D91,"PUBLIC SCHOOL Nº 5 / 2","32-19",
+  "3B-MEDICAL","","NJ parcel point near the old school footprint","medium",
+  "The atlas labels a two-story school at the corner. The modern parcel match is approximate."],
 ]
 df = pd.DataFrame(rows, columns=COLS)
 df.to_csv(R / "historical_buildings.csv", index=False)
