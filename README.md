@@ -1,56 +1,49 @@
 # What Was Here
 
-The idea of this project is to look up a place in Hoboken and see what we can find about it on the old maps. We have the 1891 Sanborn atlas, another atlas updated through April 1951, and property records for Hoboken today. [The data README](data/README.md) explains what’s in each file.
+The idea is to look up a place in Hoboken and see what we can find about it on the old maps. We use the 1891 Sanborn atlas, an atlas updated through April 1951, and modern New Jersey parcel records.
 
 ## Python dashboard
-You'll need Python 3.12 or later. From the project folder, run:
+
+You'll need Python 3.12 or later. Run these from the project folder.
+
 ```bash
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 python app.py
 ```
-Then open http://127.0.0.1:8050 in a browser.
+Open [the dashboard](http://127.0.0.1:8050). It starts at 301 Bloomfield Street. Search for an address or click a lot, then switch between **1891**, **c. 1951**, and **Today**. The maps and scan images need an internet connection.
 
-You can start by picking Block 190 and searching for Bloomfield Street. You'll see the current parcel records and the two map summaries we have for that block.
+- **Places with atlas notes** takes you to lots with written readings. **Scan only** means you can look at the old map for that lot yourself.
+- **Use changes** compares lots with a recorded use in both atlases. **What’s mapped** shows how many lots have scans or written readings.
+- **Start here** walks through the controls. **How we know** explains how the maps were aligned and lets you search their text. **Story tour** has local stories and quiz questions.
 
 ## Tests
-We have 14 tests that check the parcel data, filters, coordinates and historical map files. To run them:
+
+With the virtual environment active, run the tests from the project folder.
+
 ```bash
-source .venv/bin/activate
 python -m pytest
 ```
 
 ## Map viewer (Next.js)
-The website lets you switch between the old sheets and today's map. You can run it in a second terminal:
+
+The public map viewer runs in a second terminal.
+
 ```bash
 npm install
 npm run dev
 ```
-Then open http://localhost:3000 in a browser.
-
-The sheets are placed by two files in `public/maps/`: `1891.json` (all 56 pages of the 1891 atlas) and `later.json` (the 1906 to April 1951 atlas, 52 sheets placed). Later sheets 1, 9, 13, 14 and 50 are not placed yet.
+Open [the map viewer](http://localhost:3000).
 
 ## Folders
+
 | Folder | What is in it |
 | --- | --- |
-| `dashboard/`, `app.py` | The Dash app. |
-| `data/` | Parcel records, block summaries, stories, and lot-level evidence. |
-| `public/maps/` | The georeferenced map files the viewer loads. |
-| `research/` | Sheet inventory, list of alignment problems, the building log (`historical_buildings.csv`), georeferencing inputs and results, and screenshots. `research/README.md` explains each file. |
-| `scripts/` | The scripts that build the research files and the map files (below). |
-| `tests/` | The pytest files. |
-
-## Scripts
-Run all of these from the repo root with the virtual environment on.
-
-| Command | What it does |
-| --- | --- |
-| `python scripts/fit_remaining_sheets.py` | Fits each remaining Sanborn page from its control points. Writes one annotation per page and an accuracy report to `research/georeferencing/`. |
-| `python scripts/merge_remaining_sheets.py` | Adds those pages to `public/maps/1891.json` and `later.json`. Run the fit script first. It is safe to run again. |
-| `python scripts/fit_georeference.py` | Fits the corrected 1891 sheet 8R. |
-| `python scripts/build_inventory.py` | Rebuilds `research/sheet_inventory.csv` and `remaining_alignment_issues.csv`. |
-| `python scripts/build_historical_buildings.py` | Rebuilds `research/historical_buildings.csv`. Edit the rows in the script, not the CSV. |
-| `python scripts/validate_research.py` | Checks the research files. It should print `PASS`. |
-
-`scripts/parcel_fetcher.py` downloads the parcel data.
+| `dashboard/` | Dash layout, parcel lookup, and atlas logic. `app.py` at the project root starts it. |
+| `data/` | Parcel records, stories, and the atlas extraction tables. [Data files](data/README.md) |
+| `research/` | Building readings, sheet inventory, and map alignment work. [Research notes](research/README.md) |
+| `scripts/` | Scripts for downloading parcels and rebuilding data and map files. |
+| `tests/` | Checks for parcel search, the explorer, and the research files. |
+| `app/` | The Next.js map viewer. |
+| `public/maps/`, `public/data/` | Map alignments and geographic files used by the apps. |

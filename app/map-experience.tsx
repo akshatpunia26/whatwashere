@@ -1,7 +1,10 @@
 "use client";
 
-import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
-import type { GeoJSON as LeafletGeoJSON, LatLngBounds, Layer, Map as LeafletMap, PathOptions, Polygon, TileLayer } from "leaflet";
+import dynamic from "next/dynamic";
+import { useCallback, useEffect, useRef, useState } from "react";
+import type { AddressMatch, Catalogue, Reading } from "./atlas-types";
+import { appliesToLot, SANBORN_KEY, titleCase } from "./atlas-types";
+import type { GeoJSON as LeafletGeoJSON, LatLngBounds, Layer, Map as LeafletMap, PathOptions, TileLayer } from "leaflet";
 import type { WarpedMapLayer } from "@allmaps/leaflet";
 import styles from "./page.module.css";
 
@@ -9,7 +12,7 @@ type Era = "1891" | "later" | "today";
 type HistoricalEra = Exclude<Era, "today">;
 type Basemap = "street" | "satellite";
 type Notice = { kind: "loading" | "error" | "info"; message: string } | null;
-type ParcelProperties = { GIS_PIN?: string; PCLBLOCK?: string; PCLLOT?: string; PROP_LOC?: string };
+type ParcelProperties = { PCLBLOCK?: string; PCLLOT?: string; PROP_LOC?: string; PROP_CLASS?: string; YR_CONSTR?: string; BLDG_DESC?: string };
 type GeoFeature = { type: "Feature"; properties: ParcelProperties; geometry: { type: string; coordinates: unknown } };
 type FeatureCollection = { type: "FeatureCollection"; features: GeoFeature[] };
 type BlockFeature = { type: "Feature"; properties: { block: string; lots: number }; geometry: { type: string; coordinates: unknown } };
@@ -21,19 +24,40 @@ type AtlasOverview = {
   sprites: Array<{ imageId: string; scaleFactor: number; x: number; y: number; width: number; height: number }>;
 };
 type LayerRecord = { layer: WarpedMapLayer; loadPromise?: Promise<void>; loaded: boolean; failed: boolean };
-type Selection = { level: "block" | "parcel"; block: string; label: string; detail: string } | null;
+type Selection = {
+  level: "block" | "parcel"; block: string; label: string; detail: string;
+  lot?: string; blockOutlines?: boolean; propertyClass?: string; constructionYear?: string; description?: string;
+} | null;
+const StoryTour = dynamic(() => import("./story-tour"));
 type BoundedLayer = Layer & { getBounds: () => LatLngBounds; setStyle: (style: PathOptions) => void };
 
 const ERAS: ReadonlyArray<{ id: Era; label: string; detail: string }> = [
   { id: "1891", label: "1891", detail: "Original atlas" },
-  { id: "later", label: "1951", detail: "Revised atlas" },
+  { id: "later", label: "c. 1951", detail: "Revised atlas" },
   { id: "today", label: "Today", detail: "Modern map" },
 ];
 const ANNOTATION_URLS: Record<HistoricalEra, string> = { "1891": "/maps/1891.json", later: "/maps/later.json" };
 const OVERVIEW_URLS: Record<HistoricalEra, string> = { "1891": "/maps/1891-overview.json", later: "/maps/later-overview.json" };
 const ERA_NAMES: Record<HistoricalEra, string> = { "1891": "1891 atlas", later: "1951 atlas" };
 const HOBOKEN_BOUNDS: [[number, number], [number, number]] = [[40.7327, -74.045], [40.7601, -74.0192]];
-const INITIAL_OPACITY = 78;
+const INITIAL_OPACITY = 80;
+const CITY_CENTER: [number, number] = [40.7464, -74.0315];
+const CLASS_LABELS: Record<string, string> = {
+  "1": "Vacant land", "2": "Residential", "4A": "Commercial", "4B": "Industrial",
+  "4C": "Apartments", "15A": "Public school", "15B": "Other school", "15C": "Public property",
+  "15D": "Church or charitable property", "15E": "Cemetery", "15F": "Other exempt",
+};
+let cataloguePromise: Promise<Catalogue> | undefined;
+function loadCatalogue() {
+  cataloguePromise ??= fetch("/api/history").then((response) => {
+    if (!response.ok) throw new Error("History unavailable");
+    return response.json() as Promise<Catalogue>;
+  }).catch((error) => {
+    cataloguePromise = undefined;
+    throw error;
+  });
+  return cataloguePromise;
+}
 
 function isFeatureCollection(value: unknown): value is FeatureCollection {
   const candidate = value as Partial<FeatureCollection> | null;
@@ -75,7 +99,10 @@ export default function MapExperience() {
   const baseLayersRef = useRef<Partial<Record<Basemap, TileLayer>>>({});
   const historicalLayersRef = useRef<Partial<Record<HistoricalEra, LayerRecord>>>({});
   const currentHistoricalLayerRef = useRef<WarpedMapLayer | null>(null);
-  const historicalUnderlayRef = useRef<Polygon | null>(null);
+  const storyMarkerRef = useRef<Layer | null>(null);
+  const searchRef = useRef<HTMLDivElement>(null);
+  const inspectorRef = useRef<HTMLElement>(null);
+  const guideRef = useRef<HTMLDialogElement>(null);
   const blockLayerRef = useRef<LeafletGeoJSON | null>(null);
   const blockBoundsRef = useRef(new Map<string, LatLngBounds>());
   const lotsLayerRef = useRef<LeafletGeoJSON | null>(null);
@@ -96,12 +123,19 @@ export default function MapExperience() {
   const [notice, setNotice] = useState<Notice>({ kind: "loading", message: "Opening the 1891 Hoboken atlas…" });
   const [mapReady, setMapReady] = useState(false);
   const [query, setQuery] = useState("");
-  const [searching, setSearching] = useState(false);
-  const [searchResults, setSearchResults] = useState<GeoFeature[]>([]);
+  const [searchResults, setSearchResults] = useState<AddressMatch[]>([]);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [activeResult, setActiveResult] = useState(-1);
   const [searchMessage, setSearchMessage] = useState("");
   const [selection, setSelection] = useState<Selection>(null);
   const [guideOpen, setGuideOpen] = useState(false);
-  const [basemap, setBasemap] = useState<Basemap>("street");
+  const [basemap, setBasemap] = useState<Basemap>("satellite");
+  const [catalogue, setCatalogue] = useState<Catalogue | null>(null);
+  const [historyError, setHistoryError] = useState(false);
+  const [notesOpen, setNotesOpen] = useState(false);
+  const [noteMessage, setNoteMessage] = useState("");
+  const [storyStep, setStoryStep] = useState<number | null>(null);
+  const activeStory = storyStep === null ? null : catalogue?.stories[storyStep] ?? null;
 
   const clearSelection = useCallback(() => {
     requestSequenceRef.current += 1;
@@ -111,6 +145,7 @@ export default function MapExperience() {
     parcelHighlightRef.current = null;
     selectedBlockRef.current = null;
     setSelection(null);
+    setSearchOpen(false);
     setSearchResults([]);
     setSearchMessage("");
     refreshBlocksRef.current();
@@ -123,16 +158,18 @@ export default function MapExperience() {
 
     async function initialize() {
       try {
-        const [{ default: L }, { WarpedMapLayer }] = await Promise.all([import("leaflet"), import("@allmaps/leaflet")]);
+        const { default: L } = await import("leaflet");
         if (cancelled || !mapContainerRef.current) return;
 
         const map = L.map(mapContainerRef.current, {
-          center: [40.7464, -74.0315], zoom: 15, minZoom: 14, maxZoom: 22,
+          center: CITY_CENTER, zoom: 15, minZoom: 14, maxZoom: 22,
           maxBounds: HOBOKEN_BOUNDS, maxBoundsViscosity: 1, bounceAtZoomLimits: false,
           zoomControl: false, zoomSnap: 0.5, wheelPxPerZoomLevel: 90, preferCanvas: true,
         });
         mapRef.current = map;
-        map.createPane("historicalUnderlay").style.zIndex = "250";
+        const resizeObserver = new ResizeObserver(() => map.invalidateSize({ pan: false, debounceMoveend: true }));
+        resizeObserver.observe(map.getContainer());
+        map.once("unload", () => resizeObserver.disconnect());
         L.control.zoom({ position: "bottomright" }).addTo(map);
         const streetLayer = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
           maxNativeZoom: 19, maxZoom: 22, updateWhenZooming: false, keepBuffer: 5,
@@ -143,12 +180,17 @@ export default function MapExperience() {
           attribution: 'Imagery &copy; <a href="https://www.esri.com/">Esri</a>, Vantor, Earthstar Geographics, GIS User Community',
         });
         baseLayersRef.current = { street: streetLayer, satellite: satelliteLayer };
-        streetLayer.addTo(map);
+        satelliteLayer.addTo(map);
+        setMapReady(true);
+        const [{ WarpedMapLayer }, initialAnnotation, initialOverview] = await Promise.all([
+          import("@allmaps/leaflet"), fetch(ANNOTATION_URLS["1891"]), fetch(OVERVIEW_URLS["1891"]),
+        ]);
+        if (cancelled) return;
+        let initialResponses: [Response, Response] | null = [initialAnnotation, initialOverview];
 
         const createLayerRecord = (): LayerRecord => ({
           layer: new WarpedMapLayer(undefined, {
             opacity: opacityRef.current / 100, zIndex: 300, anticipateInteraction: true,
-            className: styles.historicalCanvas,
             requestViewportBufferRatio: 1.65, overviewRequestViewportBufferRatio: 10,
             pruneViewportBufferRatio: 12, overviewPruneViewportBufferRatio: 20,
             log2ScaleFactorCorrection: -0.9,
@@ -162,9 +204,10 @@ export default function MapExperience() {
           const record = historicalLayersRef.current[era];
           if (!record || record.loaded || record.loadPromise) return record?.loadPromise;
           record.loadPromise = (async () => {
-            const [annotationResponse, overviewResponse] = await Promise.all([
-              fetch(ANNOTATION_URLS[era]), fetch(OVERVIEW_URLS[era]),
-            ]);
+            const [annotationResponse, overviewResponse] = era === "1891" && initialResponses
+              ? initialResponses
+              : await Promise.all([fetch(ANNOTATION_URLS[era]), fetch(OVERVIEW_URLS[era])]);
+            if (era === "1891") initialResponses = null;
             if (!annotationResponse.ok || !overviewResponse.ok) throw new Error("Atlas unavailable");
             const [annotation, overview] = await Promise.all([
               annotationResponse.json() as Promise<unknown>,
@@ -191,12 +234,9 @@ export default function MapExperience() {
           currentHistoricalLayerRef.current = null;
           refreshBlocksRef.current();
           if (era === "today") {
-            historicalUnderlayRef.current?.remove();
             if (mountedRef.current) setNotice(null);
             return;
           }
-          const underlay = historicalUnderlayRef.current;
-          if (underlay && !map.hasLayer(underlay)) underlay.addTo(map);
           const record = historicalLayersRef.current[era];
           if (!record) return;
           if (!record.loaded) {
@@ -223,15 +263,6 @@ export default function MapExperience() {
           })
           .then((boundary) => {
             if (cancelled) return;
-            const ring = (boundary as { features?: Array<{ geometry?: { coordinates?: number[][][] } }> }).features?.[0]?.geometry?.coordinates?.[0];
-            if (ring) {
-              const hole = ring.map(([lng, lat]) => [lat, lng] as [number, number]);
-              const underlay = L.polygon(hole, {
-                pane: "historicalUnderlay", stroke: false, fillColor: "#eadfc8", fillOpacity: 0.26, interactive: false,
-              });
-              historicalUnderlayRef.current = underlay;
-              if (activeEraRef.current !== "today") underlay.addTo(map);
-            }
             L.geoJSON(boundary as never, {
               style: { color: "#f4eddd", weight: 1.25, opacity: 0.62, dashArray: "5 7", fillOpacity: 0 }, interactive: false,
             }).addTo(map);
@@ -280,11 +311,10 @@ export default function MapExperience() {
           });
 
         void Promise.allSettled([boundaryPromise, blocksPromise]);
-        setMapReady(true);
         await activateEraRef.current(activeEraRef.current);
         preloadTimer = window.setTimeout(() => {
           if (!cancelled) void loadRecord("later");
-        }, 700);
+        }, 1500);
       } catch (error) {
         console.error("Map initialization failed", error);
         setNotice({ kind: "error", message: "The map could not start. Reload it in a current browser to try again." });
@@ -292,15 +322,10 @@ export default function MapExperience() {
     }
 
     void initialize();
-    const handleEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") clearSelection();
-    };
-    window.addEventListener("keydown", handleEscape);
     return () => {
       cancelled = true;
       mountedRef.current = false;
       window.clearTimeout(preloadTimer);
-      window.removeEventListener("keydown", handleEscape);
       mapRef.current?.remove();
       mapRef.current = null;
       baseLayersRef.current = {};
@@ -309,7 +334,7 @@ export default function MapExperience() {
       lotsLayerRef.current = null;
       parcelHighlightRef.current = null;
       currentHistoricalLayerRef.current = null;
-      historicalUnderlayRef.current = null;
+      storyMarkerRef.current = null;
       activateEraRef.current = async () => undefined;
     };
   }, [clearSelection]);
@@ -332,15 +357,20 @@ export default function MapExperience() {
       setSelection({
         level: "parcel", block: feature.properties.PCLBLOCK ?? "",
         label: feature.properties.PROP_LOC ?? "Selected property",
-        detail: `Lot ${feature.properties.PCLLOT ?? "—"} · current parcel record`,
+        detail: "Parcel outline from New Jersey GIS",
+        lot: feature.properties.PCLLOT, blockOutlines: true, propertyClass: feature.properties.PROP_CLASS,
+        constructionYear: feature.properties.YR_CONSTR, description: feature.properties.BLDG_DESC,
       });
     });
   }
   async function openBlock(block: string, bounds?: LatLngBounds, focus?: GeoFeature) {
     const map = mapRef.current;
     if (!map) return;
+    setStoryStep(null);
     const requestId = ++requestSequenceRef.current;
     selectedBlockRef.current = block;
+    lotsLayerRef.current?.remove();
+    lotsLayerRef.current = null;
     parcelHighlightRef.current?.remove();
     parcelHighlightRef.current = null;
     setSearchResults([]);
@@ -360,7 +390,7 @@ export default function MapExperience() {
       }
       if (requestId !== requestSequenceRef.current || selectedBlockRef.current !== block) return;
       const { default: L } = await import("leaflet");
-      lotsLayerRef.current?.remove();
+      if (requestId !== requestSequenceRef.current || map !== mapRef.current) return;
       const collection: FeatureCollection = { type: "FeatureCollection", features };
       const lotsLayer = L.geoJSON(collection as never, {
         style: { color: "#d95532", weight: 1.35, opacity: 0.78, fillColor: "#fff3d9", fillOpacity: 0.035, bubblingMouseEvents: false },
@@ -404,33 +434,142 @@ export default function MapExperience() {
     void activateEraRef.current(era);
   }
 
-  async function submitSearch(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const cleaned = query.trim();
-    if (cleaned.length < 2) {
-      setSearchMessage("Enter a Hoboken street address.");
+  useEffect(() => {
+    inspectorRef.current?.scrollTo({ top: 0 });
+  }, [selection?.label, storyStep, activeEra]);
+
+  useEffect(() => {
+    const dialog = guideRef.current;
+    if (guideOpen && dialog && !dialog.open) dialog.showModal();
+    if (!guideOpen && dialog?.open) dialog.close();
+  }, [guideOpen]);
+
+  useEffect(() => {
+    const term = query.trim();
+    if (!searchOpen || term.length < 2) return;
+    const controller = new AbortController();
+    const timer = window.setTimeout(async () => {
+      try {
+        const response = await fetch(`/api/addresses?q=${encodeURIComponent(term)}`, { signal: controller.signal });
+        if (!response.ok) throw new Error("Address search unavailable");
+        const matches = await response.json() as AddressMatch[];
+        if (controller.signal.aborted) return;
+        setSearchResults(matches);
+        setSearchMessage(matches.length ? "" : "No matching Hoboken addresses.");
+      } catch {
+        if (!controller.signal.aborted) setSearchMessage("Address search is temporarily unavailable.");
+      }
+    }, 140);
+    return () => { clearTimeout(timer); controller.abort(); };
+  }, [query, searchOpen]);
+
+  useEffect(() => {
+    function outside(event: PointerEvent) {
+      if (!searchRef.current?.contains(event.target as Node)) setSearchOpen(false);
+    }
+    document.addEventListener("pointerdown", outside);
+    return () => document.removeEventListener("pointerdown", outside);
+  }, []);
+
+  useEffect(() => {
+    if (!notesOpen && storyStep === null && selection?.level !== "parcel") return;
+    let cancelled = false;
+    loadCatalogue().then((data) => {
+      if (!cancelled) {
+        setCatalogue(data);
+        setHistoryError(false);
+      }
+    }).catch(() => {
+      if (!cancelled) setHistoryError(true);
+    });
+    return () => { cancelled = true; };
+  }, [storyStep, selection?.level, notesOpen]);
+
+  useEffect(() => {
+    let cancelled = false;
+    storyMarkerRef.current?.remove();
+    storyMarkerRef.current = null;
+    if (!mapReady || !activeStory) return;
+    const map = mapRef.current;
+    if (!map) return;
+    if (!activeStory.point) {
+      map.setView(CITY_CENTER, 15, { animate: false });
       return;
     }
-    setSearching(true);
-    setSearchMessage("");
+    const point = activeStory.point;
+    void import("leaflet").then(({ default: L }) => {
+      if (cancelled) return;
+      map.setView(point, 17, { animate: false });
+      const label = document.createElement("span");
+      label.textContent = activeStory.title;
+      storyMarkerRef.current = L.circleMarker(point, {
+        radius: 9, color: "#fffdf7", fillColor: "#ae4d31", fillOpacity: 1, weight: 3,
+      }).bindTooltip(label).addTo(map);
+    });
+    return () => { cancelled = true; storyMarkerRef.current?.remove(); };
+  }, [mapReady, activeStory]);
+
+  function chooseAddress(result: AddressMatch) {
+    clearSelection();
+    setStoryStep(null);
+    setQuery(titleCase(result.address));
+    selectedBlockRef.current = result.block;
+    const map = mapRef.current;
+    if (map) {
+      map.setView([result.lat, result.lon], 18, { animate: false });
+      const sequence = requestSequenceRef.current;
+      void import("leaflet").then(({ default: L }) => {
+        if (sequence !== requestSequenceRef.current || mapRef.current !== map) return;
+        parcelHighlightRef.current = L.circleMarker([result.lat, result.lon], {
+          radius: 8, color: "#fffdf7", fillColor: "#ae4d31", fillOpacity: 1, weight: 3,
+        }).addTo(map);
+      });
+    }
+    setSelection({
+      level: "parcel", block: result.block, lot: result.lot, label: titleCase(result.address),
+      detail: "Parcel point from New Jersey GIS", propertyClass: result.propertyClass,
+      constructionYear: result.constructionYear, description: result.description,
+    });
+    refreshBlocksRef.current();
+  }
+
+  async function openAtlasNote(reading: Reading) {
+    const sequence = ++requestSequenceRef.current;
+    setNoteMessage("");
     try {
-      const response = await fetch(`/api/parcels?q=${encodeURIComponent(cleaned)}`);
-      const data = (await response.json()) as unknown;
-      if (!response.ok || !isFeatureCollection(data)) throw new Error("Search unavailable");
-      setSearchResults(data.features);
-      setSearchMessage(data.features.length ? `Choose one of ${data.features.length} matches` : "No Hoboken address matched that search.");
+      const response = await fetch(`/api/addresses?q=${encodeURIComponent(reading.address)}`);
+      if (!response.ok) throw new Error("Address lookup unavailable");
+      const matches = await response.json() as AddressMatch[];
+      if (requestSequenceRef.current !== sequence) return;
+      const place = matches.find((result) => appliesToLot(reading, result.block, result.lot));
+      if (!place) {
+        setNoteMessage("This reading has no definite modern parcel in the address index. The source sheet is linked below.");
+        return;
+      }
+      chooseAddress(place);
+      selectEra(reading.era === "1951" ? "later" : "1891");
     } catch {
-      setSearchResults([]);
-      setSearchMessage("Address lookup is temporarily unavailable. You can still tap the map.");
-    } finally {
-      setSearching(false);
+      if (requestSequenceRef.current === sequence) setNoteMessage("Address lookup is unavailable. Open the source sheet below.");
     }
   }
 
   function resetHoboken() {
     clearSelection();
+    setStoryStep(null);
     setQuery("");
-    mapRef.current?.setView([40.7464, -74.0315], 15, { animate: false });
+    selectBasemap("satellite");
+    opacityRef.current = INITIAL_OPACITY;
+    setOpacity(INITIAL_OPACITY);
+    selectEra("1891");
+    mapRef.current?.setView(CITY_CENTER, 15, { animate: false });
+  }
+
+  function openTour() {
+    clearSelection();
+    setQuery("");
+    setHistoryError(false);
+    setStoryStep(0);
+    selectEra("today");
   }
 
   function selectBasemap(next: Basemap) {
@@ -455,109 +594,158 @@ export default function MapExperience() {
     if (bounds?.isValid()) mapRef.current?.fitBounds(bounds, { padding: [82, 82], maxZoom: 18, animate: false });
   }
 
+  const noteEra = activeEra === "later" ? "1951" : activeEra;
+  const readings = catalogue && selection?.lot
+    ? catalogue.readings.filter((reading) => reading.era === noteEra &&
+        appliesToLot(reading, selection.block, selection.lot!))
+    : [];
+  const resultsVisible = searchOpen && query.trim().length >= 2 && (searchResults.length > 0 || searchMessage);
+
+  const eraPicker = (
+    <nav className={styles.eraPicker} aria-label="Choose a map era">
+      {ERAS.map((era) => (
+        <button key={era.id} type="button" aria-pressed={activeEra === era.id} onClick={() => selectEra(era.id)} disabled={!mapReady}>
+          <strong>{era.label}</strong><small>{era.detail}</small>
+        </button>
+      ))}
+    </nav>
+  );
+
   return (
     <section className={styles.experience} aria-label="Historical Hoboken map explorer">
-      <div ref={mapContainerRef} className={styles.map} aria-label="Interactive map" />
       <header className={styles.topbar}>
-        <button type="button" className={styles.wordmark} onClick={resetHoboken}>
-          <span>W</span><span><strong>What Was Here?</strong><small>Hoboken, New Jersey</small></span>
-        </button>
-        <div className={styles.searchWrap}>
-          <form className={styles.search} onSubmit={submitSearch} role="search">
+        <div className={styles.brand}><h1>What Was Here?</h1><span>HOBOKEN ATLAS</span></div>
+        <div className={styles.searchWrap} ref={searchRef}>
+          <div className={styles.search} role="search">
             <Icon name="search" />
-            <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Find a Hoboken address" aria-label="Find a Hoboken address" />
-            <button type="submit" disabled={searching}>{searching ? "Looking…" : "Find"}</button>
-          </form>
-          {searchMessage || searchResults.length > 0 ? (
-            <div className={styles.searchResults} role="status">
-              {searchMessage ? <p>{searchMessage}</p> : null}
-              {searchResults.slice(0, 8).map((result, index) => (
-                <button type="button" key={`${result.properties.GIS_PIN ?? "parcel"}-${index}`} onClick={() => {
-                  const block = result.properties.PCLBLOCK;
-                  if (block) void openBlockRef.current(block, blockBoundsRef.current.get(block), result);
-                }}>
-                  <span>{result.properties.PROP_LOC ?? "Unnamed property"}</span><small>Open this place through time</small>
-                </button>
-              ))}
-            </div>
-          ) : null}
+            <input value={query} placeholder="Find a Hoboken address" aria-label="Find a Hoboken address"
+              role="combobox" aria-autocomplete="list" aria-expanded={Boolean(resultsVisible)}
+              aria-controls="public-address-results"
+              aria-activedescendant={activeResult >= 0 && resultsVisible ? `public-address-${activeResult}` : undefined}
+              onChange={(event) => {
+                setQuery(event.target.value);
+                setSearchOpen(true);
+                setSearchResults([]);
+                setSearchMessage("");
+                setActiveResult(-1);
+              }}
+              onFocus={() => { if (query.trim().length >= 2) setSearchOpen(true); }}
+              onKeyDown={(event) => {
+                if (event.key === "Escape") setSearchOpen(false);
+                if (!resultsVisible || !searchResults.length) return;
+                if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+                  event.preventDefault();
+                  const delta = event.key === "ArrowDown" ? 1 : -1;
+                  setActiveResult((index) => index < 0 && delta < 0 ? searchResults.length - 1 :
+                    (index + delta + searchResults.length) % searchResults.length);
+                }
+                if (event.key === "Enter") chooseAddress(searchResults[Math.max(0, activeResult)]);
+              }}
+            />
+            {query ? <button type="button" onClick={resetHoboken} aria-label="Clear address and reset map"><Icon name="close" /></button> : null}
+          </div>
+          {resultsVisible ? <div className={styles.searchResults} id="public-address-results" role="listbox" aria-label="Matching addresses">
+            {searchMessage ? <p role="status">{searchMessage}</p> : null}
+            {searchResults.map((result, index) => (
+              <button type="button" key={`${result.address}-${result.block}-${result.lot}`}
+                id={`public-address-${index}`} role="option" aria-selected={index === activeResult}
+                onClick={() => chooseAddress(result)}>
+                <span>{titleCase(result.address)}</span><small>Block {result.block} · Lot {result.lot}</small>
+              </button>
+            ))}
+          </div> : null}
+        </div>
+        <div className={styles.headerActions}>
+          <button type="button" aria-pressed={storyStep !== null} onClick={storyStep === null ? openTour : resetHoboken}>
+            {storyStep === null ? "Story tour" : "Back to map"}
+          </button>
+          <button type="button" onClick={() => setGuideOpen(true)}>Start here</button>
         </div>
       </header>
-
-      <div className={styles.basemapToggle} aria-label="Choose a base map">
-        <button type="button" className={basemap === "street" ? styles.activeBasemap : undefined}
-          aria-pressed={basemap === "street"} onClick={() => selectBasemap("street")}>Map</button>
-        <button type="button" className={basemap === "satellite" ? styles.activeBasemap : undefined}
-          aria-pressed={basemap === "satellite"} onClick={() => selectBasemap("satellite")}>Satellite</button>
-      </div>
-
-      {selection ? (
-        <div className={styles.selectionCard} role="status">
-          {selection.level === "parcel" ? (
-            <button type="button" onClick={returnToBlock} aria-label="Back to selected block"><Icon name="back" /></button>
-          ) : <span className={styles.selectionBeacon} aria-hidden="true" />}
-          <span><strong>{selection.label}</strong><small>{selection.detail}</small></span>
-          <button type="button" onClick={clearSelection} aria-label="Clear map selection"><Icon name="close" /></button>
-        </div>
-      ) : null}
-
-      <div className={styles.timelineControls}>
-        <nav className={styles.eraPicker} aria-label="Choose a map era">
-          {ERAS.map((era) => (
-            <button key={era.id} type="button" className={activeEra === era.id ? styles.activeEra : undefined}
-              aria-pressed={activeEra === era.id} onClick={() => selectEra(era.id)} disabled={!mapReady}>
-              <strong>{era.label}</strong><small>{era.detail}</small>
-            </button>
-          ))}
-        </nav>
-        {activeEra !== "today" ? (
-          <>
-            <label className={styles.opacityControl}>
-              <span>Historical map</span>
-              <input type="range" min="0" max="100" value={opacity} disabled={!mapReady}
-                aria-label="Historical map opacity" onChange={(event) => {
+      <div className={styles.workspace}>
+        <div className={styles.mapPanel}>
+          <div className={styles.mapControls}>
+            <button type="button" onClick={resetHoboken}>Reset map</button>
+            <div className={styles.basemapToggle} aria-label="Choose a base map">
+              <button type="button" aria-pressed={basemap === "satellite"} onClick={() => selectBasemap("satellite")}>Satellite</button>
+              <button type="button" aria-pressed={basemap === "street"} onClick={() => selectBasemap("street")}>Street</button>
+            </div>
+            {activeEra !== "today" ? <label className={styles.opacityControl}>
+              <span>Scan opacity</span>
+              <input type="range" min="0" max="100" value={opacity} aria-label="Scan opacity"
+                onChange={(event) => {
                   const value = Number(event.target.value);
                   opacityRef.current = value;
                   setOpacity(value);
                   currentHistoricalLayerRef.current?.setOpacity(value / 100);
                 }} />
               <output>{opacity}%</output>
-            </label>
-            <button type="button" className={styles.guideButton} onClick={() => setGuideOpen((open) => !open)}
-              aria-expanded={guideOpen}>
-              <Icon name="book" />Read the atlas
-            </button>
-          </>
-        ) : null}
-      </div>
-
-      {guideOpen && activeEra !== "today" ? (
-        <aside className={styles.atlasGuide} aria-label="How to read a Sanborn atlas">
-          <div className={styles.guideHeading}><span>Sanborn field key</span><button type="button" onClick={() => setGuideOpen(false)} aria-label="Close atlas guide">×</button></div>
-          <p>These were working fire-insurance documents. Color, initials, wall lines, stories, basements, water systems, and building use all carried meaning.</p>
-          <div className={styles.materialKey}>
-            <span><i className={styles.brickSwatch} />Brick or tile</span>
-            <span><i className={styles.frameSwatch} />Frame or wood</span>
-            <span><i className={styles.concreteSwatch} />Concrete or block</span>
-            <span><i className={styles.resistiveSwatch} />Fire-resistive</span>
+            </label> : null}
           </div>
-          <dl>
-            <div><dt>D / Dwg</dt><dd>Dwelling</dd></div><div><dt>S</dt><dd>Store</dd></div>
-            <div><dt>F</dt><dd>Flat or apartment</dd></div><div><dt>Sal</dt><dd>Saloon</dd></div>
-            <div><dt>2B</dt><dd>Two stories and basement</dd></div>
-          </dl>
-          <small>Symbols varied by edition; the original volume key remains the authority.</small>
-        </aside>
-      ) : null}
-
-      {notice ? (
-        <div className={`${styles.notice} ${notice.kind === "error" ? styles.errorNotice : ""}`}
-          role={notice.kind === "error" ? "alert" : "status"} aria-live="polite">
-          <span className={styles.noticeMark} aria-hidden="true" /><p>{notice.message}</p>
-          {notice.kind !== "loading" ? <button type="button" onClick={() => setNotice(null)} aria-label="Dismiss message">×</button> : null}
+          <div ref={mapContainerRef} className={styles.map} aria-label="Interactive map" />
+          <p className={styles.mapStatus} role={notice?.kind === "error" ? "alert" : "status"}>
+            {notice?.message ?? (activeStory ? (activeStory.point ? "Story location" : "No verified map pin for this story") :
+              activeEra === "today" ? "Today · Select a block or search for an address" : ERA_NAMES[activeEra])}
+          </p>
         </div>
-      ) : null}
-      <p className={styles.hint}>Historical layers are visual references. Parcel details are current records.</p>
+        <aside ref={inspectorRef} className={styles.inspector} aria-label={storyStep !== null ? "Story tour" : "Place details"}>
+          {storyStep !== null ? (catalogue?.stories.length ?
+            <>{eraPicker}<StoryTour catalog={catalogue} step={storyStep} onStep={setStoryStep} /></> :
+            <p role="status">{historyError ? "Stories are temporarily unavailable." : "Opening the story tour…"}</p>
+          ) : <>
+            <p className={styles.eyebrow}>{selection ? `Block ${selection.block}${selection.lot ? ` · Lot ${selection.lot}` : ""}` : "HOBOKEN, NEW JERSEY"}</p>
+            <h2>{selection ? titleCase(selection.label) : "Explore the atlas"}</h2>
+            {eraPicker}
+            {!selection ? <p>Search for an address or select a block. Choose an era to compare it with the city today.</p> : null}
+            {selection?.level === "block" ? <p>{selection.detail}</p> : null}
+            {selection?.level === "parcel" && activeEra === "today" ? <dl className={styles.facts}>
+              <dt>Property class</dt><dd>{selection.propertyClass ? CLASS_LABELS[selection.propertyClass] ?? selection.propertyClass : "Unavailable"}</dd>
+              <dt>Listed construction year</dt><dd>{selection.constructionYear && Number(selection.constructionYear) > 0 ? selection.constructionYear : "Unavailable"}</dd>
+              <dt>Source</dt><dd>{selection.detail}</dd>
+              {selection.description ? <><dt>Assessor description</dt><dd>{selection.description}</dd></> : null}
+            </dl> : null}
+            {selection?.level === "parcel" && activeEra !== "today" ? (
+              readings.length ? readings.map((reading) => <article key={reading.id} className={styles.reading}>
+                <h3>{reading.name}</h3>
+                {reading.historicAddress ? <p className={styles.quiet}>{reading.historicAddress}</p> : null}
+                <p>{reading.notes}</p>
+                <a href={reading.source} target="_blank" rel="noreferrer">View sheet {reading.sheet} ↗</a>
+              </article>) : <p>{historyError ? "Atlas notes are temporarily unavailable." : !catalogue ? "Checking the atlas notes…" :
+                "There is no written atlas note for this lot in this era. Inspect the map around the parcel point for the visible evidence."}</p>
+            ) : null}
+            {selection?.level === "parcel" && selection.blockOutlines ?
+              <button type="button" onClick={returnToBlock}>Back to block</button> : null}
+            <details className={styles.key} onToggle={(event) => setNotesOpen(event.currentTarget.open)}>
+              <summary>Browse places with atlas notes</summary>
+              <p>Read a named historical place. If the parcel match is uncertain, open the source sheet.</p>
+              {noteMessage ? <p role="status">{noteMessage}</p> : null}
+              {catalogue ? <ul className={styles.noteIndex}>
+                {catalogue.readings.map((reading) => <li key={reading.id}>
+                  <button type="button" onClick={() => void openAtlasNote(reading)}>
+                    {reading.name} · {reading.era === "1951" ? "c. 1951" : reading.era}
+                  </button>
+                  <a href={reading.source} target="_blank" rel="noreferrer">Sheet {reading.sheet} ↗</a>
+                </li>)}
+              </ul> : <p role="status">{historyError ? "Atlas notes are temporarily unavailable." : "Opening the atlas notes…"}</p>}
+            </details>
+            <details className={styles.key}>
+              <summary>Read the atlas colors and lines</summary>
+              <p>Yellow commonly marks wood frame and pink marks brick or tile. Blue can indicate concrete or block. Use each edition’s key.</p>
+              <p>The original sheets can face different directions. The map fits them to today’s street crossings. Lower the opacity to spot offsets.</p>
+              <a href={SANBORN_KEY} target="_blank" rel="noreferrer">Library of Congress map key ↗</a>
+            </details>
+          </>}
+        </aside>
+      </div>
+      <dialog ref={guideRef} className={styles.guide} aria-label="How to explore" onClose={() => setGuideOpen(false)}>
+        <header><h2>Find out what was here</h2><button type="button" onClick={() => setGuideOpen(false)}>Close</button></header>
+        <ol>
+          <li>Type a Hoboken address or click a block on the map.</li>
+          <li>Switch to 1891 or c. 1951 and lower opacity to compare the streets.</li>
+          <li>Read the atlas notes where available and open the full sheet to check the source.</li>
+          <li>Open Story tour to visit places across the city and answer trivia.</li>
+        </ol>
+      </dialog>
     </section>
   );
 }

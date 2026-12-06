@@ -22,7 +22,6 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 GEO = ROOT / "research" / "georeferencing"
 OUT = GEO / "remaining_sheets"
-OUT.mkdir(parents=True, exist_ok=True)
 
 LAT0, LON0 = 40.745, -74.03
 KX, KY = math.cos(math.radians(LAT0)) * 111320, 110540
@@ -127,6 +126,7 @@ def chained_points(e, fits):
     return pts
 
 def main():
+    OUT.mkdir(parents=True, exist_ok=True)
     spec = json.loads((GEO / "remaining_sheets_gcps.json").read_text())
     rows, fits = [], {}
     def depth(k):                                                    # neighbours first
