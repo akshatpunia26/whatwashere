@@ -18,11 +18,17 @@
     let outlineEra;
     let outlines;
     let outlineFilter;
+    let outlineScope;
     let outlinePopup;
     let previousSelection;
     let markerSettings;
     let previousStory;
     let warpedMap;
+    let blocks;
+
+    function selectedBlock() {
+        return settings.key?.startsWith("block:") ? settings.key.slice(6) : null;
+    }
 
     function status(message) {
         document.getElementById("atlas-status").textContent = message;
@@ -67,14 +73,40 @@
             drawMarkers(L);
         }).catch((error) => console.warn(error));
         map.on("click", ({ latlng }) => {
-            if (!settings.story && !settings.knownOnly && !settings.filter) pick({ lat: latlng.lat, lon: latlng.lng });
+            if (!settings.story) {
+                pick({ lat: latlng.lat, lon: latlng.lng, blockOnly: map.getZoom() < 17 });
+            }
         });
         void getJson("/atlas-data/hoboken-blocks.geojson")
-            .then((data) => L.geoJSON(data, {
+            .then((data) => { blocks = L.geoJSON(data, {
                 interactive: false, style: { color: "#c9ded6", weight: 0.65, opacity: 0.45, fill: false },
-            }).addTo(map))
+            }).addTo(map); focusSelection(); })
             .catch((error) => console.warn(error));
+        document.getElementById("use-my-location").addEventListener("click", locateMe);
+        document.getElementById("tour-panel").addEventListener("click", (event) => {
+            const stop = event.target.closest("[data-story-lat]");
+            if (stop) map.setView([Number(stop.dataset.storyLat), Number(stop.dataset.storyLon)], 18, { animate: false });
+        });
         return L;
+    }
+
+    function locateMe() {
+        const message = document.getElementById("geo-status");
+        if (!navigator.geolocation) {
+            message.textContent = "Location unavailable. Try an address.";
+            return;
+        }
+        message.textContent = "Looking for your location…";
+        navigator.geolocation.getCurrentPosition(({ coords }) => {
+            const { latitude, longitude, accuracy } = coords;
+            if (!map.options.maxBounds.contains([latitude, longitude])) {
+                message.textContent = "You appear to be outside Hoboken. Try an address.";
+                return;
+            }
+            message.textContent = "";
+            pick({ lat: latitude, lon: longitude, blockOnly: accuracy > 40 });
+        }, () => { message.textContent = "Couldn’t get your location. Try an address."; },
+        { timeout: 8000, maximumAge: 30000, enableHighAccuracy: true });
     }
 
     async function loadAtlas(era) {
@@ -85,8 +117,8 @@
         ]);
         const layer = new WarpedMapLayer(undefined, {
             zIndex: 300, anticipateInteraction: true,
-            requestViewportBufferRatio: 1.65, overviewRequestViewportBufferRatio: 10,
-            pruneViewportBufferRatio: 12, overviewPruneViewportBufferRatio: 20,
+            requestViewportBufferRatio: 1, overviewRequestViewportBufferRatio: 2,
+            pruneViewportBufferRatio: 3, overviewPruneViewportBufferRatio: 4,
             log2ScaleFactorCorrection: -0.9,
         });
         const results = layer.addGeoreferenceAnnotation(annotation, undefined, { failureMode: "best-effort" });
@@ -98,15 +130,22 @@
     }
 
     function focusSelection() {
+        const block = !settings.story && selectedBlock();
+        let activeLayer;
+        blocks?.eachLayer((layer) => {
+            const active = layer.feature.properties.block === block;
+            layer.setStyle({ fill: active, fillColor: "#ed6a43", fillOpacity: 0.13,
+                color: active ? "#ff9f72" : "#c9ded6", weight: active ? 2.8 : 0.65,
+                opacity: active ? 1 : 0.45 });
+            if (active) activeLayer = layer;
+        });
         if (settings.story) {
-            if (previousStory !== settings.story.id) {
-                if (settings.story.lat != null) {
-                    map.setView([settings.story.lat, settings.story.lon], 17, { animate: false });
-                } else {
-                    map.setView([40.7464, -74.0315], 15, { animate: false });
-                }
-                previousStory = settings.story.id;
+            const step = `${settings.story.id}:${settings.story.locations.length}`;
+            if (previousStory !== step && settings.story.locations.length) {
+                const stops = settings.story.locations.map(({ lat, lon }) => [lat, lon]);
+                map.fitBounds(stops, { padding: [32, 32], maxZoom: 17, animate: false });
             }
+            previousStory = step;
             return;
         }
         if (!settings.key && previousSelection !== null) {
@@ -118,21 +157,28 @@
             previousSelection = null;
             if (!settings.key) map.setView([40.7464, -74.0315], 15, { animate: false });
         }
+        if (block && activeLayer && previousSelection !== settings.key) {
+            previousSelection = settings.key;
+            map.fitBounds(activeLayer.getBounds(), { padding: [34, 34], maxZoom: 18, animate: false });
+            return;
+        }
         const current = points.find((point) => point.key === settings.key);
         if (!current || previousSelection === current.key) return;
         const animate = Boolean(previousSelection) && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         previousSelection = current.key;
-        map.setView([current.lat, current.lon], Math.max(map.getZoom(), 17), { animate });
+        const view = map.getBounds().pad(-0.2);
+        if (map.getZoom() < 17 || !view.contains([current.lat, current.lon])) {
+            map.setView([current.lat, current.lon], Math.max(map.getZoom(), 17), { animate });
+        }
     }
 
     function drawMarkers(L) {
         markers.clearLayers();
         if (settings.story) {
-            const { title, lat, lon } = settings.story;
-            if (lat != null) {
+            for (const place of settings.story.locations) {
                 const label = document.createElement("span");
-                label.textContent = title;
-                L.circleMarker([lat, lon], { radius: 9, color: "#fffdf7", fillColor: "#ae4d31",
+                label.textContent = place.label;
+                L.circleMarker([place.lat, place.lon], { radius: 9, color: "#fffdf7", fillColor: "#ae4d31",
                     fillOpacity: 1, weight: 3 }).bindTooltip(label).addTo(markers);
             }
             return;
@@ -141,14 +187,17 @@
         const filter = settings.filter ? new Set(settings.filter) : null;
         const radius = map.getZoom() >= 18 ? 3.4 : 2.5;
         const selected = points.find((point) => point.key === settings.key);
+        const block = selectedBlock();
 
         for (const point of points) {
             if (point === selected || (filter && !filter.has(point.key))) continue;
+            if (block && !point.key.startsWith(`${block}-`)) continue;
             const position = [point.lat, point.lon];
             if (!view.contains(position)) continue;
             const documented = point.eras.includes(settings.era) || (settings.era === "today" && point.eras.length);
             if (settings.knownOnly && !documented) continue;
             const extracted = !documented && showExtraction() && point.outline_eras.includes(settings.era);
+            if (selected && !settings.nearby && !documented && !extracted) continue;
             drawMarker(L, point, {
                 renderer, radius: documented || extracted ? radius + 1.9 : radius,
                 color: extracted ? "#ffe19a" : "#1d3232", weight: extracted ? 1.8 : 0.85,
@@ -246,15 +295,18 @@
             if (!outlineRequests.has(era)) outlineRequests.set(era, getJson(`/atlas/${era}-outlines`));
             const data = await outlineRequests.get(era);
             if (settings.era !== era || !showExtraction() || map.getZoom() < 16) return;
-            if (!outlines || outlineEra !== era || outlineFilter !== settings.filter) {
+            const scope = settings.nearby || selectedBlock() ? null : settings.key;
+            if (!outlines || outlineEra !== era || outlineFilter !== settings.filter || outlineScope !== scope) {
                 if (outlines) outlines.remove();
                 if (outlinePopup) map.closePopup(outlinePopup);
                 outlineEra = era;
                 outlineFilter = settings.filter;
+                outlineScope = scope;
                 const lots = outlineFilter ? new Set(outlineFilter) : null;
                 outlines = L.geoJSON(data, {
                     renderer,
-                    filter: ({ properties }) => !lots || properties.lots.some((key) => lots.has(key)),
+                    filter: ({ properties }) => (!scope || properties.lots.includes(scope)) &&
+                        (!lots || properties.lots.some((key) => lots.has(key))),
                     style: {
                         color: "#aa4a14", weight: 1.3, opacity: 0.88,
                         fillColor: "#f3b44b", fillOpacity: 0.1, bubblingMouseEvents: false,
@@ -280,6 +332,7 @@
         const { era, base, opacity } = settings;
         const mapPanel = map.getContainer().closest(".map-panel");
         mapPanel.dataset.era = era;
+        mapPanel.dataset.scope = selectedBlock() ? "block" : settings.key ? "parcel" : "city";
         mapPanel.dataset.extraction = String(showExtraction());
         if (baseLayers[base] !== visibleBase) {
             if (visibleBase) map.removeLayer(visibleBase);
@@ -288,7 +341,7 @@
         if (!markerSettings || markerSettings.key !== settings.key ||
             markerSettings.era !== era || markerSettings.filter !== settings.filter ||
             markerSettings.knownOnly !== settings.knownOnly || markerSettings.story !== settings.story ||
-            markerSettings.extraction !== settings.extraction) {
+            markerSettings.extraction !== settings.extraction || markerSettings.nearby !== settings.nearby) {
             markerSettings = settings;
             focusSelection();
             drawMarkers(L);
@@ -296,10 +349,11 @@
         }
         if (visibleAtlas && visibleAtlas.era !== era) {
             map.removeLayer(visibleAtlas.layer);
+            visibleAtlas.layer.resizeObserver?.disconnect();
             visibleAtlas = undefined;
         }
         if (!atlasFiles[era]) {
-            status(settings.story ? (settings.story.lat == null ? "Story tour · No verified map pin" : "Story tour · Documented location") : "Today · Select a parcel");
+            status(settings.story ? (settings.story.locations.length ? "Story stops" : "Hoboken stories") : "Today · Tap a block or parcel");
             return;
         }
         if (visibleAtlas) {
@@ -327,16 +381,17 @@
     window.resetHobokenMap = () => {
         const set = window.dash_clientside.set_props;
         for (const [id, value] of Object.entries({
-            "documented-lot": null, "known-only": [], "show-extraction": ["show"],
+            "known-only": [], "show-extraction": ["show"], "show-nearby": [],
             "block-filter": null, "use-filter": null,
-            era: "1891", "story-era": "today", basemap: "satellite", opacity: 80,
+            era: "1891", basemap: "satellite", opacity: 80,
         })) set(id, { value });
         window.clearAtlasSearch?.();
+        document.getElementById("geo-status").textContent = "";
         pick({ reset: true });
     };
 
-    window.renderHobokenAtlas = (key, filter, era, base, opacity, knownOnly, story, extraction) => {
-        settings = { key, filter, era, base, opacity, knownOnly, story, extraction };
+    window.renderHobokenAtlas = (key, filter, era, base, opacity, knownOnly, story, extraction, nearby) => {
+        settings = { key, filter, era, base, opacity, knownOnly, story, extraction, nearby };
         start ??= initialize();
         void start.then(update).catch((error) => {
             console.warn(error);

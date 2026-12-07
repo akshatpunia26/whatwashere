@@ -1,0 +1,18 @@
+{
+  "H01": {
+    "photo": {"file": "library.webp", "caption": "Hoboken Public Library from Church Square Park, 2013", "credit": "Jim.henderson · CC0 · resized", "source": "https://commons.wikimedia.org/wiki/File:Hoboken_library_Church_Sq_jeh.jpg", "license": "https://creativecommons.org/publicdomain/zero/1.0/"}
+  },
+  "H03": {
+    "photo": {"file": "terminal.webp", "caption": "Lackawanna Station and the Hoboken Ferry", "credit": "Detroit Publishing Company · Library of Congress", "source": "https://www.loc.gov/item/2016801307/"}
+  },
+  "H13": {
+    "photo": {"file": "waterfront.webp", "caption": "Our Lady of Grace across Church Square Park, 2021", "credit": "King of Hearts · CC BY-SA 4.0 · resized", "source": "https://commons.wikimedia.org/wiki/File:Church_Square_Park_Hoboken_November_2021_005.jpg", "license": "https://creativecommons.org/licenses/by-sa/4.0/"},
+    "locations": [
+      {"label": "Our Lady of Grace · church exterior", "lat": 40.742461, "lon": -74.033666, "source": "https://www.hobokenmuseum.org/wp-content/uploads/2004/01/HHMnews04May-June.pdf#page=4"},
+      {"label": "Saints Peter and Paul · church interior", "lat": 40.741276, "lon": -74.028963, "source": "https://www.hobokenmuseum.org/wp-content/uploads/2004/01/HHMnews04May-June.pdf#page=4"}
+    ]
+  },
+  "H17": {
+    "photo": {"file": "st-anns.webp", "caption": "St. Ann’s Church and Rectory, 2021", "credit": "King of Hearts · CC BY-SA 4.0 · resized", "source": "https://commons.wikimedia.org/wiki/File:Saint_Ann_Roman_Catholic_Church_Hoboken_November_2021.jpg", "license": "https://creativecommons.org/licenses/by-sa/4.0/"}
+  }
+}

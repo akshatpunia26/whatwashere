@@ -31,7 +31,7 @@ class AtlasSheet:
         model = "helmert" if body["transformation"]["type"] == "helmert" else "affine"
         project, _, _ = fit(pixels, ground, model)
 
-        # Save the reverse transform so we can find a parcel on the original scan.
+        # Keep the reverse transform so we can go from a map point back to a scan pixel.
         origin, right, down = project(np.array([[0, 0], [1, 0], [0, 1]]))
         self.origin = origin
         self.inverse = np.linalg.inv(np.column_stack((right - origin, down - origin)))

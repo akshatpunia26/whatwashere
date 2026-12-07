@@ -1,11 +1,15 @@
+export type StoryLocation = { label: string; lat: number; lon: number; source: string };
+export type StoryPhoto = { file: string; caption: string; credit: string; source: string; license?: string };
 export type Story = {
   id: string; title: string; date: string; category: string; place: string; precision: string;
   point: [number, number] | null; body: string; question: string; choices: string[];
   answer: number; source: string; publisher: string;
+  locations: StoryLocation[]; photo?: StoryPhoto;
 };
 export type Reading = {
   id: string; era: string; name: string; address: string; historicAddress: string; use: string;
   material: string; stories: string; notes: string; source: string; sheet: string; lots: string; basis: string;
+  crop?: string;
 };
 export type Catalogue = {
   stories: Story[];

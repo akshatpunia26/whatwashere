@@ -1,7 +1,8 @@
 from functools import lru_cache
 from pathlib import Path
+import json
 
-from dash import ALL, Dash, Input, Output, State, ctx, dcc, html, no_update
+from dash import ALL, MATCH, Dash, Input, Output, State, ctx, dcc, html, no_update
 from flask import abort, jsonify, request, send_from_directory
 from shapely import from_wkt
 from shapely.geometry import Point, mapping
@@ -25,8 +26,11 @@ ARCHIVES = {
 }
 DEFAULT_LOT = "202-1"
 MAP_KEY = "https://guides.loc.gov/fire-insurance-maps/sanborn-interpreting"
-STORIES = sorted(explorer.stories.values(), key=lambda row: (row["event_date"], row["id"]))
-# Each crop stores the year, sheet, image width, and (left, top, width, height) in pixels.
+TOUR_STOPS = json.loads((root / "public/data/history-tour.json").read_text())
+STORIES = [{**explorer.stories[stop["id"]], **stop} for stop in TOUR_STOPS if stop["id"] in explorer.stories]
+STORIES_BY_ID = {story["id"]: story for story in STORIES}
+STORY_EXTRAS = json.loads((root / "public/data/story-extras.json").read_text())
+# The last four numbers are left, top, width, and height in pixels.
 CROPS = {
     "HB-1891-101": ("1891", "0008L", 1416, 1090, 493, 290, 213),
     "HB-1951-101": ("1951", "0017", 1428, 90, 1450, 304, 213),
@@ -43,6 +47,11 @@ def maps(name):
 @server.route("/atlas-data/<path:name>")
 def atlas_data(name):
     return send_from_directory(root / "public" / "data", name)
+
+
+@server.route("/stories/<path:name>")
+def story_photo(name):
+    return send_from_directory(root / "public" / "stories", name)
 
 
 def lot_label(row):
@@ -73,7 +82,7 @@ def point_records():
             "eras": written_eras(key),
         })
 
-    # A scan can cover a parcel even when we have no written reading for it.
+    # A lot can show up on a scan even if we haven't written a reading for it.
     points = [Point(row["lon"], mercator_latitude(row["lat"])) for row in markers]
     for era, index in explorer.sheet_index.items():
         point_indexes, _ = index.query(points, predicate="covered_by")
@@ -140,7 +149,7 @@ def outline_evidence(era, region_id):
 
 def scan_image(src, sheet_width, region, caption, description, location=None):
     x, y, width, height = region
-    # Shift the full scan inside the crop frame using the crop's width and height.
+    # Slide the full image behind the frame to show just this part of the scan.
     content = [html.Img(
         src=src, alt=description,
         style={"width": f"{sheet_width / width:.3%}", "left": f"{-x / width:.3%}",
@@ -168,7 +177,7 @@ def scan_crop(record):
         f"service:gmd:gmd381m:g3814m:g3814hm:g3814hm_g05511{year}07:"
         f"05511_07_{year}-{sheet}/full/max/0/default.jpg"
     )
-    return scan_image(image, sheet_width, (x, y, width, height), f"Detail from sheet {record['sanborn_sheet']}",
+    return scan_image(image, sheet_width, (x, y, width, height), "Building detail on the original map",
                       f"Sanborn scan showing {record['place_name'].lower()}")
 
 
@@ -211,17 +220,15 @@ def reading(record):
     nearby = any(word in basis for word in ("near ", "approximate"))
     return html.Article([
         html.H3(record["place_name"]),
-        html.P("Historical site near this modern lot" if nearby else "Reading from the atlas",
-               className="reading-kind"),
+        html.P("Historical site near this modern lot", className="reading-kind") if nearby else None,
         html.Dl([child for label, value in facts if value
                  for child in (html.Dt(label), html.Dd(value))], className="modern-details reading-facts"),
         html.P(record["notes"], className="reading-note"),
-        html.Div(link(f"View sheet {record['sanborn_sheet']} ↗", record["source_url"]), className="evidence-links"),
         image,
+        html.Div(link("Open original map ↗", record["source_url"]), className="evidence-links"),
         html.Details([
-            html.Summary("Map transcription"),
+            html.Summary("Words printed on the map"),
             html.Blockquote(record["map_labels"]),
-            html.P("These are the letters and numbers copied from the scan."),
         ], className="inline-detail") if record["map_labels"] else None,
     ], className="evidence")
 
@@ -294,7 +301,7 @@ def original_atlas_crop(row, era="1891"):
     return f"https://tile.loc.gov/image-services/iiif/{asset}-{row['sheet']}/pct:{bounds}/{output_width},/0/default.jpg"
 
 
-def atlas_extraction_details(key, era, sheets, expanded=False):
+def atlas_extraction_details(key, era, sheets):
     regions = explorer.regions[era].get(key, [])
     nearby = []
     for sheet, ((left, top, width, height), (x, y)) in sheets:
@@ -313,7 +320,7 @@ def atlas_extraction_details(key, era, sheets, expanded=False):
     if not regions and not labels:
         return None
     return html.Details([
-        html.Summary(f"{ERA_LABELS[era]} scan extraction near this lot"),
+        html.Summary("Text and color clues near this lot"),
         html.P(f"The modern point falls in {len(regions)} detected color region"
                f"{'' if len(regions) == 1 else 's'}. These are candidate outlines from the scan."),
         html.Ul([
@@ -327,7 +334,7 @@ def atlas_extraction_details(key, era, sheets, expanded=False):
                      link(f"Sheet {row['sheet'].lstrip('0')} ↗", row["source_url"])])
             for row in list(labels.values())[:12]
         ]) if labels else None,
-    ], className="inline-detail", open=expanded)
+    ], className="inline-detail")
 
 
 def historical_details(key, era, row, point):
@@ -339,8 +346,8 @@ def historical_details(key, era, row, point):
     elif sheets:
         titles = ", ".join(sheet.number for sheet, _ in sheets)
         children = [
-            html.H3(f"Scan only · {'sheets' if len(sheets) > 1 else 'sheet'} {titles}"),
-            html.P("The dot shows where the modern lot falls on the old map. There is no written historical reading for this location."),
+            html.H3("Look at the old map"),
+            html.P(f"The dot marks the modern lot on sheet {titles}. We haven’t written a reading for this spot yet."),
         ]
     else:
         children = [
@@ -356,9 +363,6 @@ def historical_details(key, era, row, point):
             html.Div([link("View the atlas sheet ↗", reviewed["source_url"]),
                       link("Check the modern reference ↗", reviewed["modern_source"])], className="evidence-links"),
         ], className="evidence"))
-    extraction = atlas_extraction_details(key, era, sheets, expanded=not (matches or reviewed_rows))
-    if extraction:
-        children.append(extraction)
     for index, (sheet, (region, location)) in enumerate(sheets):
         has_curated_crop = any(record["record_id"] in CROPS and record["sanborn_sheet"] == sheet.number
                                for record in matches)
@@ -368,9 +372,11 @@ def historical_details(key, era, row, point):
             children.append(scan if index == 0 else html.Details([
                 html.Summary(f"View overlapping sheet {sheet.number}"), scan,
             ], className="inline-detail"))
-        children.append(html.Div([
-            link(f"Open scan {sheet.number} ↗", sheet.image),
-        ], className="evidence-links"))
+            if not matches and not reviewed_rows:
+                children.append(link(f"Open full sheet {sheet.number} ↗", sheet.image))
+    extraction = atlas_extraction_details(key, era, sheets)
+    if extraction:
+        children.append(extraction)
     if not extraction and era == "1951" and era not in explorer.extraction_sheets:
         candidate = candidate_details(key, era)
         if candidate:
@@ -381,26 +387,38 @@ def historical_details(key, era, row, point):
             html.Summary(f"Block {row['PCLBLOCK']} context"),
             html.P(note["notes"]),
         ], className="inline-detail"))
-    children.append(html.Details([
-        html.Summary("How to read this scan"), *scan_guide(),
-    ], className="inline-detail"))
-    children.append(link("Browse Library of Congress atlas ↗", ARCHIVES[era]))
+    if not sheets and not matches and not reviewed_rows:
+        children.append(link("Browse the full atlas ↗", ARCHIVES[era]))
     return children
 
 
 def place_identity(key):
+    if key and key.startswith("block:"):
+        return [html.P("Block overview", className="eyebrow"), html.H2(f"Block {key[6:]}")]
     row = explorer.lot(key)
     if row is None:
         return [html.H2("Hoboken overview"), html.P("Search an address or click a parcel to see its history.")]
     return [
         html.P(f"BLOCK {row['PCLBLOCK']}  /  LOT {row['PCLLOT']}", className="eyebrow"),
         html.H2(lot_label(row)),
-        html.Button("Compare this block", id={"type": "compare-this-block", "block": row["PCLBLOCK"]},
+        html.Button(f"← Block {row['PCLBLOCK']}", id={"type": "compare-this-block", "block": row["PCLBLOCK"]},
                     type="button", className="compare-block"),
     ]
 
 
 def place_detail(key, era):
+    if key and key.startswith("block:"):
+        block = key[6:]
+        keys = explorer.lots.index[explorer.lots["PCLBLOCK"] == block]
+        checked = sum(era in written_eras(lot_key) for lot_key in keys)
+        note = explorer.block_notes.get((block, era))
+        return [
+            html.H3(f"{len(keys)} modern lots"),
+            html.P(f"{checked} lots have a written reading in {ERA_LABELS[era]}." if era != "today"
+                   else "Switch years to see how many lots have a reading from the old maps."),
+            html.P(note["notes"]) if note else None,
+            html.P("Choose a parcel dot to see its details."),
+        ]
     row = explorer.lot(key)
     if row is None:
         return [html.P("Switch eras to see how the city looks, or open the story tour to visit places from Hoboken’s history.")]
@@ -432,49 +450,69 @@ def scan_guide():
 
 def tour_setup():
     return [
-        html.Div([html.H2("Hoboken story tour"), html.Button("Back to map", id="tour-exit", type="button",
+        html.Div([html.H2("History tour"), html.Button("Back to map", id="tour-exit", type="button",
                                                           className="quiet-button")], className="tour-heading"),
-        dcc.RadioItems(id="story-era", options=[{"label": label, "value": key}
-                                                for key, label in ERA_LABELS.items()],
-                       value="today", inline=True, className="segmented"),
         html.Div(id="tour-card", **{"aria-live": "polite"}),
         html.Div([
             html.Button("← Previous", id="tour-back", type="button"),
-            html.Button("Next story →", id="tour-next", type="button"),
+            html.Button("Next stop →", id="tour-next", type="button"),
         ], className="tour-nav"),
         html.Details([
-            html.Summary(f"Choose a story ({len(STORIES)})"),
+            html.Summary(f"Choose a stop ({len(STORIES)})"),
             html.Ol([html.Li(html.Button(
                 [html.Small(story["event_date"][:4]), html.Span(story["title"])],
                 id={"type": "tour-jump", "index": index}, type="button",
             )) for index, story in enumerate(STORIES)], className="tour-index"),
         ], className="inline-detail"),
-        html.Details([
-            html.Summary(f"Research notes ({len(explorer.story_research)})"),
-            html.P("These are leads and references for further research."),
-            html.Ul([html.Li(link(row["title"] + " ↗", row["source_url"]) if row["source_url"] else row["title"])
-                     for row in explorer.story_research], className="tour-index"),
-        ], className="inline-detail"),
     ]
 
 
-def tour_contents(story, index):
-    question = html.Fieldset([
-        html.Legend(story["question"]),
-        dcc.RadioItems(id="tour-answer", options=[
-            {"label": story[f"choice_{choice.lower()}"], "value": choice} for choice in "ABC"
-        ], inputClassName="quiz-radio"),
-        html.P(id="tour-feedback", role="status"),
-    ], className="tour-quiz")
-    pinned = bool(story["latitude"] and story["longitude"])
+def story_locations(story):
+    locations = STORY_EXTRAS.get(story["id"], {}).get("locations")
+    if locations:
+        return locations
+    if story["latitude"] and story["longitude"]:
+        return [{"label": story["current_address"] or story["location_as_documented"],
+                 "lat": float(story["latitude"]), "lon": float(story["longitude"])}]
+    return []
+
+
+def tour_question(story, index):
+    story_id = story["id"]
+    choices = [{"label": story[f"choice_{choice.lower()}"], "value": choice} for choice in "ABC"]
     return [
-        html.P(f"STORY {index + 1} OF {len(STORIES)} · {story['event_date'][:4]}", className="eyebrow"),
+        html.P(f"Stop {index + 1} of {len(STORIES)} · {story['event_date'][:4]}", className="eyebrow"),
         html.H3(story["title"]),
-        html.P(story["location_as_documented"], className="muted"),
-        html.P("Map pin marks the documented location." if pinned else "No verified point for this story.", className="muted"),
+        html.Fieldset([
+            html.Legend(story["question"]),
+            dcc.RadioItems(id={"type": "tour-answer", "story": story_id},
+                           options=[*choices, {"label": "Read the story", "value": "read"}],
+                           inputClassName="quiz-radio"),
+        ], id={"type": "tour-question", "story": story_id}, className="tour-quiz"),
+        html.Div(id={"type": "tour-reveal", "story": story_id}, role="status"),
+    ]
+
+
+def tour_reveal(story, answer):
+    correct = story["correct_choice"]
+    feedback = "Correct." if answer == correct else f"The answer is {story[f'choice_{correct.lower()}']}."
+    photo = STORY_EXTRAS.get(story["id"], {}).get("photo")
+    locations = story_locations(story)
+    return [
+        html.P(feedback, className="tour-answer") if answer != "read" else None,
+        html.Figure([
+            html.Img(src=f"/stories/{photo['file']}", alt=photo["caption"]),
+            html.Figcaption([photo["caption"], " · ", link(photo["credit"], photo["source"]),
+                            " · ", link("License", photo["license"])] if photo.get("license") else
+                            [photo["caption"], " · ", link(photo["credit"], photo["source"])]),
+        ], className="story-photo") if photo else None,
         html.P(story["story"], className="tour-narrative"),
+        html.Div([
+            html.Button(f"↗ {place['label']}", type="button", className="story-stop",
+                        **{"data-story-lat": place["lat"], "data-story-lon": place["lon"]})
+            for place in locations
+        ], className="story-stops") if locations else html.P(story["location_as_documented"], className="muted"),
         link("Read the source ↗", story["source_url"]),
-        html.Details([html.Summary("Try the trivia question"), question], className="inline-detail"),
     ]
 
 
@@ -483,6 +521,8 @@ def methods():
     unmatched = [row for row in explorer.history.to_dict("records") if row["record_id"] not in linked_ids]
     return [
         html.H2("How we know"),
+        html.H3("How to read a scan"),
+        *scan_guide(),
         html.P("The extraction covers " + ", ".join(f"{count} pages for {ERA_LABELS[era]}"
                                                     for era, count in explorer.extraction_sheets.items()) +
                ". On a historic parcel card, scan extraction shows nearby OCR and detected color regions.")
@@ -528,13 +568,6 @@ def methods():
     ]
 
 
-checked_keys = set(explorer.by_lot) | set(explorer.transcribed_1891)
-documented_options = [
-    {"label": lot_label(row), "value": key}
-    for key, row in explorer.lots.loc[sorted(checked_keys)].sort_values("PROP_LOC").iterrows()
-]
-
-
 @server.route("/atlas/search")
 def search_addresses():
     query = request.args.get("q", "").strip()[:100]
@@ -542,7 +575,7 @@ def search_addresses():
     if len(query) < 2 or not normalized:
         return jsonify([])
 
-    # Search the assessment addresses, including alternate addresses on the same lot.
+    # One lot can have more than one address in the assessment file.
     aliases = explorer.parcels.loc[
         explorer.parcels["search_name"].str.contains(normalized, regex=False, na=False)
     ].drop_duplicates(["key", "search_name"])
@@ -589,16 +622,17 @@ app.layout = html.Main([
             ], id="address-matches", className="address-matches", hidden=True),
         ], className="address-area"),
         html.Div([
-            dcc.Dropdown(id="documented-lot", options=documented_options, placeholder="Places with atlas notes"),
-            html.Button("Story tour", id="stories-open", type="button", className="quiet-button"),
-            html.Button("Start here", id="tutorial-open", type="button", className="quiet-button"),
-            html.Button("How we know", id="methods-open", type="button", className="quiet-button"),
+            html.Button("History tour", id="stories-open", type="button", className="quiet-button"),
+            html.Button("?", id="methods-open", type="button", className="quiet-button", title="How we know",
+                        **{"aria-label": "How we know"}),
         ], className="header-actions"),
     ], className="topbar"),
     html.Div([
         html.Section([
             html.Div([
                 html.Button("Reset map", id="reset-map", type="button", className="reset-button"),
+                html.Button("Use my location", id="use-my-location", type="button", className="reset-button"),
+                html.Button("Start here", id="tutorial-open", type="button", className="reset-button"),
                 dcc.RadioItems(id="basemap", options=[{"label": "Satellite", "value": "satellite"},
                                                        {"label": "Street", "value": "street"}],
                                value="satellite", inline=True, className="segmented"),
@@ -610,15 +644,24 @@ app.layout = html.Main([
             html.Div(id="atlas-map", className="atlas-map", **{"aria-label": "Interactive historic map"}),
             html.Div([
                 html.Span("Opening map…", id="atlas-status", role="status"),
-                dcc.Checklist(id="show-extraction", options=[{"label": "Atlas extraction", "value": "show"}],
+                html.Span(id="geo-status", role="status"),
+                dcc.Checklist(id="show-extraction", options=[{"label": "Map outlines", "value": "show"}],
                               value=["show"], className="marker-filter extraction-legend"),
                 dcc.Checklist(id="known-only", options=[{"label": "Written readings only", "value": "known"}],
                               value=[], className="marker-filter"),
-                html.Span([html.I(className="legend-dot"), "Parcel"], className="map-legend"),
-                html.Span([html.I(className="legend-dot documented"), "Checked reading"], className="map-legend"),
-                html.Span([html.I(className="legend-dot extracted"), "Extracted evidence"],
-                          className="map-legend extraction-legend"),
-                html.Span([html.I(className="legend-dot selected"), "Selected"], className="map-legend"),
+                dcc.Checklist(id="show-nearby", options=[{"label": "Show nearby parcels", "value": "nearby"}],
+                              value=[], className="marker-filter nearby-toggle"),
+                html.Details([
+                    html.Summary("Map key"),
+                    html.Ul([
+                        html.Li([html.I(className="legend-dot"), "Modern parcel point"], className="map-legend"),
+                        html.Li([html.I(className="legend-dot documented"), "Checked atlas reading"], className="map-legend"),
+                        html.Li([html.I(className="legend-dot extracted"), "Possible match from a scan"],
+                                className="map-legend extraction-legend"),
+                        html.Li([html.I(className="legend-dot selected"), "Selected parcel"], className="map-legend"),
+                        html.Li([html.I(className="legend-dot block"), "Selected block"], className="map-legend"),
+                    ]),
+                ], className="map-key"),
             ], className="map-footer"),
         ], className="map-panel", **{"aria-label": "Hoboken atlas"}),
         html.Section([
@@ -633,11 +676,16 @@ app.layout = html.Main([
         ], className="place-card", **{"aria-label": "Selected parcel or story"}),
         html.Section([
             html.Div([
-                html.H2("What changed?"),
+                html.H2("Compare the maps"),
                 dcc.RadioItems(id="analysis-view", options=[
-                    {"label": "Use changes", "value": "changes"}, {"label": "What’s mapped", "value": "coverage"},
+                    {"label": "Land use", "value": "changes"}, {"label": "Map coverage", "value": "coverage"},
                 ], value="changes", className="segmented analysis-tabs", inline=True),
             ], className="compare-heading"),
+            html.Details([
+                html.Summary("What do these views count?"),
+                html.P("Land use compares lots with one clear use in each atlas. Map coverage shows where a scan "
+                       "overlaps a lot and how many of those lots also have written readings."),
+            ], className="analysis-help"),
             html.Div([
                 dcc.Dropdown(id="block-filter", options=sorted(explorer.lots["PCLBLOCK"].unique()),
                              placeholder="All modern blocks", className="analysis-filter"),
@@ -664,8 +712,8 @@ app.layout = html.Main([
                          "Use scan opacity to see where the old streets meet the modern ones."]),
                 html.Li([html.Strong("Read what you can see. "), "Scan only means the sheet covers this point, "
                          "and there is no written note for the year. A tax class belongs to the modern record."]),
-                html.Li([html.Strong("Look for change. "), "Use changes compares only the same lots with notes in both years. "
-                         "What’s mapped shows how much of your selection each atlas covers."]),
+            html.Li([html.Strong("Look for change. "), "Land use compares lots with notes in both years. "
+                         "Map coverage shows where each atlas reaches."]),
             ]),
             html.Button("Try 301 Bloomfield Street", id="tutorial-example", type="button", className="quiet-button"),
             html.Details([html.Summary("Read the colors and orientation"), *scan_guide()], className="inline-detail"),
@@ -676,19 +724,28 @@ app.layout = html.Main([
 
 @app.callback(
     Output("selected-lot", "data"),
-    Input("documented-lot", "value"), Input("map-pick", "data"),
+    Input("map-pick", "data"),
     prevent_initial_call=True,
 )
-def select_lot(documented, map_pick):
-    if "map-pick.data" in ctx.triggered_prop_ids and map_pick:
-        if map_pick.get("reset"):
-            return None
-        if map_pick.get("key") in explorer.lots.index:
-            return map_pick["key"]
-        if "lat" in map_pick and "lon" in map_pick:
-            return explorer.nearby_lot(map_pick["lat"], map_pick["lon"]) or no_update
-    if ctx.triggered_id == "documented-lot" and documented:
-        return documented
+def select_lot(map_pick):
+    if not map_pick:
+        return no_update
+    if map_pick.get("reset"):
+        return None
+    if map_pick.get("key") in explorer.lots.index:
+        return map_pick["key"]
+    if map_pick.get("block") in explorer.blocks:
+        return f"block:{map_pick['block']}"
+    if "lat" in map_pick and "lon" in map_pick:
+        latitude, longitude = map_pick["lat"], map_pick["lon"]
+        if not map_pick.get("blockOnly"):
+            lot = explorer.nearby_lot(latitude, longitude)
+            if lot:
+                return lot
+        point = Point(longitude, latitude)
+        for block, geometry in explorer.blocks.items():
+            if geometry.covers(point):
+                return f"block:{block}"
     return no_update
 
 
@@ -719,10 +776,12 @@ def use_changes(block, use):
     changed = sum(count for (old, new), count in changes.items() if old != new)
     maximum = max(changes.values())
     return [
-        html.P(f"{total} matched lots · {changed} changed use · {total - changed} kept the same use",
-               className="comparison-total"),
-        html.P("Same modern lots with one written use in each atlas. Left is 1891, right is c. 1951.",
-               className="comparison-note"),
+        html.Div([
+            html.Span([html.Strong(changed), " changed use"]),
+            html.Span([html.Strong(total - changed), " kept the same use"]),
+            html.Span([html.Strong(total), " lots compared"]),
+        ], className="comparison-facts"),
+        html.P("Recorded uses on the same modern lots, from 1891 to c. 1951.", className="comparison-note"),
         html.Ul([
             chart_bar(f"{old.title()} → {new.title()}", count, maximum)
             for (old, new), count in changes.most_common()
@@ -739,12 +798,14 @@ def atlas_coverage(points):
     for era in ERAS[:2]:
         scanned = sum(era in point.get("scans", []) for point in points)
         written = sum(era in point["eras"] for point in points)
-        groups.append(html.Div([
+        groups.append(html.Section([
             html.H3(ERA_LABELS[era]),
-            html.Ul([
-                chart_bar("Aligned scan", scanned, total),
-                chart_bar("Written reading", written, total),
-            ], className="comparison-chart"),
+            html.Div([
+                html.Div([html.Strong(f"{scanned:,} / {total:,}"), html.Span(" with an aligned scan")]),
+                html.Meter(value=str(scanned), min=0, max=total,
+                           **{"aria-label": f"{ERA_LABELS[era]} aligned scan coverage"}),
+            ], className="coverage-meter"),
+            html.P([html.Strong(f"{written:,}"), " have a written reading"], className="coverage-count"),
         ], className="coverage-group"))
     return [
         html.P(f"Coverage for {total:,} selected modern lots", className="comparison-total"),
@@ -757,8 +818,11 @@ def atlas_coverage(points):
 @app.callback(
     Output("comparison", "children"), Output("map-filter", "data"),
     Input("block-filter", "value"), Input("use-filter", "value"), Input("analysis-view", "value"),
+    Input("selected-lot", "data"),
 )
-def compare(block, use, view):
+def compare(block, use, view, key=None):
+    if not block and key and key.startswith("block:"):
+        block = key[6:]
     keys = sorted(explorer.search(block=block, use=use).index) if block or use else None
     if view == "coverage":
         selected = set(keys) if keys is not None else None
@@ -781,7 +845,7 @@ def select_story(_open, _exit, _back, _next, _jump, map_pick, index):
         return 0 if index is None else index
     if trigger == "tour-exit":
         return None
-    if trigger == "map-pick" and map_pick and (map_pick.get("reset") or map_pick.get("key")):
+    if trigger == "map-pick" and map_pick:
         return None
     if index is None:
         return no_update
@@ -803,33 +867,29 @@ def render_tour(index):
     if index is None:
         return True, False, [], None, True, True
     story = STORIES[index]
-    location = {"title": story["title"], "id": story["id"]}
-    if story["latitude"] and story["longitude"]:
-        location.update(lat=float(story["latitude"]), lon=float(story["longitude"]))
-    return False, True, tour_contents(story, index), location, index == 0, index == len(STORIES) - 1
+    location = {"id": story["id"], "locations": story_locations(story)}
+    return False, True, tour_question(story, index), location, index == 0, index == len(STORIES) - 1
 
 
-@app.callback(Output("tour-feedback", "children"), Input("tour-answer", "value"),
-              State("story-step", "data"), prevent_initial_call=True)
-def answer_story(answer, index):
-    if index is None or not answer:
-        return ""
-    story = STORIES[index]
-    correct = story["correct_choice"]
-    if answer == correct:
-        return "Correct."
-    return "The answer is " + story[f"choice_{correct.lower()}"] + "."
+@app.callback(Output({"type": "tour-reveal", "story": MATCH}, "children"),
+              Output({"type": "tour-question", "story": MATCH}, "hidden"),
+              Input({"type": "tour-answer", "story": MATCH}, "value"),
+              State({"type": "tour-answer", "story": MATCH}, "id"), prevent_initial_call=True)
+def answer_story(answer, control):
+    if not answer:
+        return "", False
+    return tour_reveal(STORIES_BY_ID[control["story"]], answer), True
 
 
 app.clientside_callback(
-    """function(key, filter, era, base, opacity, pointMode, story, storyEra, extraction) {
-        window.renderHobokenAtlas?.(key, filter, story ? storyEra : era, base, opacity, pointMode.includes("known"), story, extraction.includes("show"));
+    """function(key, filter, era, base, opacity, pointMode, story, extraction, nearby) {
+        window.renderHobokenAtlas?.(key, filter, story ? "today" : era, base, opacity, pointMode.includes("known"), story, extraction.includes("show"), nearby.includes("nearby"));
         return [window.dash_clientside.no_update, opacity + "%"];
     }""",
     Output("map-sync", "children"), Output("opacity-value", "children"),
     Input("selected-lot", "data"), Input("map-filter", "data"), Input("era", "value"),
-    Input("basemap", "value"), Input("opacity", "value"), Input("known-only", "value"), Input("story-point", "data"), Input("story-era", "value"),
-    Input("show-extraction", "value"),
+    Input("basemap", "value"), Input("opacity", "value"), Input("known-only", "value"), Input("story-point", "data"),
+    Input("show-extraction", "value"), Input("show-nearby", "value"),
 )
 
 
@@ -888,18 +948,11 @@ app.clientside_callback(
 )
 
 
-@app.callback(Output("era", "value"), Input("documented-lot", "value"), State("era", "value"),
-              prevent_initial_call=True)
-def show_documented_era(key, current):
-    eras = written_eras(key)
-    return eras[0] if eras and current not in eras else no_update
-
-
 app.clientside_callback(
     """function(clicks) {
         const id = window.dash_clientside.callback_context.triggered_id;
         if (id && clicks.some(Boolean)) {
-            window.dash_clientside.set_props("block-filter", {value: id.block});
+            window.dash_clientside.set_props("map-pick", {data: {block: id.block, time: Date.now()}});
         }
         return window.dash_clientside.no_update;
     }""",

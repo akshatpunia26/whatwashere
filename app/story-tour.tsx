@@ -1,62 +1,85 @@
 "use client";
 
-import { useState } from "react";
-import type { Catalogue, Story } from "./atlas-types";
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
+import type { Story, StoryLocation } from "./atlas-types";
 import styles from "./page.module.css";
 
-export default function StoryTour({ catalog, step, onStep }: {
-  catalog: Catalogue; step: number; onStep: (next: number) => void;
+export default function StoryTour({ stories, step, onStep, onLocation }: {
+  stories: Story[];
+  step: number;
+  onStep: (next: number) => void;
+  onLocation: (place: StoryLocation) => void;
 }) {
-  const story = catalog.stories[step];
+  const story = stories[step];
   return (
     <div className={styles.tour}>
-      <p className={styles.eyebrow}>Story {step + 1} of {catalog.stories.length} · {story.date.slice(0, 4)}</p>
-      <h2>{story.title}</h2>
-      <p className={styles.placeName}>{story.place}</p>
-      <p className={styles.quiet}>{story.point ? "The pin shows the documented location." : "The research gives no verified pin for this story."}</p>
-      <p>{story.body}</p>
-      <a href={story.source} target="_blank" rel="noreferrer">{story.publisher || "Read the source"} ↗</a>
-      <Trivia key={story.id} story={story} />
+      <div className={styles.tourPicker}>
+        <label htmlFor="tour-stop">Stop {step + 1} of {stories.length}</label>
+        <select id="tour-stop" value={step} onChange={(event) => onStep(Number(event.target.value))}>
+          {stories.map((item, index) => <option key={item.id} value={index}>{item.title}</option>)}
+        </select>
+      </div>
+      <StoryCard key={story.id} story={story} onLocation={onLocation} />
       <nav className={styles.tourNav} aria-label="Tour navigation">
         <button type="button" onClick={() => onStep(step - 1)} disabled={step === 0}>← Previous</button>
-        <button type="button" onClick={() => onStep(step + 1)} disabled={step === catalog.stories.length - 1}>Next story →</button>
+        <button type="button" onClick={() => onStep(step + 1)} disabled={step === stories.length - 1}>Next stop →</button>
       </nav>
-      <details>
-        <summary>Choose a story</summary>
-        <ul className={styles.storyIndex}>
-          {catalog.stories.map((item, index) => <li key={item.id}>
-            <button type="button" onClick={() => onStep(index)} aria-current={index === step ? "step" : undefined}>
-              {item.date.slice(0, 4)} · {item.title}
-            </button>
-          </li>)}
-        </ul>
-      </details>
-      <details>
-        <summary>Research leads ({catalog.leads.length})</summary>
-        <p>These entries are reference notes or ideas for follow-up research.</p>
-        <ul className={styles.storyIndex}>
-          {catalog.leads.map((lead) => <li key={lead.id}>
-            {lead.source ? <a href={lead.source} target="_blank" rel="noreferrer">{lead.title} ↗</a> : lead.title}
-          </li>)}
-        </ul>
-      </details>
     </div>
   );
 }
 
-function Trivia({ story }: { story: Story }) {
+function StoryCard({ story, onLocation }: {
+  story: Story;
+  onLocation: (place: StoryLocation) => void;
+}) {
   const [answer, setAnswer] = useState<number | null>(null);
-  if (!story.question || story.answer < 0) return null;
+  const [skipped, setSkipped] = useState(false);
+  const answerRef = useRef<HTMLDivElement>(null);
+  const reveal = answer !== null || skipped || !story.question || story.answer < 0;
+  useEffect(() => {
+    if (answer !== null || skipped) answerRef.current?.focus();
+  }, [answer, skipped]);
   return (
-    <details className={styles.trivia}>
-      <summary>Try the trivia question</summary>
-      <fieldset>
-        <legend>{story.question}</legend>
-        {story.choices.map((label, i) => <button type="button" key={label} onClick={() => setAnswer(i)}
-          aria-pressed={answer === i}>{label}</button>)}
-      </fieldset>
-      <p role="status">{answer === null ? "" :
-        answer === story.answer ? "Correct." : `The answer is ${story.choices[story.answer]}.`}</p>
-    </details>
+    <article>
+      <p className={styles.eyebrow}>{[story.date.slice(0, 4), story.category].filter(Boolean).join(" · ")}</p>
+      <h2>{story.title}</h2>
+      {story.photo ? (
+        <figure className={styles.storyPhoto}>
+          <Image src={`/stories/${story.photo.file}`} alt={story.photo.caption}
+            width={800} height={500} unoptimized />
+          <figcaption>{story.photo.caption} · <a href={story.photo.source}>{story.photo.credit}</a>
+            {story.photo.license ? <> · <a href={story.photo.license}>License</a></> : null}
+          </figcaption>
+        </figure>
+      ) : null}
+
+      {!reveal ? (
+        <div className={styles.storyQuestion}>
+          <fieldset>
+            <legend>{story.question}</legend>
+            {story.choices.map((choice, index) => (
+              <button type="button" key={choice} onClick={() => setAnswer(index)}>{choice}</button>
+            ))}
+          </fieldset>
+          <button type="button" className={styles.skipQuestion} onClick={() => setSkipped(true)}>Read the story</button>
+        </div>
+      ) : (
+        <div ref={answerRef} className={styles.storyAnswer} tabIndex={-1}>
+          {answer !== null ? <p className={styles.answerResult}>
+            {answer === story.answer ? "Correct." : `The answer is ${story.choices[story.answer]}.`}
+          </p> : null}
+          <p>{story.body}</p>
+          {story.locations.length ? (
+            <div className={styles.storyStops} aria-label="Story locations">
+              {story.locations.map((place) => (
+                <button type="button" key={place.label} onClick={() => onLocation(place)}>↗ {place.label}</button>
+              ))}
+            </div>
+          ) : story.place ? <p className={styles.quiet}>{story.place}</p> : null}
+          <a href={story.source} target="_blank" rel="noreferrer">Read the source ↗</a>
+        </div>
+      )}
+    </article>
   );
 }

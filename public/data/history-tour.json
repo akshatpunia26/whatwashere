@@ -1,0 +1,10 @@
+[
+  {"id": "H01", "question": "Hoboken’s 1891 library catalogue was printed in English and which other language?", "source_url": "https://hobokenlibrary130.omeka.net/exhibits/show/early-library/building"},
+  {"id": "H02", "source_url": "https://guides.loc.gov/chronicling-america-hoboken-pier-fire"},
+  {"id": "H03", "source_url": "https://www.loc.gov/item/nj1826/"},
+  {"id": "H06", "title": "Frank Sinatra’s Hoboken birthplace", "question": "What marks the site of Sinatra’s childhood home on Monroe Street?", "choice_a": "A plaque", "choice_b": "A fountain", "choice_c": "A mural", "correct_choice": "A", "source_url": "https://www.hobokennj.gov/news/city-of-hoboken-unveils-frank-sinatra-statue-on-106th-birthday-of-famous-hobokenite"},
+  {"id": "H12", "question": "What slogan did the factory’s giant rooftop coffee cup illustrate?"},
+  {"id": "H13"},
+  {"id": "H17"},
+  {"id": "H19", "source_url": "https://www.nj.gov/military/admin/highlightspdf/2012/15nov12.pdf#page=4"}
+]

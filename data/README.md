@@ -27,7 +27,9 @@ The 1891 atlas has 28 sheets scanned in halves. `0008L` is the left half of shee
 | [1891 sheet review](sanborn_1891_sheet_review.csv) | Notes on what each sheet shows, including sheets that mostly cover water or rail corridors. |
 | [1891 checked readings](sanborn_1891_reviewed.csv) | Labels read against the original scan, plus a modern address or lot where there was enough evidence to match one. |
 
-Dash shows the color outlines under **Atlas extraction** and the text under **How we know → Search atlas text**. Open the scan to check an OCR result or a material suggested by color. The building log supplies the use-change comparison. [Sanborn map key](https://guides.loc.gov/fire-insurance-maps/sanborn-interpreting)
+Dash shows the color outlines under **Map outlines** and the text under **? → Search atlas text**. Open the scan to check an OCR result or a material suggested by color. The building log supplies the use-change comparison. [Sanborn map key](https://guides.loc.gov/fire-insurance-maps/sanborn-interpreting)
+
+The stories use `public/data/story-extras.json` for extra stops and photo credits. The images live in `public/stories/` so both apps can use them.
 
 ## Rebuilding the extraction
 

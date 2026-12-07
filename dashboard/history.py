@@ -24,7 +24,7 @@ CLASS_NAMES = {
 
 
 def read_table(path: Path):
-    # Keep lot IDs like 19.01 and leave blank cells as empty strings.
+    # Read lot IDs like 19.01 as text so they stay the same.
     return pd.read_csv(path, dtype=str, keep_default_na=False)
 
 
@@ -37,7 +37,7 @@ class HistoryExplorer:
         parcels["key"] = parcels["PCLBLOCK"] + "-" + parcels["PCLLOT"]
         parcels["search_name"] = parcels["PROP_LOC"].map(self.normalize_address)
         self.parcels = parcels
-        # Keep one row per lot for the map. Prefer a row with a street address.
+        # A lot can have several records. Use one with an address for the map.
         lots = parcels.assign(
             named=parcels["PROP_LOC"].ne(""),
             primary=parcels["PCLQCODE"].eq(""),
@@ -68,7 +68,7 @@ class HistoryExplorer:
         self.outlines = {era: {} for era in ERAS[:2]}
         self.atlas_labels = {era: defaultdict(list) for era in ERAS[:2]}
         self.extraction_sheets = {}
-        # The explorer can still open if the optional extraction tables are missing.
+        # Dash can open without the extra OCR and outline tables.
         reviewed = data_folder / "sanborn_1891_reviewed.csv"
         if reviewed.exists():
             self.reviewed_1891 = read_table(reviewed).to_dict("records")
@@ -201,7 +201,7 @@ class HistoryExplorer:
                 continue
             old_uses = {row["land_use"] for row in rows if row["era_year"] == "1891"}
             later_uses = {row["land_use"] for row in rows if row["era_year"] == "1951"}
-            # A comparison needs one clear use in each atlas.
+            # Only count a lot when each atlas gives it one clear use.
             if len(old_uses) != 1 or len(later_uses) != 1:
                 continue
             transition = (next(iter(old_uses)), next(iter(later_uses)))

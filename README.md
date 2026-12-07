@@ -14,9 +14,9 @@ python app.py
 ```
 Open [the dashboard](http://127.0.0.1:8050). It starts at 301 Bloomfield Street. Search for an address or click a lot, then switch between **1891**, **c. 1951**, and **Today**. The maps and scan images need an internet connection.
 
-- **Places with atlas notes** takes you to lots with written readings. **Scan only** means you can look at the old map for that lot yourself.
-- **Use changes** compares lots with a recorded use in both atlases. **What’s mapped** shows how many lots have scans or written readings.
-- **Start here** walks through the controls. **How we know** explains how the maps were aligned and lets you search their text. **Story tour** has local stories and quiz questions.
+- Tap a block to see its lots, then choose a parcel for its details. **Use my location** can do the lookup if you’re in Hoboken.
+- **Land use** compares lots with a recorded use in both atlases. **Map coverage** shows how many lots have scans or written readings.
+- **Start here** walks through the controls. The **?** button explains the maps and lets you search their text. **History tour** has eight stops in date order, with one question and a sourced story at each stop.
 
 ## Tests
 

@@ -6,6 +6,7 @@ const sources = {
   parcels: () => readFile(join(process.cwd(), "data/hoboken_parcels.csv"), "utf8"),
   stories: () => readFile(join(process.cwd(), "data/hoboken_stories.csv"), "utf8"),
   readings: () => readFile(join(process.cwd(), "research/historical_buildings.csv"), "utf8"),
+  reviewed: () => readFile(join(process.cwd(), "data/sanborn_1891_reviewed.csv"), "utf8"),
 };
 type Table = keyof typeof sources;
 const tables = new Map<Table, Promise<Row[]>>();

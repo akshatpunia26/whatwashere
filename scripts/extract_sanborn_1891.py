@@ -76,7 +76,7 @@ def geographic_polygon(shape):
 
 
 def tint_regions(image):
-    # Use the same width for each scan so the contour size limits are comparable.
+    # Resize each scan to the same width before comparing the colored areas.
     height, width = image.shape[:2]
     size = (2200, round(2200 * height / width))
     sampled = cv2.resize(image, size, interpolation=cv2.INTER_AREA)
@@ -165,7 +165,7 @@ def read_tile(tile, angle, accurate):
         if candidates:
             best = candidates[0]
             rect = observation.boundingBox()
-            # Vision measures from the bottom. The scan and crop use the top edge.
+            # Vision starts at the bottom of the image. Our scan coordinates start at the top.
             x, y = rect.origin.x, 1 - rect.origin.y - rect.size.height
             right, bottom = x + rect.size.width, y + rect.size.height
             if angle == 90:
@@ -201,7 +201,7 @@ def ocr_rows(page, image, region_rows, regions, rotations, accurate, full_sheet)
                             (left + x1 * tile.width) / width, (top + y1 * tile.height) / height,
                             (left + x2 * tile.width) / width, (top + y2 * tile.height) / height,
                         )))
-    # Keep the best result for a label read more than once in overlapping tiles.
+    # Tiles overlap, so keep the strongest reading when the same label appears twice.
     groups = {}
     rows = []
     for label, confidence, angle, bounds in sorted(raw, key=lambda row: -row[1]):
@@ -316,7 +316,7 @@ def main():
         if checkpoint.exists():
             with checkpoint.open() as saved:
                 existing = json.load(saved)
-            # Reuse saved work if the OCR options are the same.
+            # Skip this sheet if we already ran it with these OCR settings.
             if (
                 existing["rotations"] == rotations
                 and existing.get("accurate") == args.accurate

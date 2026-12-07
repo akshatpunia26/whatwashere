@@ -49,7 +49,16 @@
 .opacityControl { display: flex; align-items: center; gap: 6px; margin-left: auto; font-size: 12px; }
 .opacityControl input { width: clamp(65px, 10vw, 135px); accent-color: var(--green); }
 .map { z-index: 0; min-height: 0; width: 100%; height: 100%; background: #d7ded3; }
-.mapStatus { color: #fffef4; background: #173431; min-height: 24px; padding: 4px 8px; font-size: 11px; }
+.mapStatus { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: #fffef4; background: #173431; min-height: 24px; padding: 4px 8px; font-size: 11px; }
+.mapKey { position: relative; flex: none; }
+.mapKey summary { cursor: pointer; padding: 3px 7px; border: 1px solid #66867a; border-radius: 4px; font-weight: 700; }
+.mapKey ul { position: absolute; right: 0; bottom: calc(100% + 6px); z-index: 5; display: grid; gap: 7px; min-width: 160px;
+  list-style: none; background: #173431; border: 1px solid #66867a; border-radius: 5px; padding: 9px 11px; box-shadow: 0 5px 14px #142c2b47; }
+.mapKey li { display: flex; align-items: center; gap: 7px; }
+.keyBlock, .keyOutline, .keyPoint { width: 10px; height: 10px; flex: 0 0 10px; }
+.keyBlock { border: 1px solid #becbc1; }
+.keyOutline { border: 2px solid #ef6a43; }
+.keyPoint { border-radius: 50%; border: 2px solid #fffdf7; background: #ae4d31; }
 .inspector { overflow: auto; scrollbar-gutter: stable; padding: 13px 14px; font-size: 14px; line-height: 1.5; }
 .inspector h2, .guide h2 { font: 600 clamp(24px, 3vw, 36px)/1.14 "Iowan Old Style", Georgia, serif; letter-spacing: -.035em; }
 .inspector h3 { font: 600 23px/1.2 "Iowan Old Style", Georgia, serif; }
@@ -61,18 +70,12 @@
 .eraPicker button { display: grid; justify-items: start; text-align: left; line-height: 1.25; gap: 3px; padding: 7px 6px; }
 .eraPicker small { font-size: 10px; }
 .eraPicker button[aria-pressed="true"] > * { color: #fffef4; }
-.reading, .key, .trivia { border-top: 1px solid var(--line); padding-top: 7px; margin-top: 8px; }
+.reading { border-top: 1px solid var(--line); padding-top: 7px; margin-top: 8px; }
 .inspector summary { cursor: pointer; color: var(--green); padding-block: 3px; }
 .facts { display: grid; grid-template-columns: minmax(110px, 1fr) minmax(0, 1fr); gap: 5px 8px; margin: 8px 0; }
 .facts dt { color: var(--muted); }
 .facts dd { overflow-wrap: anywhere; }
 .tourNav { display: flex; justify-content: space-between; gap: 6px; margin: 10px 0; }
-.storyIndex { list-style: none; display: grid; gap: 4px; margin: 4px 0; }
-.storyIndex button { width: 100%; text-align: left; }
-.storyIndex button[aria-current="step"] { background: #d9e9dd; font-weight: 650; }
-.trivia fieldset { border: 1px solid var(--line); padding: 8px; display: grid; gap: 5px; }
-.trivia legend { font-weight: 650; padding-inline: 3px; }
-.trivia fieldset button { text-align: left; }
 .guide { z-index: 1500; position: fixed; margin: auto; inset: 0; width: min(580px, calc(100% - 24px)); height: fit-content; max-height: 88dvh; overflow: auto; border: 1px solid var(--green); border-radius: 4px; padding: 15px; color: var(--ink); background: var(--paper); }
 .guide header { display: flex; align-items: baseline; justify-content: space-between; gap: 7px; }
 .guide ol { margin: 8px 0 0 1.3rem; line-height: 1.5; }
@@ -91,7 +94,37 @@
   .opacityControl { margin-left: 0; }
 }
 .guide::backdrop { background: #152c27a3; }
-.noteIndex { list-style: none; display: grid; gap: 4px; margin: 5px 0; }
-.noteIndex li { display: grid; grid-template-columns: minmax(0, 1fr) max-content; align-items: center; gap: 6px; }
-.noteIndex button { text-align: left; }
-.noteIndex a { padding-inline: 2px; font-size: 11px; }
+.panelActions, .storyStops { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-block: 8px; }
+.panelActions label { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; }
+.panelActions input { accent-color: var(--green); }
+.storyPhoto { margin: 10px 0; }
+.storyPhoto img, .mapCrop { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 4px; }
+.storyPhoto img { max-height: min(32vh, 285px); object-fit: cover; object-position: center 45%; }
+.storyPhoto figcaption { font-size: 11px; color: var(--muted); margin-top: 5px; }
+.tourMap { grid-template-rows: minmax(0, 1fr) auto; }
+.tourPicker { display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: center; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.tourPicker label { font-size: 12px; color: var(--muted); }
+.tourPicker select { width: 100%; padding: 5px; background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-radius: 3px; font: inherit; }
+.storyQuestion, .storyAnswer { margin: 12px 0; padding: 10px; background: #eef2e8; border-left: 3px solid var(--green); }
+.storyQuestion fieldset { border: 0; min-width: 0; padding: 0; display: grid; gap: 5px; }
+.storyQuestion legend { font-weight: 650; padding: 0 0 7px; }
+.storyQuestion fieldset button { text-align: left; background: var(--paper); }
+.storyQuestion .skipQuestion { padding: 4px 0 0; border: 0; background: transparent; color: var(--green); text-decoration: underline; }
+.storyAnswer .answerResult { font-weight: 700; color: var(--green); }
+.blockSummary, .quickFact { padding: 10px; border: 1px solid var(--line); border-radius: 4px; background: #eef2e8; }
+.factBar { display: grid; grid-template-columns: 48px minmax(0, 1fr) 54px; align-items: center; gap: 8px; font-size: 12px; }
+.factBar meter { width: 100%; accent-color: var(--green); }
+.factBar strong { text-align: right; }
+.experience button:focus-visible, .inspector summary:focus-visible, .inspector a:focus-visible { outline: 2px solid #b1662c; outline-offset: 2px; }
+@media (max-width: 650px) {
+  .experience button { min-height: 36px; }
+  .mapControls { gap: 5px; }
+  .opacityControl { flex: 1; min-width: 142px; }
+  .opacityControl input { flex: 1; }
+  .search input { font-size: 16px; }
+  .storyPhoto img { max-height: 230px; }
+  .workspace[data-tour="true"] { grid-template-rows: auto max(300px, 44dvh); }
+  .workspace[data-tour="true"] .inspector { grid-row: 1; }
+  .workspace[data-tour="true"] .tourMap { grid-row: 2; }
+  .experience:has([data-tour="true"]) .topbar { position: sticky; top: 0; }
+}
